@@ -66,8 +66,8 @@ show_reverse_dependencies()
 #> 
 #> correlation
 #> -----------
-#> AssumpSure, easystats, ggstatsplot, InterconectaR, multitool, popstudy,
-#>   see, statsExpressions, TangledFeatures
+#> apa7, AssumpSure, easystats, ggstatsplot, InterconectaR, multitool,
+#>   popstudy, see, statsExpressions, TangledFeatures
 #> 
 #> datawizard
 #> ----------
@@ -83,14 +83,14 @@ show_reverse_dependencies()
 #> 
 #> insight
 #> -------
-#> adrftools, aggreCAT, ale, BayesMoFo, bayestestR, bregr, bsitar, candisc,
-#>   clarify, clinicalsignificance, cogmod, correlation, cv, datawizard,
-#>   DImodelsVis, easystats, EcoMetrics, effects, effectsize, ggDoE,
-#>   ggeffects, ggstatsplot, glmbayes, kvr2, lavaanExtra, marginaleffects,
-#>   modelbased, modelsummary, multiScaleR, MuMIn, mvgam, ordbetareg,
-#>   parameters, performance, pminternal, psycho, randomizeR, regressinator,
-#>   report, see, SimplyAgree, sjlabelled, sjmisc, sjPlot, sjstats,
-#>   statsExpressions, tidygam, tinyVAST, tseffects
+#> adrftools, aggreCAT, ale, apa7, BayesMoFo, bayestestR, bregr, bsitar,
+#>   candisc, clarify, clinicalsignificance, cogmod, correlation, cv,
+#>   datawizard, DImodelsVis, easystats, EcoMetrics, effects, effectsize,
+#>   ggDoE, ggeffects, ggstatsplot, glmbayes, kvr2, lavaanExtra,
+#>   marginaleffects, modelbased, modelsummary, multiScaleR, MuMIn, mvgam,
+#>   ordbetareg, parameters, performance, pminternal, psycho, randomizeR,
+#>   regressinator, report, see, SimplyAgree, sjlabelled, sjmisc, sjPlot,
+#>   sjstats, statsExpressions, tidygam, tinyVAST, tseffects
 #> 
 #> modelbased
 #> ----------

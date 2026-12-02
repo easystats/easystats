@@ -42,17 +42,17 @@ monthly downloads.
 easystats_downloads()
 #> Package     |      Total | Monthly
 #> ----------------------------------
-#> insight     | 12,134,176 | 131,893
-#> datawizard  |  8,154,567 | 125,455
-#> performance |  5,642,911 |  62,010
-#> bayestestR  |  5,442,669 |  59,810
-#> parameters  |  5,369,956 |  61,724
-#> effectsize  |  3,983,411 |  47,422
-#> correlation |  1,517,884 |  18,974
-#> see         |  1,253,813 |  13,931
-#> modelbased  |    972,183 |  11,856
-#> report      |    457,677 |   6,831
-#> easystats   |    222,759 |   4,368
-#> Total       | 45,152,006 | 544,274
+#> insight     | 12,160,845 | 130,762
+#> datawizard  |  8,176,346 | 123,884
+#> performance |  5,660,535 |  61,528
+#> bayestestR  |  5,458,922 |  59,336
+#> parameters  |  5,384,222 |  61,184
+#> effectsize  |  3,993,990 |  46,988
+#> correlation |  1,522,436 |  18,796
+#> see         |  1,258,132 |  13,826
+#> modelbased  |    976,615 |  11,766
+#> report      |    458,858 |   6,748
+#> easystats   |    223,593 |   4,300
+#> Total       | 45,274,494 | 539,118
 # }
 ```
