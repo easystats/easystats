@@ -34,7 +34,7 @@ A data frame of four columns: title, journal, year, and cites.
 ``` r
 # \dontrun{
 easystats_citations()
-#> Warning: Google Scholar refused the request (HTTP 403).
+#> Warning: Google Scholar returned a page that asks a browser to prove it is not a robot, so the response carries no data.
 #>   This is what happens when requests come from an IP that Google does not
 #>   trust, typically a hosted application or a CI runner, and it is not a
 #>   problem with the ID or the URL. Carry the session of a browser that can
