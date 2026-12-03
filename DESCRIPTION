@@ -71,6 +71,7 @@ Suggests:
     Formula,
     ggplot2,
     glmmTMB,
+    gt,
     httr,
     jsonlite,
     knitr,
