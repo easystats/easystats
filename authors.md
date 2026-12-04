@@ -26,7 +26,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/easystats/easystats/blob/v0.7.7/inst/CITATION)
+[`inst/CITATION`](https://github.com/easystats/easystats/blob/main/inst/CITATION)
 
 Lüdecke, Patil, Ben-Shachar, Wiernik, Bacher, Thériault, & Makowski
 (2022). easystats: Framework for Easy Statistical Modeling,
