@@ -1,5 +1,21 @@
 # Changelog
 
+## easystats 0.7.7
+
+- New
+  [`easystats_arguments()`](https://easystats.github.io/easystats/reference/easystats_arguments.md)
+  function, to list all arguments used across *easystats* methods. Can
+  be filtered by argument, method name, or both.
+
+- Fixed issue with the `conflicted` package when that library was loaded
+  before easystats was loaded.
+
+- Fixed a bug in
+  [`install_latest()`](https://easystats.github.io/easystats/reference/install_latest.md)
+  where specifying a subset of `packages` caused logical vector
+  recycling, inadvertently updating unrequested packages or skipping
+  outdated ones.
+
 ## easystats 0.7.6
 
 CRAN release: 2026-05-24
