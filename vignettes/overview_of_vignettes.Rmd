@@ -37,5 +37,6 @@ All package vignettes are available at [https://easystats.github.io/easystats/](
 
 * [Citing 'easystats'](https://easystats.github.io/easystats/articles/citation.html)
 * [Coding style conventions](https://easystats.github.io/easystats/articles/conventions.html)
+* [Global options](https://easystats.github.io/easystats/articles/global_options.html)
 * [List of functions](https://easystats.github.io/easystats/articles/list_of_functions.html)
 * [R version support](https://easystats.github.io/easystats/articles/version_policy.html)
