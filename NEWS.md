@@ -1,3 +1,7 @@
+# easystats 0.7.7.1
+
+* Added a guide to global options across the easystats packages (#419, @M-Colley).
+
 # easystats 0.7.7
 
 * New `easystats_arguments()` function, to list all arguments used across
