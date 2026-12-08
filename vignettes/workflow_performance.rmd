@@ -147,7 +147,7 @@ check_zeroinflation(model3)
 
 There are different model fit indices that can be used to compare models. For our purpose, we rely on the Akaike Information Criterion (AIC), the corrected Akaike Information Criterion (AICc), the Bayesian Information Criterion (BIC), and the Proper Scoring Rules. We can compare the models using `compare_performance()` and `plot()`.
 
-```{r fig.alt="Plot comparing the models by weighted AIC, AICc, BIC, and Proper Scoring Rules."}
+```{r fig.alt="Radar plot comparing the three models on weighted AIC, AICc, BIC, and Proper Scoring Rules."}
 result <- compare_performance(
   model1, model2, model3,
   metrics = c("AIC", "AICc", "BIC", "SCORE")
