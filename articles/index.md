@@ -17,6 +17,11 @@
 - [Learning
   resources](https://easystats.github.io/easystats/articles/resources.md):
 
+### About easystats
+
+- [The impact of
+  easystats](https://easystats.github.io/easystats/articles/impact.md):
+
 ### Miscellaneous
 
 - [Citing

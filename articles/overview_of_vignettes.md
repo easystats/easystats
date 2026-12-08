@@ -15,6 +15,11 @@ All package vignettes are available at
 - [Learning
   resources](https://easystats.github.io/easystats/articles/resources.html)
 
+## About easystats
+
+- [The impact of
+  easystats](https://easystats.github.io/easystats/articles/impact.html)
+
 ## Miscellaneous
 
 - [Citing
