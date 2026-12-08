@@ -48,6 +48,37 @@ experience, granting access to the entire ecosystem and its consistent
 design principles without needing to know the specific package of each
 function.
 
+## Impact
+
+*easystats* is part of the everyday toolkit of researchers across the
+sciences, and part of the infrastructure of the R ecosystem. As of
+December 2026:
+
+- 📦 **45 million downloads** from CRAN since 2019, including 9.4
+  million in the last 12 months. *insight* is in the **top 1%** of the
+  25,000+ CRAN packages, and all ten *easystats* packages are in the top
+  5%.
+- 🔗 **253 CRAN packages** (about 1 in 100) depend on *easystats*, such
+  as *modelsummary*, *marginaleffects*, *ggeffects*, *sjPlot*, *MuMIn*
+  and *ggstatsplot*.
+- 📚 Cited by **more than 13,000 publications**, 293 of which are among
+  the 1% most cited in their field, and 371 of which appeared in
+  journals such as *Nature*, *Science*, *PNAS*, *Nature Communications*
+  and *eLife*.
+- 🌍 Cited in **all 26 scientific fields** of the OpenAlex
+  classification, from ecology and agriculture to psychology, medicine
+  and neuroscience, by researchers in **171 countries**.
+- 🏥 Used beyond universities: more than 1,700 citing publications have
+  co-authors at hospitals or companies, and more than 1,200 at public
+  agencies.
+- 🎓 Taught in textbooks such as Andy Field’s *Discovering Statistics
+  Using R and RStudio*, and recognised with the 2023 Mission Award of
+  the Society for the Improvement of Psychological Science (SIPS).
+
+See the [Impact
+article](https://easystats.github.io/easystats/articles/impact.html) for
+more figures, details and sources.
+
 ## Installation
 
 [![CRAN_Status_Badge](https://www.r-pkg.org/badges/version/easystats)](https://cran.r-project.org/package=easystats)

@@ -1,0 +1,486 @@
+---
+title: "The impact of easystats"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{The impact of easystats}
+  \usepackage[utf8]{inputenc}
+  %\VignetteEngine{knitr::rmarkdown}
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, message=FALSE, warning=FALSE, include=FALSE}
+# All numbers on this page come from impact_data.json, which is updated by
+# running `Rscript scripts/impact/update_impact.R` from the root of the
+# repository (see scripts/impact/README.md).
+
+options(knitr.kable.NA = "")
+
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE,
+  dpi = 150,
+  fig.width = 7,
+  fig.height = 3.5,
+  out.width = "100%"
+)
+
+data_file <- "impact_data.json"
+if (!file.exists(data_file)) data_file <- file.path("vignettes", "impact_data.json")
+impact <- jsonlite::read_json(data_file, simplifyVector = TRUE)
+dl <- impact$downloads
+rd <- impact$revdeps
+ci <- impact$citations
+me <- impact$mentions
+gh <- impact$github
+
+can_plot <- requireNamespace("ggplot2", quietly = TRUE) &&
+  requireNamespace("see", quietly = TRUE)
+if (can_plot) {
+  library(ggplot2)
+}
+
+# Formatting helpers (English month names whatever the locale)
+fmt <- function(x) format(round(x), big.mark = ",", scientific = FALSE, trim = TRUE)
+millions <- function(x) paste(format(round(x / 1e6, 1), nsmall = 1), "million")
+month_year <- function(x) {
+  x <- as.Date(x)
+  paste(month.name[as.integer(format(x, "%m"))], format(x, "%Y"))
+}
+date_fmt <- function(x) paste(as.integer(format(as.Date(x), "%d")), month_year(x))
+day_month <- function(x) {
+  x <- as.Date(x)
+  paste(as.integer(format(x, "%d")), month.name[as.integer(format(x, "%m"))])
+}
+date_range <- function(from, to) {
+  if (format(as.Date(from), "%Y-%m") == format(as.Date(to), "%Y-%m")) {
+    paste(as.integer(format(as.Date(from), "%d")), "to", date_fmt(to))
+  } else {
+    paste(date_fmt(from), "to", date_fmt(to))
+  }
+}
+ordinal <- function(n) {
+  suffix <- if (n %% 100 %in% 11:13) "th" else c("th", "st", "nd", "rd", rep("th", 6))[n %% 10 + 1]
+  paste0(fmt(n), suffix)
+}
+words <- function(n) {
+  if (n %in% 0:10) {
+    c("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")[n + 1]
+  } else {
+    fmt(n)
+  }
+}
+and_list <- function(x) {
+  if (length(x) <= 1) {
+    return(x)
+  }
+  paste(paste(x[-length(x)], collapse = ", "), "and", x[length(x)])
+}
+pkg <- function(x) paste0("*", x, "*")
+pkgs <- function(x) paste(pkg(strsplit(x, ", ", fixed = TRUE)[[1]]), collapse = ", ")
+tidy_country <- function(x) {
+  fixes <- c(
+    "Korea, Rep." = "South Korea", "Hong Kong SAR, China" = "Hong Kong",
+    "Russian Federation" = "Russia", "Iran, Islamic Rep." = "Iran",
+    "Egypt, Arab Rep." = "Egypt", "Viet Nam" = "Vietnam", "Turkiye" = "Türkiye"
+  )
+  x <- ifelse(x %in% names(fixes), fixes[x], x)
+  ifelse(grepl("^United ", x), paste("the", x), x)
+}
+
+# Bar chart of yearly counts, with an incomplete last year drawn lighter
+plot_years <- function(data, ylab, colour, labels = fmt) {
+  ggplot(data, aes(x = factor(year), y = n, alpha = partial)) +
+    geom_col(fill = colour, width = 0.75) +
+    geom_text(aes(label = labels(n)), vjust = -0.4, size = 3.2, alpha = 1) +
+    scale_alpha_manual(values = c(`FALSE` = 1, `TRUE` = 0.45), guide = "none") +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.12)), labels = labels) +
+    labs(x = NULL, y = ylab) +
+    see::theme_modern() +
+    theme(panel.grid.major.y = element_line(colour = "#EEEEEE"))
+}
+partial_note <- function(data, until) {
+  if (any(data$partial)) {
+    sprintf("%s runs to %s (lighter bar).", max(data$year), until)
+  } else {
+    ""
+  }
+}
+
+# Derived numbers used in the text
+retrieved <- range(as.Date(c(dl$retrieved, rd$retrieved, ci$retrieved, me$retrieved, gh$retrieved)))
+retrieved_text <- if (retrieved[1] == retrieved[2]) {
+  paste("on", date_fmt(retrieved[1]))
+} else {
+  paste("between", date_fmt(retrieved[1]), "and", date_fmt(retrieved[2]))
+}
+
+bp <- dl$by_package
+bp$pct <- 100 * bp$rank / dl$n_cran_packages
+core <- bp[bp$package != "easystats", ]
+core <- core[order(core$rank), ]
+best <- core[1, ]
+top2 <- core$package[core$pct <= 2]
+max_pct <- ceiling(max(core$pct))
+one_in <- signif(rd$n_cran_packages / rd$cran_total, 1)
+
+notable <- c("modelsummary", "marginaleffects", "ggeffects", "sjPlot", "MuMIn", "ggstatsplot")
+notable <- notable[notable %in% rd$top$package]
+
+others_top2 <- setdiff(top2, best$package)
+rank_rest <- if (length(others_top2)) {
+  sprintf(
+    "%s %s also in the top 2%%, and each",
+    and_list(pkg(others_top2)), if (length(others_top2) > 1) "are" else "is"
+  )
+} else {
+  "Each"
+}
+
+top_imports <- rd$direct_by_package[order(-rd$direct_by_package$n), ][1:3, ]
+
+fields_text <- if (ci$n_fields == 26) {
+  "all 26 scientific fields"
+} else {
+  paste(ci$n_fields, "of the 26 scientific fields")
+}
+```
+
+*easystats* started in 2019 as a handful of R packages to help researchers
+understand, check, describe and report their statistical models. Since then, it
+has become part of the everyday toolkit of researchers in fields as far apart as
+ecology, psychology and medicine, and part of the infrastructure on which many
+other R packages are built.
+
+This page gathers the numbers that show this reach. They were retrieved
+`r retrieved_text` from public sources, listed [at the end](#sources). Each
+source misses some uses (for example, downloads from other CRAN mirrors, or
+papers that use the packages without citing them), so **every number below is a
+lower bound**.
+
+## At a glance
+
+- **`r millions(dl$total)` downloads** from CRAN since `r month_year(dl$first_day)`,
+  and **`r millions(dl$last12_total)`** in the last 12 months alone.
+- ***`r best$package`* is in the top `r ceiling(best$pct)`%** of the
+  `r fmt(dl$n_cran_packages)` packages on CRAN, `r words(length(top2))`
+  *easystats* packages are in the top 2%, and all ten are in the top
+  `r max_pct`%.
+- **`r fmt(rd$cran_total)` CRAN packages** (about 1 in `r one_in`) depend on
+  *easystats*, including `r and_list(pkg(notable))`.
+- **`r fmt(ci$unique)` publications** cite *easystats*; **`r fmt(ci$top1)`** of
+  them are among the 1% most cited publications of their field and year.
+- Cited in **`r fields_text`** of the OpenAlex classification, by authors
+  working in **`r ci$n_countries` countries**.
+- **`r fmt(ci$works_with_company_or_hospital)` citing publications** have
+  co-authors at hospitals or companies, and **`r fmt(ci$works_with_agency)`** at
+  public agencies.
+
+## Downloads
+
+Between `r date_fmt(dl$first_day)` and `r date_fmt(dl$last_day)`, the ten
+*easystats* packages and the *easystats* meta-package were downloaded
+**`r fmt(dl$total)` times** from CRAN. In the last three months, they were
+downloaded about `r fmt(signif(dl$per_day_last_90d, 2))` times a day, or
+**once every `r sprintf("%.1f", 86400 / dl$per_day_last_90d)` seconds**. These
+counts come from Posit's CRAN mirror only, so they leave out every other CRAN
+mirror, r-universe and system package managers. The packages were downloaded
+another `r millions(dl$conda_total)` times from conda-forge.
+
+```{r downloads-per-year, eval=can_plot, fig.alt="Bar chart of CRAN downloads of easystats packages per year."}
+plot_years(
+  dl$by_year,
+  "CRAN downloads per year\n",
+  see::material_colors("blue"),
+  labels = function(x) sprintf("%.1fM", x / 1e6)
+)
+```
+
+<small>`r format(as.Date(dl$first_day), "%Y")` starts on
+`r day_month(dl$first_day)`, with the first release of
+*`r bp$package[which.min(as.Date(bp$first_day))]`*.
+`r partial_note(dl$by_year, day_month(dl$last_day))` Source: cranlogs.</small>
+
+To compare with the rest of CRAN, we ranked all `r fmt(dl$n_cran_packages)`
+CRAN packages by their downloads over the 12 months from
+`r month_year(dl$last12_window[1])` to `r month_year(dl$last12_window[2])`.
+*`r best$package`* came `r ordinal(best$rank)`, which puts it in the top
+`r ceiling(best$pct)`%. `r rank_rest` of the ten packages is in the top
+`r max_pct`%.
+
+```{r downloads-table}
+table_downloads <- bp[order(bp$rank), ]
+table_downloads <- data.frame(
+  Package = pkg(table_downloads$package),
+  `First release` = format(as.Date(table_downloads$first_day), "%Y"),
+  `Downloads (all time)` = fmt(table_downloads$total),
+  `Downloads (last 12 months)` = fmt(table_downloads$last12),
+  `CRAN rank (last 12 months)` = fmt(table_downloads$rank),
+  `Top %` = paste0(sprintf("%.1f", table_downloads$pct), "%"),
+  check.names = FALSE
+)
+knitr::kable(table_downloads, align = "lrrrrr", row.names = FALSE)
+```
+
+<small>Ranks are out of `r fmt(dl$n_cran_packages)` CRAN packages. The
+meta-package *easystats*, which installs all the others, was first released in
+`r format(as.Date(bp$first_day[bp$package == "easystats"]), "%Y")`.</small>
+
+```{r week, results="asis"}
+if (!is.null(dl$week)) {
+  cat(sprintf(
+    "These downloads come from all over the world: in a single week (%s), the packages were downloaded **%s times from %s countries**.\n",
+    date_range(dl$week$start, dl$week$end), fmt(dl$week$total), dl$week$n_countries
+  ))
+}
+```
+
+## Built into other software
+
+The *easystats* packages are lightweight and have few dependencies, which makes
+them safe to build on. Many developers do:
+
+- **`r rd$cran_direct` CRAN packages** import an *easystats* package directly,
+  and **`r rd$cran_indirect` more** depend on those, so
+  **`r rd$cran_total` CRAN packages** (about 1 in `r one_in`) rely on
+  *easystats*.
+- `r rd$cran_suggests_only` more CRAN packages suggest it as an optional
+  dependency, and `r rd$bioc_total` Bioconductor packages depend on it.
+- In the 12 months to `r month_year(rd$downloads_window[2])`, these
+  `r rd$cran_total` packages were downloaded
+  **`r millions(rd$downstream_downloads_last12m)` times**: many people use
+  *easystats* without ever installing it themselves.
+
+*insight*, which gives a single interface to statistical models of any kind,
+supports **`r gh$insight_model_classes` model classes**. The *easystats*
+packages that other packages import most often are
+`r and_list(sprintf("%s (%s packages)", pkg(top_imports$package), top_imports$n))`.
+The table below lists the most downloaded packages that import *easystats*
+directly.
+
+```{r revdeps-table}
+top <- utils::head(rd$top, 12)
+knitr::kable(
+  data.frame(
+    Package = pkg(top$package),
+    Uses = top$uses,
+    `Downloads (last 12 months)` = fmt(top$downloads_last12m),
+    check.names = FALSE
+  ),
+  align = "llr",
+  row.names = FALSE
+)
+```
+
+## Cited across the sciences
+
+```{r citations-setup}
+full_years <- ci$by_year[!ci$by_year$partial & ci$by_year$year >= 2020, ]
+grows <- all(diff(full_years$n) > 0)
+by_pkg <- ci$by_package[order(-ci$by_package$n), ]
+venues <- ci$prestige_venues
+venues$venue[venues$venue == "Proceedings of the National Academy of Sciences"] <- "PNAS"
+```
+
+[OpenAlex](https://openalex.org/) lists **`r fmt(ci$unique)` publications** that
+cite the *easystats* papers or packages (a publication that cites several
+packages is counted once).
+`r if (grows) "Their number has grown every year:" else "Here is how many appeared each year:"`
+
+```{r citations-per-year, eval=can_plot, fig.alt="Bar chart of publications citing easystats per year."}
+plot_years(ci$by_year, "Citing publications per year\n", see::material_colors("purple"))
+```
+
+<small>`r partial_note(ci$by_year, day_month(ci$retrieved))` Source:
+OpenAlex.</small>
+
+The most cited packages are
+`r and_list(c(sprintf("%s (%s citing publications)", pkg(by_pkg$package[1]), fmt(by_pkg$n[1])), sprintf("%s (%s)", pkg(by_pkg$package[2:3]), fmt(by_pkg$n[2:3]))))`,
+followed by
+`r and_list(sprintf("%s (%s)", pkg(by_pkg$package[4:5]), fmt(by_pkg$n[4:5])))`.
+
+These are not obscure papers:
+
+- **`r fmt(ci$top1)`** of them are among the **1% most cited** publications of
+  their field and year, and **`r fmt(ci$top10)`** are in the top 10%
+  (OpenAlex's field-normalised percentiles).
+- Together, they have been cited **`r fmt(ci$second_order)` times**
+  themselves.
+- **`r fmt(ci$prestige_total)`** appeared in flagship journals, such as
+  `r and_list(sprintf("*%s* (%s)", venues$venue, venues$n))`.
+
+Some of the most cited examples:
+
+```{r examples, results="asis"}
+ex <- ci$examples
+cat(sprintf(
+  "- *%s*, %s, %s (cites %s). <%s>\n",
+  ex$title, ex$venue, ex$year, vapply(ex$packages, pkgs, character(1)), ex$doi
+), sep = "")
+```
+
+## From ecology to medicine
+
+```{r fields-setup}
+fields <- ci$fields
+first_sub <- sub(";.*", "", fields$top_subfields[1])
+```
+
+*easystats* is cited in **`r fields_text`** of the OpenAlex classification,
+and in `r ci$n_subfields` of their subfields. The largest group is
+**`r tolower(fields$field[1])`** (`r fmt(fields$n[1])` publications, many of
+them in `r tolower(first_sub)`), followed by
+`r and_list(tolower(fields$field[2:5]))`.
+
+```{r fields, eval=can_plot, fig.height=4.5, fig.alt="Horizontal bar chart of the 15 scientific fields with the most publications citing easystats."}
+top_fields <- utils::head(fields, 15)
+top_fields$field <- factor(top_fields$field, levels = rev(top_fields$field))
+
+ggplot(top_fields, aes(x = n, y = field, fill = domain)) +
+  geom_col(width = 0.75) +
+  geom_text(aes(label = fmt(n)), hjust = -0.15, size = 3.2) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.15)), labels = fmt) +
+  see::scale_fill_material_d() +
+  labs(x = "Citing publications", y = NULL, fill = "Domain") +
+  see::theme_modern() +
+  theme(
+    legend.position = "inside",
+    legend.position.inside = c(0.75, 0.3),
+    legend.title = element_text(face = "bold")
+  )
+```
+
+<small>The 15 fields with the most citing publications (out of
+`r ci$n_fields`). Each publication is assigned to the field of its main topic.
+Source: OpenAlex.</small>
+
+## Around the world
+
+```{r countries-setup}
+top_countries <- utils::head(ci$countries, 6)
+```
+
+The authors of the citing publications work in
+**`r ci$n_countries` countries**, `r ci$n_lmic` of which are low- or
+middle-income economies (World Bank classification). The countries with the
+most citing publications are
+`r and_list(sprintf("%s (%s)", tidy_country(top_countries$name), fmt(top_countries$n)))`.
+
+## Beyond universities
+
+```{r beyond-setup}
+well_known <- c(
+  "Roche", "Siemens Healthineers", "Novartis", "Boehringer Ingelheim", "Pfizer",
+  "GlaxoSmithKline", "Eli Lilly", "Bayer", "Johnson & Johnson", "Medtronic",
+  "Philips", "BASF", "Syngenta", "Corteva", "Nestlé", "Unilever",
+  "Microsoft", "Google", "Apple", "IBM", "Samsung", "Toyota", "Robert Bosch"
+)
+companies <- ci$companies$name[ci$companies$name %in% well_known]
+```
+
+Many of the citing publications have co-authors outside universities.
+**`r fmt(ci$works_with_company_or_hospital)`** involve hospitals or companies,
+and **`r fmt(ci$works_with_agency)`** involve public agencies. The most
+frequent are:
+
+- **Hospitals:** `r paste(head(ci$hospitals$name, 7), collapse = "; ")`.
+- **Companies** (`r ci$n_companies` in total), for example:
+  `r paste(head(companies, 13), collapse = ", ")`.
+- **Public agencies:** `r paste(head(ci$agencies$name, 9), collapse = "; ")`.
+
+## Changing how results are reported
+
+```{r pd-setup}
+pd <- me$counts[me$counts$term == "probability of direction", ]
+before <- pd[pd$year < 2019, ]
+last_full <- pd[!pd$partial, ][sum(!pd$partial), ]
+current <- pd[pd$partial, ]
+pd_recent <- sprintf("It appeared in %s in %s", last_full$n, last_full$year)
+if (nrow(current)) {
+  pd_recent <- sprintf("%s, and in %s in %s by %s", pd_recent, current$n, current$year, day_month(me$retrieved))
+}
+```
+
+*easystats* does not only make existing methods easier to use: it also
+encourages better reporting practices. One example is the **probability of
+direction** (*pd*), an index of effect existence for Bayesian models described by
+[Makowski et al. (2019)](https://doi.org/10.3389/fpsyg.2019.02767) and computed
+by `bayestestR::p_direction()`. Before 2019, the term appeared in
+`r min(before$n)` to `r max(before$n)` publications a year in the Europe PMC
+full-text database. `r pd_recent`.
+
+```{r pd-per-year, eval=can_plot, fig.alt="Bar chart of publications mentioning the probability of direction per year."}
+plot_years(pd, "Publications mentioning the\nprobability of direction\n", see::material_colors("pink"))
+```
+
+<small>Europe PMC searches the full text of open-access papers in the life
+sciences only, so these counts are a lower bound.
+`r partial_note(pd, day_month(me$retrieved))`</small>
+
+The reporting guidelines for Bayesian analyses published in *Nature Human
+Behaviour* ([Kruschke, 2021](https://doi.org/10.1038/s41562-021-01177-7)) also
+cite *bayestestR*.
+
+## Taught and recognised
+
+- Andy Field's *Discovering Statistics Using R and RStudio* (SAGE, 2nd edition,
+  2026), a standard statistics textbook, builds its R workflow on *easystats*.
+  Its companion tutorial package, [*discovr*](https://github.com/profandyfield/discovr),
+  loads *easystats* by default and teaches with seven of the ten packages.
+- In *Learning Analytics Methods and Tutorials* (Springer, 2024), the chapter by
+  Tikka and colleagues teaches introductory statistics to education researchers
+  with *report*, *correlation*, *performance* and *see*.
+- The Society for the Improvement of Psychological Science (SIPS) gave the
+  *easystats* collection its **Mission Award** in 2023, and a
+  **Commendation** to *bayestestR* in 2020.
+- Wikipedia has articles on [*easystats*](https://en.wikipedia.org/wiki/Easystats)
+  and on the [probability of direction](https://en.wikipedia.org/wiki/Probability_of_direction).
+
+## Built by a community
+
+*easystats* is developed in the open on [GitHub](https://github.com/easystats)
+by an international team. Since `r month_year(gh$first_cran_release)`:
+
+- **`r gh$contributors` people** have contributed to the packages;
+- **`r fmt(gh$commits)` commits**, **`r fmt(gh$prs_merged)` merged pull
+  requests** and **`r fmt(gh$issues_closed)` closed issues**;
+- **`r gh$cran_releases` releases** on CRAN;
+- **`r gh$exported_functions` exported functions** across the packages;
+- **`r fmt(gh$stars_package_repos)` GitHub stars** on the package repositories.
+
+Thank you to everyone who has used, cited, taught, reported bugs in, or
+contributed to *easystats*! If it helped your work, please
+[cite it](https://easystats.github.io/easystats/articles/citation.html): it is
+what makes this page possible.
+
+## Sources and method {#sources}
+
+- **Downloads** (retrieved `r date_fmt(dl$retrieved)`): daily CRAN downloads
+  from [cranlogs](https://cranlogs.r-pkg.org/), which only covers Posit's CRAN
+  mirror. Ranks compare the downloads of all `r fmt(dl$n_cran_packages)` CRAN
+  packages over the last 12 full months.
+  `r if (!is.null(dl$week)) sprintf("The countries come from one week (%s) of the raw logs of the same mirror.", date_range(dl$week$start, dl$week$end)) else ""`
+  conda-forge downloads come from anaconda.org.
+- **Dependencies** (retrieved `r date_fmt(rd$retrieved)`): the CRAN and
+  Bioconductor package indexes (`Depends`, `Imports` and `LinkingTo` fields,
+  followed recursively).
+- **Citations** (retrieved `r date_fmt(ci$retrieved)`):
+  [OpenAlex](https://openalex.org/) (CC0), for the `r nrow(ci$papers)`
+  publications that describe the packages: papers in the Journal of Open
+  Source Software, Frontiers in Psychology and Behavior Research Methods, and
+  the DOIs that CRAN gives each package. Each
+  citing publication is counted once. Fields, author countries and citation
+  percentiles are OpenAlex's; income groups come from the World Bank.
+- **Mentions** (retrieved `r date_fmt(me$retrieved)`):
+  [Europe PMC](https://europepmc.org/) full-text search.
+- **Development** (retrieved `r date_fmt(gh$retrieved)`): the GitHub and
+  [R-universe](https://easystats.r-universe.dev/) APIs, and the CRAN archive
+  for releases.
+
+The data are in
+[`vignettes/impact_data.json`](https://github.com/easystats/easystats/blob/main/vignettes/impact_data.json),
+and the script that collects them is
+[`scripts/impact/update_impact.R`](https://github.com/easystats/easystats/blob/main/scripts/impact/update_impact.R).

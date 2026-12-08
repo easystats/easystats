@@ -55,6 +55,11 @@ articles:
     contents:
       - resources
 
+  - title: About easystats
+    navbar: ~
+    contents:
+      - impact
+
   - title: Miscellaneous
     navbar: ~
     contents:

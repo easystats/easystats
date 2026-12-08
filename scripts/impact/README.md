@@ -1,0 +1,64 @@
+# Impact data
+
+`update_impact.R` collects the numbers shown in the
+[Impact article](https://easystats.github.io/easystats/articles/impact.html)
+(`vignettes/impact.Rmd`) and in the "Impact" section of the README. It writes
+them to `vignettes/impact_data.json`, which both documents read: no number is
+typed by hand.
+
+## Updating the numbers
+
+From the root of the repository:
+
+```sh
+Rscript scripts/impact/update_impact.R
+```
+
+This takes about 10 minutes and needs the httr, jsonlite and insight packages
+(update insight first: the number of supported model classes comes from the
+installed version). Then:
+
+1. Re-knit `README.Rmd`, or copy the new numbers into the "Impact" section of
+   `README.md` by hand if you don't want to re-knit the whole README.
+2. Rebuild the article, e.g. with `pkgdown::build_article("impact")`, and read
+   it through: a few sentences depend on the numbers.
+3. Commit `vignettes/impact_data.json` together with the README.
+
+To update only some sections, name them:
+
+```sh
+Rscript scripts/impact/update_impact.R --only=downloads,github
+```
+
+The other sections keep their previous values and retrieval dates.
+
+## Sections and sources
+
+| Section     | What                                                     | Source                                              |
+|:------------|:---------------------------------------------------------|:----------------------------------------------------|
+| `downloads` | CRAN downloads, ranks among all CRAN packages, conda     | cranlogs (Posit's CRAN mirror only), anaconda.org   |
+| `revdeps`   | CRAN and Bioconductor packages that depend on easystats  | CRAN and Bioconductor package indexes               |
+| `citations` | Publications citing the papers and package DOIs          | OpenAlex, World Bank income groups                  |
+| `mentions`  | Publications mentioning the probability of direction etc. | Europe PMC                                          |
+| `github`    | Contributors, commits, issues, pull requests, releases   | GitHub, R-universe, CRAN archive                    |
+
+All sources are public and need no account. Raw responses are cached for a
+week in `scripts/impact/cache/` (ignored by git), so an interrupted run resumes
+where it stopped; delete the folder to start from scratch.
+
+- **GitHub** allows 60 calls an hour without a token and a run uses about 15.
+  If you hit the limit, set `GITHUB_PAT` (or `GITHUB_TOKEN`).
+- **OpenAlex** needs no key for now. If it starts asking for one, set
+  `OPENALEX_API_KEY`.
+- **Download countries** come from the raw logs of Posit's CRAN mirror (about
+  120 MB a day, so close to 1 GB and 6 minutes for a week), so they are only
+  read on request:
+  `Rscript scripts/impact/update_impact.R --only=downloads --with-logs` reads
+  the last full week. Without `--with-logs`, the previous week is kept.
+
+## Changing what is counted
+
+The lists at the top of the script define the packages, the publications whose
+citations are counted (`PAPERS`), the Europe PMC queries (`TERMS`), and the
+rules for flagship journals and public agencies. When a new package paper is
+published, add its DOI to `PAPERS`.

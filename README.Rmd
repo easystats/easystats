@@ -43,6 +43,36 @@ The **easystats** ecosystem addresses this challenge by enabling a seamless work
 
 The modular and lightweight nature of the **easystats** ecosystem enables developers to use and integrate in other packages only the necessary components. For example, `{insight}`, a dependency-free package for retrieving model information, is utilized by 45 other CRAN packages, such as `{marginaleffects}` and `{gtsummary}`. In contrast, the `{easystats}` meta-package provides users with a cohesive experience, granting access to the entire ecosystem and its consistent design principles without needing to know the specific package of each function.
 
+## Impact
+
+```{r impact-data, echo=FALSE}
+# Numbers from vignettes/impact_data.json, updated by scripts/impact/update_impact.R
+impact <- jsonlite::read_json("vignettes/impact_data.json", simplifyVector = TRUE)
+fmt <- function(x) format(round(x), big.mark = ",", scientific = FALSE, trim = TRUE)
+more_than <- function(x, unit) {
+  x_floor <- floor(x / unit) * unit
+  if (x_floor == x) fmt(x) else paste("more than", fmt(x_floor))
+}
+impact_ranks <- impact$downloads$by_package
+impact_ranks <- impact_ranks[impact_ranks$package != "easystats", ]
+impact_ranks$pct <- 100 * impact_ranks$rank / impact$downloads$n_cran_packages
+impact_best <- impact_ranks[which.min(impact_ranks$rank), ]
+impact_notable <- c("modelsummary", "marginaleffects", "ggeffects", "sjPlot", "MuMIn", "ggstatsplot")
+impact_notable <- impact_notable[impact_notable %in% impact$revdeps$top$package]
+impact_updated <- max(as.Date(unlist(lapply(impact[-1], function(s) s$retrieved))))
+```
+
+*easystats* is part of the everyday toolkit of researchers across the sciences, and part of the infrastructure of the R ecosystem. As of `r month.name[as.integer(format(impact_updated, "%m"))]` `r format(impact_updated, "%Y")`:
+
+- 📦 **`r floor(impact$downloads$total / 1e6)` million downloads** from CRAN since `r format(as.Date(impact$downloads$first_day), "%Y")`, including `r round(impact$downloads$last12_total / 1e6, 1)` million in the last 12 months. *`r impact_best$package`* is in the **top `r ceiling(impact_best$pct)`%** of the `r fmt(floor(impact$downloads$n_cran_packages / 1000) * 1000)`+ CRAN packages, and all ten *easystats* packages are in the top `r ceiling(max(impact_ranks$pct))`%.
+- 🔗 **`r impact$revdeps$cran_total` CRAN packages** (about 1 in `r signif(impact$revdeps$n_cran_packages / impact$revdeps$cran_total, 1)`) depend on *easystats*, such as `r paste(paste0("*", impact_notable, "*")[-length(impact_notable)], collapse = ", ")` and *`r impact_notable[length(impact_notable)]`*.
+- 📚 Cited by **`r more_than(impact$citations$unique, 1000)` publications**, `r fmt(impact$citations$top1)` of which are among the 1% most cited in their field, and `r fmt(impact$citations$prestige_total)` of which appeared in journals such as *Nature*, *Science*, *PNAS*, *Nature Communications* and *eLife*.
+- 🌍 Cited in **`r if (impact$citations$n_fields == 26) "all 26 scientific fields" else paste(impact$citations$n_fields, "of the 26 scientific fields")`** of the OpenAlex classification, from ecology and agriculture to psychology, medicine and neuroscience, by researchers in **`r impact$citations$n_countries` countries**.
+- 🏥 Used beyond universities: `r more_than(impact$citations$works_with_company_or_hospital, 100)` citing publications have co-authors at hospitals or companies, and `r more_than(impact$citations$works_with_agency, 100)` at public agencies.
+- 🎓 Taught in textbooks such as Andy Field's *Discovering Statistics Using R and RStudio*, and recognised with the 2023 Mission Award of the Society for the Improvement of Psychological Science (SIPS).
+
+See the [Impact article](https://easystats.github.io/easystats/articles/impact.html) for more figures, details and sources.
+
 ## Installation
 
 [![CRAN_Status_Badge](https://www.r-pkg.org/badges/version/easystats)](https://cran.r-project.org/package=easystats) [![insight status badge](https://easystats.r-universe.dev/badges/easystats)](https://easystats.r-universe.dev) [![R-CMD-check](https://github.com/easystats/easystats/workflows/R-CMD-check/badge.svg?branch=main)](https://github.com/easystats/easystats/actions)

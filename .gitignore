@@ -54,3 +54,6 @@ README.html
 /.quarto/
 
 **/*.quarto_ipynb
+
+# Cache of the impact data script
+scripts/impact/cache/

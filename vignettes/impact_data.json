@@ -1,0 +1,3717 @@
+{
+  "updated": "2026-12-08",
+  "downloads": {
+    "retrieved": "2026-12-08",
+    "source": "cranlogs.r-pkg.org (Posit's CRAN mirror only)",
+    "first_day": "2019-03-05",
+    "last_day": "2026-12-06",
+    "total": 45404116,
+    "per_day_last_90d": 26941,
+    "by_year": [
+      {
+        "year": 2019,
+        "n": 633879,
+        "partial": false
+      },
+      {
+        "year": 2020,
+        "n": 2058870,
+        "partial": false
+      },
+      {
+        "year": 2021,
+        "n": 3423790,
+        "partial": false
+      },
+      {
+        "year": 2022,
+        "n": 6045852,
+        "partial": false
+      },
+      {
+        "year": 2023,
+        "n": 7011757,
+        "partial": false
+      },
+      {
+        "year": 2024,
+        "n": 6816116,
+        "partial": false
+      },
+      {
+        "year": 2025,
+        "n": 10591051,
+        "partial": false
+      },
+      {
+        "year": 2026,
+        "n": 8822801,
+        "partial": true
+      }
+    ],
+    "last12_window": [
+      "2025-12-01",
+      "2026-11-30"
+    ],
+    "last12_total": 9430031,
+    "n_cran_packages": 25960,
+    "by_package": [
+      {
+        "package": "insight",
+        "first_day": "2019-03-05",
+        "total": 12189177,
+        "last12": 2244277,
+        "rank": 252
+      },
+      {
+        "package": "datawizard",
+        "first_day": "2021-06-18",
+        "total": 8199729,
+        "last12": 1721093,
+        "rank": 287
+      },
+      {
+        "package": "bayestestR",
+        "first_day": "2019-04-08",
+        "total": 5475962,
+        "last12": 1192611,
+        "rank": 342
+      },
+      {
+        "package": "performance",
+        "first_day": "2019-04-24",
+        "total": 5678767,
+        "last12": 1319312,
+        "rank": 333
+      },
+      {
+        "package": "parameters",
+        "first_day": "2019-08-26",
+        "total": 5400912,
+        "last12": 1080566,
+        "rank": 360
+      },
+      {
+        "package": "effectsize",
+        "first_day": "2019-11-15",
+        "total": 4005686,
+        "last12": 784264,
+        "rank": 440
+      },
+      {
+        "package": "correlation",
+        "first_day": "2020-03-16",
+        "total": 1526461,
+        "last12": 314858,
+        "rank": 725
+      },
+      {
+        "package": "see",
+        "first_day": "2019-05-24",
+        "total": 1262111,
+        "last12": 295601,
+        "rank": 746
+      },
+      {
+        "package": "modelbased",
+        "first_day": "2020-01-12",
+        "total": 980460,
+        "last12": 285842,
+        "rank": 763
+      },
+      {
+        "package": "report",
+        "first_day": "2021-04-15",
+        "total": 460052,
+        "last12": 115468,
+        "rank": 1269
+      },
+      {
+        "package": "easystats",
+        "first_day": "2022-08-30",
+        "total": 224799,
+        "last12": 76139,
+        "rank": 1576
+      }
+    ],
+    "conda_total": 2205408,
+    "week": {
+      "start": "2026-10-05",
+      "end": "2026-10-11",
+      "total": 179795,
+      "n_countries": 161,
+      "n_lmic": 94,
+      "countries": [
+        {
+          "code": "US",
+          "n": 53563
+        },
+        {
+          "code": "NA",
+          "n": 34101
+        },
+        {
+          "code": "GB",
+          "n": 11293
+        },
+        {
+          "code": "CN",
+          "n": 7568
+        },
+        {
+          "code": "CA",
+          "n": 5209
+        },
+        {
+          "code": "DE",
+          "n": 4785
+        },
+        {
+          "code": "JP",
+          "n": 4721
+        },
+        {
+          "code": "FR",
+          "n": 3825
+        },
+        {
+          "code": "ES",
+          "n": 3428
+        },
+        {
+          "code": "ZA",
+          "n": 3207
+        },
+        {
+          "code": "AU",
+          "n": 3068
+        },
+        {
+          "code": "CH",
+          "n": 2945
+        },
+        {
+          "code": "NL",
+          "n": 2688
+        },
+        {
+          "code": "BR",
+          "n": 2418
+        },
+        {
+          "code": "IT",
+          "n": 2114
+        },
+        {
+          "code": "HK",
+          "n": 2107
+        },
+        {
+          "code": "DK",
+          "n": 1983
+        },
+        {
+          "code": "VN",
+          "n": 1714
+        },
+        {
+          "code": "KR",
+          "n": 1574
+        },
+        {
+          "code": "TR",
+          "n": 1351
+        },
+        {
+          "code": "CO",
+          "n": 1325
+        },
+        {
+          "code": "MX",
+          "n": 1302
+        },
+        {
+          "code": "ID",
+          "n": 1264
+        },
+        {
+          "code": "SE",
+          "n": 1242
+        },
+        {
+          "code": "AT",
+          "n": 1187
+        },
+        {
+          "code": "CL",
+          "n": 1135
+        },
+        {
+          "code": "RU",
+          "n": 1091
+        },
+        {
+          "code": "NO",
+          "n": 1078
+        },
+        {
+          "code": "IN",
+          "n": 1027
+        },
+        {
+          "code": "FI",
+          "n": 1020
+        },
+        {
+          "code": "BE",
+          "n": 995
+        },
+        {
+          "code": "AR",
+          "n": 732
+        },
+        {
+          "code": "PE",
+          "n": 698
+        },
+        {
+          "code": "HU",
+          "n": 696
+        },
+        {
+          "code": "RO",
+          "n": 667
+        },
+        {
+          "code": "SG",
+          "n": 617
+        },
+        {
+          "code": "PH",
+          "n": 601
+        },
+        {
+          "code": "TW",
+          "n": 600
+        },
+        {
+          "code": "PT",
+          "n": 540
+        },
+        {
+          "code": "NZ",
+          "n": 514
+        },
+        {
+          "code": "PL",
+          "n": 512
+        },
+        {
+          "code": "IE",
+          "n": 506
+        },
+        {
+          "code": "IL",
+          "n": 475
+        },
+        {
+          "code": "CZ",
+          "n": 456
+        },
+        {
+          "code": "TH",
+          "n": 391
+        },
+        {
+          "code": "LT",
+          "n": 258
+        },
+        {
+          "code": "LK",
+          "n": 248
+        },
+        {
+          "code": "EU",
+          "n": 242
+        },
+        {
+          "code": "UA",
+          "n": 203
+        },
+        {
+          "code": "KE",
+          "n": 202
+        },
+        {
+          "code": "GR",
+          "n": 194
+        },
+        {
+          "code": "EC",
+          "n": 174
+        },
+        {
+          "code": "MY",
+          "n": 152
+        },
+        {
+          "code": "AZ",
+          "n": 148
+        },
+        {
+          "code": "CR",
+          "n": 138
+        },
+        {
+          "code": "KZ",
+          "n": 136
+        },
+        {
+          "code": "IR",
+          "n": 114
+        },
+        {
+          "code": "IS",
+          "n": 111
+        },
+        {
+          "code": "RW",
+          "n": 102
+        },
+        {
+          "code": "TZ",
+          "n": 100
+        },
+        {
+          "code": "PK",
+          "n": 99
+        },
+        {
+          "code": "SA",
+          "n": 94
+        },
+        {
+          "code": "GH",
+          "n": 94
+        },
+        {
+          "code": "BD",
+          "n": 87
+        },
+        {
+          "code": "HR",
+          "n": 84
+        },
+        {
+          "code": "SN",
+          "n": 78
+        },
+        {
+          "code": "AE",
+          "n": 72
+        },
+        {
+          "code": "MA",
+          "n": 72
+        },
+        {
+          "code": "SK",
+          "n": 71
+        },
+        {
+          "code": "CY",
+          "n": 71
+        },
+        {
+          "code": "CI",
+          "n": 70
+        },
+        {
+          "code": "MO",
+          "n": 68
+        },
+        {
+          "code": "NP",
+          "n": 66
+        },
+        {
+          "code": "BJ",
+          "n": 65
+        },
+        {
+          "code": "GE",
+          "n": 61
+        },
+        {
+          "code": "SI",
+          "n": 58
+        },
+        {
+          "code": "MZ",
+          "n": 56
+        },
+        {
+          "code": "LV",
+          "n": 56
+        },
+        {
+          "code": "EE",
+          "n": 55
+        },
+        {
+          "code": "RS",
+          "n": 54
+        },
+        {
+          "code": "BG",
+          "n": 51
+        },
+        {
+          "code": "DZ",
+          "n": 50
+        },
+        {
+          "code": "ML",
+          "n": 50
+        },
+        {
+          "code": "KH",
+          "n": 48
+        },
+        {
+          "code": "GT",
+          "n": 48
+        },
+        {
+          "code": "VE",
+          "n": 46
+        },
+        {
+          "code": "MT",
+          "n": 45
+        },
+        {
+          "code": "NG",
+          "n": 44
+        },
+        {
+          "code": "UY",
+          "n": 43
+        },
+        {
+          "code": "EG",
+          "n": 42
+        },
+        {
+          "code": "BO",
+          "n": 40
+        },
+        {
+          "code": "MG",
+          "n": 40
+        },
+        {
+          "code": "LU",
+          "n": 39
+        },
+        {
+          "code": "BF",
+          "n": 38
+        },
+        {
+          "code": "ET",
+          "n": 38
+        },
+        {
+          "code": "MN",
+          "n": 37
+        },
+        {
+          "code": "MU",
+          "n": 37
+        },
+        {
+          "code": "LS",
+          "n": 36
+        },
+        {
+          "code": "SC",
+          "n": 35
+        },
+        {
+          "code": "SV",
+          "n": 34
+        },
+        {
+          "code": "AO",
+          "n": 33
+        },
+        {
+          "code": "ZW",
+          "n": 28
+        },
+        {
+          "code": "PA",
+          "n": 28
+        },
+        {
+          "code": "OM",
+          "n": 27
+        },
+        {
+          "code": "PR",
+          "n": 26
+        },
+        {
+          "code": "DO",
+          "n": 25
+        },
+        {
+          "code": "A2",
+          "n": 23
+        },
+        {
+          "code": "QA",
+          "n": 23
+        },
+        {
+          "code": "TN",
+          "n": 23
+        },
+        {
+          "code": "UG",
+          "n": 22
+        },
+        {
+          "code": "GU",
+          "n": 21
+        },
+        {
+          "code": "MD",
+          "n": 20
+        },
+        {
+          "code": "TJ",
+          "n": 16
+        },
+        {
+          "code": "CG",
+          "n": 15
+        },
+        {
+          "code": "JO",
+          "n": 14
+        },
+        {
+          "code": "KW",
+          "n": 14
+        },
+        {
+          "code": "CW",
+          "n": 14
+        },
+        {
+          "code": "HN",
+          "n": 14
+        },
+        {
+          "code": "AM",
+          "n": 14
+        },
+        {
+          "code": "MK",
+          "n": 13
+        },
+        {
+          "code": "GN",
+          "n": 13
+        },
+        {
+          "code": "JM",
+          "n": 12
+        },
+        {
+          "code": "SY",
+          "n": 12
+        },
+        {
+          "code": "MC",
+          "n": 12
+        },
+        {
+          "code": "MW",
+          "n": 12
+        },
+        {
+          "code": "PS",
+          "n": 11
+        },
+        {
+          "code": "BY",
+          "n": 10
+        },
+        {
+          "code": "TT",
+          "n": 10
+        },
+        {
+          "code": "MH",
+          "n": 10
+        },
+        {
+          "code": "UZ",
+          "n": 9
+        },
+        {
+          "code": "BI",
+          "n": 9
+        },
+        {
+          "code": "ZM",
+          "n": 9
+        },
+        {
+          "code": "YE",
+          "n": 9
+        },
+        {
+          "code": "MQ",
+          "n": 9
+        },
+        {
+          "code": "GL",
+          "n": 8
+        },
+        {
+          "code": "GQ",
+          "n": 8
+        },
+        {
+          "code": "BT",
+          "n": 8
+        },
+        {
+          "code": "BA",
+          "n": 7
+        },
+        {
+          "code": "NI",
+          "n": 7
+        },
+        {
+          "code": "SB",
+          "n": 6
+        },
+        {
+          "code": "SO",
+          "n": 6
+        },
+        {
+          "code": "JE",
+          "n": 5
+        },
+        {
+          "code": "PY",
+          "n": 5
+        },
+        {
+          "code": "CD",
+          "n": 5
+        },
+        {
+          "code": "BB",
+          "n": 5
+        },
+        {
+          "code": "GP",
+          "n": 4
+        },
+        {
+          "code": "NE",
+          "n": 4
+        },
+        {
+          "code": "GA",
+          "n": 3
+        },
+        {
+          "code": "VU",
+          "n": 3
+        },
+        {
+          "code": "BH",
+          "n": 3
+        },
+        {
+          "code": "SL",
+          "n": 3
+        },
+        {
+          "code": "AL",
+          "n": 2
+        },
+        {
+          "code": "PF",
+          "n": 2
+        },
+        {
+          "code": "FO",
+          "n": 2
+        },
+        {
+          "code": "TG",
+          "n": 2
+        },
+        {
+          "code": "TO",
+          "n": 1
+        },
+        {
+          "code": "LB",
+          "n": 1
+        },
+        {
+          "code": "KG",
+          "n": 1
+        },
+        {
+          "code": "GY",
+          "n": 1
+        },
+        {
+          "code": "A1",
+          "n": 1
+        },
+        {
+          "code": "LA",
+          "n": 1
+        },
+        {
+          "code": "GD",
+          "n": 1
+        },
+        {
+          "code": "BW",
+          "n": 1
+        },
+        {
+          "code": "IQ",
+          "n": 1
+        },
+        {
+          "code": "ME",
+          "n": 1
+        }
+      ]
+    }
+  },
+  "revdeps": {
+    "retrieved": "2026-12-08",
+    "n_cran_packages": 25960,
+    "cran_direct": 96,
+    "cran_indirect": 157,
+    "cran_total": 253,
+    "cran_suggests_only": 51,
+    "bioc_total": 10,
+    "downstream_downloads_last12m": 5988672,
+    "downloads_window": [
+      "2025-12-01",
+      "2026-11-30"
+    ],
+    "direct_by_package": [
+      {
+        "package": "insight",
+        "n": 40
+      },
+      {
+        "package": "datawizard",
+        "n": 7
+      },
+      {
+        "package": "bayestestR",
+        "n": 20
+      },
+      {
+        "package": "performance",
+        "n": 24
+      },
+      {
+        "package": "parameters",
+        "n": 18
+      },
+      {
+        "package": "effectsize",
+        "n": 16
+      },
+      {
+        "package": "correlation",
+        "n": 8
+      },
+      {
+        "package": "see",
+        "n": 3
+      },
+      {
+        "package": "modelbased",
+        "n": 1
+      },
+      {
+        "package": "report",
+        "n": 1
+      },
+      {
+        "package": "easystats",
+        "n": 0
+      }
+    ],
+    "top": [
+      {
+        "package": "effects",
+        "uses": "insight",
+        "downloads_last12m": 503971
+      },
+      {
+        "package": "modelsummary",
+        "uses": "insight, parameters, performance",
+        "downloads_last12m": 460732
+      },
+      {
+        "package": "marginaleffects",
+        "uses": "insight",
+        "downloads_last12m": 427624
+      },
+      {
+        "package": "ggeffects",
+        "uses": "datawizard, insight",
+        "downloads_last12m": 404935
+      },
+      {
+        "package": "sjlabelled",
+        "uses": "datawizard, insight",
+        "downloads_last12m": 337007
+      },
+      {
+        "package": "sjmisc",
+        "uses": "datawizard, insight",
+        "downloads_last12m": 301233
+      },
+      {
+        "package": "sjPlot",
+        "uses": "bayestestR, datawizard, insight, parameters, performance",
+        "downloads_last12m": 297962
+      },
+      {
+        "package": "MuMIn",
+        "uses": "insight",
+        "downloads_last12m": 264924
+      },
+      {
+        "package": "sjstats",
+        "uses": "datawizard, effectsize, insight, parameters, performance",
+        "downloads_last12m": 239445
+      },
+      {
+        "package": "ggstatsplot",
+        "uses": "correlation, datawizard, insight, parameters, performance",
+        "downloads_last12m": 116429
+      },
+      {
+        "package": "statsExpressions",
+        "uses": "bayestestR, correlation, datawizard, effectsize, insight, parameters, performance",
+        "downloads_last12m": 107945
+      },
+      {
+        "package": "dotwhisker",
+        "uses": "parameters, performance",
+        "downloads_last12m": 63400
+      },
+      {
+        "package": "candisc",
+        "uses": "insight",
+        "downloads_last12m": 51138
+      },
+      {
+        "package": "ordbetareg",
+        "uses": "insight",
+        "downloads_last12m": 45335
+      },
+      {
+        "package": "piecewiseSEM",
+        "uses": "performance",
+        "downloads_last12m": 39541
+      }
+    ]
+  },
+  "citations": {
+    "retrieved": "2026-12-08",
+    "source": "OpenAlex (CC0)",
+    "papers": [
+      {
+        "paper": "insight | JOSS 2019",
+        "doi": "10.21105/joss.01412",
+        "cited_by": 174
+      },
+      {
+        "paper": "bayestestR | JOSS 2019",
+        "doi": "10.21105/joss.01541",
+        "cited_by": 1777
+      },
+      {
+        "paper": "bayestestR | Frontiers 2019",
+        "doi": "10.3389/fpsyg.2019.02767",
+        "cited_by": 1197
+      },
+      {
+        "paper": "bayestestR | CRAN",
+        "doi": "10.32614/cran.package.bayestestr",
+        "cited_by": 16
+      },
+      {
+        "paper": "correlation | JOSS 2020",
+        "doi": "10.21105/joss.02306",
+        "cited_by": 620
+      },
+      {
+        "paper": "correlation | CRAN",
+        "doi": "10.32614/cran.package.correlation",
+        "cited_by": 27
+      },
+      {
+        "paper": "parameters | JOSS 2020",
+        "doi": "10.21105/joss.02445",
+        "cited_by": 678
+      },
+      {
+        "paper": "parameters | CRAN",
+        "doi": "10.32614/cran.package.parameters",
+        "cited_by": 14
+      },
+      {
+        "paper": "effectsize | JOSS 2020",
+        "doi": "10.21105/joss.02815",
+        "cited_by": 2641
+      },
+      {
+        "paper": "effectsize | CRAN",
+        "doi": "10.32614/cran.package.effectsize",
+        "cited_by": 62
+      },
+      {
+        "paper": "performance | JOSS 2021",
+        "doi": "10.21105/joss.03139",
+        "cited_by": 7272
+      },
+      {
+        "paper": "performance | CRAN",
+        "doi": "10.32614/cran.package.performance",
+        "cited_by": 529
+      },
+      {
+        "paper": "performance | outliers, BRM 2024",
+        "doi": "10.3758/s13428-024-02356-w",
+        "cited_by": 81
+      },
+      {
+        "paper": "see | JOSS 2021",
+        "doi": "10.21105/joss.03393",
+        "cited_by": 176
+      },
+      {
+        "paper": "datawizard | JOSS 2022",
+        "doi": "10.21105/joss.04684",
+        "cited_by": 84
+      },
+      {
+        "paper": "modelbased | JOSS 2025",
+        "doi": "10.21105/joss.07969",
+        "cited_by": 55
+      },
+      {
+        "paper": "modelbased | CRAN",
+        "doi": "10.32614/cran.package.modelbased",
+        "cited_by": 92
+      },
+      {
+        "paper": "report | CRAN",
+        "doi": "10.32614/cran.package.report",
+        "cited_by": 25
+      },
+      {
+        "paper": "easystats | CRAN",
+        "doi": "10.32614/cran.package.easystats",
+        "cited_by": 143
+      }
+    ],
+    "unique": 13547,
+    "by_year": [
+      {
+        "year": 2019,
+        "n": 19,
+        "partial": false
+      },
+      {
+        "year": 2020,
+        "n": 175,
+        "partial": false
+      },
+      {
+        "year": 2021,
+        "n": 654,
+        "partial": false
+      },
+      {
+        "year": 2022,
+        "n": 1220,
+        "partial": false
+      },
+      {
+        "year": 2023,
+        "n": 1710,
+        "partial": false
+      },
+      {
+        "year": 2024,
+        "n": 2297,
+        "partial": false
+      },
+      {
+        "year": 2025,
+        "n": 3090,
+        "partial": false
+      },
+      {
+        "year": 2026,
+        "n": 4356,
+        "partial": true
+      }
+    ],
+    "by_package": [
+      {
+        "package": "performance",
+        "n": 7477
+      },
+      {
+        "package": "effectsize",
+        "n": 2552
+      },
+      {
+        "package": "bayestestR",
+        "n": 2449
+      },
+      {
+        "package": "parameters",
+        "n": 646
+      },
+      {
+        "package": "correlation",
+        "n": 580
+      },
+      {
+        "package": "insight",
+        "n": 166
+      },
+      {
+        "package": "see",
+        "n": 164
+      },
+      {
+        "package": "modelbased",
+        "n": 145
+      },
+      {
+        "package": "easystats",
+        "n": 137
+      },
+      {
+        "package": "datawizard",
+        "n": 79
+      },
+      {
+        "package": "report",
+        "n": 26
+      }
+    ],
+    "second_order": 134738,
+    "top1": 293,
+    "top10": 2509,
+    "n_fields": 26,
+    "n_subfields": 216,
+    "fields": [
+      {
+        "field": "Agricultural and Biological Sciences",
+        "n": 2974,
+        "domain": "Life Sciences",
+        "top_subfields": "Ecology, Evolution, Behavior and Systematics; Insect Science; Plant Science"
+      },
+      {
+        "field": "Environmental Science",
+        "n": 2919,
+        "domain": "Physical Sciences",
+        "top_subfields": "Ecology; Nature and Landscape Conservation; Global and Planetary Change"
+      },
+      {
+        "field": "Psychology",
+        "n": 1630,
+        "domain": "Social Sciences",
+        "top_subfields": "Experimental and Cognitive Psychology; Clinical Psychology; Developmental and Educational Psychology"
+      },
+      {
+        "field": "Medicine",
+        "n": 1415,
+        "domain": "Health Sciences",
+        "top_subfields": "Public Health, Environmental and Occupational Health; Psychiatry and Mental health; Orthopedics and Sports Medicine"
+      },
+      {
+        "field": "Neuroscience",
+        "n": 1341,
+        "domain": "Life Sciences",
+        "top_subfields": "Cognitive Neuroscience; Neurology; Cellular and Molecular Neuroscience"
+      },
+      {
+        "field": "Social Sciences",
+        "n": 833,
+        "domain": "Social Sciences",
+        "top_subfields": "Sociology and Political Science; Education; Linguistics and Language"
+      },
+      {
+        "field": "Biochemistry, Genetics and Molecular Biology",
+        "n": 379,
+        "domain": "Life Sciences",
+        "top_subfields": "Genetics; Molecular Biology; Cell Biology"
+      },
+      {
+        "field": "Computer Science",
+        "n": 265,
+        "domain": "Physical Sciences",
+        "top_subfields": "Artificial Intelligence; Human-Computer Interaction; Computer Vision and Pattern Recognition"
+      },
+      {
+        "field": "Earth and Planetary Sciences",
+        "n": 265,
+        "domain": "Physical Sciences",
+        "top_subfields": "Oceanography; Atmospheric Science; Paleontology"
+      },
+      {
+        "field": "Mathematics",
+        "n": 252,
+        "domain": "Physical Sciences",
+        "top_subfields": "Statistics and Probability; Modeling and Simulation; Applied Mathematics"
+      },
+      {
+        "field": "Immunology and Microbiology",
+        "n": 230,
+        "domain": "Life Sciences",
+        "top_subfields": "Parasitology; Immunology; Microbiology"
+      },
+      {
+        "field": "Decision Sciences",
+        "n": 191,
+        "domain": "Social Sciences",
+        "top_subfields": "General Decision Sciences; Management Science and Operations Research; Statistics, Probability and Uncertainty"
+      },
+      {
+        "field": "Arts and Humanities",
+        "n": 166,
+        "domain": "Social Sciences",
+        "top_subfields": "Language and Linguistics; Philosophy; Visual Arts and Performing Arts"
+      },
+      {
+        "field": "Health Professions",
+        "n": 160,
+        "domain": "Health Sciences",
+        "top_subfields": "Speech and Hearing; Physical Therapy, Sports Therapy and Rehabilitation; General Health Professions"
+      },
+      {
+        "field": "Engineering",
+        "n": 151,
+        "domain": "Physical Sciences",
+        "top_subfields": "Biomedical Engineering; Safety, Risk, Reliability and Quality; Building and Construction"
+      },
+      {
+        "field": "Business, Management and Accounting",
+        "n": 100,
+        "domain": "Social Sciences",
+        "top_subfields": "Organizational Behavior and Human Resource Management; Marketing; Strategy and Management"
+      },
+      {
+        "field": "Economics, Econometrics and Finance",
+        "n": 66,
+        "domain": "Social Sciences",
+        "top_subfields": "Economics and Econometrics; Finance; General Economics, Econometrics and Finance"
+      },
+      {
+        "field": "Nursing",
+        "n": 52,
+        "domain": "Health Sciences",
+        "top_subfields": "Nutrition and Dietetics; Research and Theory; Leadership and Management"
+      },
+      {
+        "field": "Veterinary",
+        "n": 38,
+        "domain": "Health Sciences",
+        "top_subfields": "Small Animals; Equine"
+      },
+      {
+        "field": "Physics and Astronomy",
+        "n": 33,
+        "domain": "Physical Sciences",
+        "top_subfields": "Acoustics and Ultrasonics; Astronomy and Astrophysics; Radiation"
+      },
+      {
+        "field": "Dentistry",
+        "n": 21,
+        "domain": "Health Sciences",
+        "top_subfields": "Oral Surgery; General Dentistry; Orthodontics"
+      },
+      {
+        "field": "Pharmacology, Toxicology and Pharmaceutics",
+        "n": 19,
+        "domain": "Life Sciences",
+        "top_subfields": "Toxicology; Pharmacology"
+      },
+      {
+        "field": "Energy",
+        "n": 10,
+        "domain": "Physical Sciences",
+        "top_subfields": "Renewable Energy, Sustainability and the Environment; Fuel Technology; General Energy"
+      },
+      {
+        "field": "Chemistry",
+        "n": 9,
+        "domain": "Physical Sciences",
+        "top_subfields": "Analytical Chemistry; Organic Chemistry; Spectroscopy"
+      },
+      {
+        "field": "Materials Science",
+        "n": 7,
+        "domain": "Physical Sciences",
+        "top_subfields": "Materials Chemistry; Biomaterials; Polymers and Plastics"
+      },
+      {
+        "field": "Chemical Engineering",
+        "n": 4,
+        "domain": "Physical Sciences",
+        "top_subfields": "Filtration and Separation; Chemical Health and Safety; Fluid Flow and Transfer Processes"
+      }
+    ],
+    "n_countries": 171,
+    "n_lmic": 92,
+    "countries": [
+      {
+        "code": "US",
+        "n": 3991,
+        "name": "United States",
+        "lmic": false
+      },
+      {
+        "code": "DE",
+        "n": 2122,
+        "name": "Germany",
+        "lmic": false
+      },
+      {
+        "code": "GB",
+        "n": 1832,
+        "name": "United Kingdom",
+        "lmic": false
+      },
+      {
+        "code": "CA",
+        "n": 1142,
+        "name": "Canada",
+        "lmic": false
+      },
+      {
+        "code": "FR",
+        "n": 978,
+        "name": "France",
+        "lmic": false
+      },
+      {
+        "code": "AU",
+        "n": 963,
+        "name": "Australia",
+        "lmic": false
+      },
+      {
+        "code": "ES",
+        "n": 815,
+        "name": "Spain",
+        "lmic": false
+      },
+      {
+        "code": "IT",
+        "n": 738,
+        "name": "Italy",
+        "lmic": false
+      },
+      {
+        "code": "NL",
+        "n": 667,
+        "name": "Netherlands",
+        "lmic": false
+      },
+      {
+        "code": "CH",
+        "n": 659,
+        "name": "Switzerland",
+        "lmic": false
+      },
+      {
+        "code": "CN",
+        "n": 580,
+        "name": "China",
+        "lmic": true
+      },
+      {
+        "code": "BR",
+        "n": 548,
+        "name": "Brazil",
+        "lmic": true
+      },
+      {
+        "code": "SE",
+        "n": 485,
+        "name": "Sweden",
+        "lmic": false
+      },
+      {
+        "code": "BE",
+        "n": 375,
+        "name": "Belgium",
+        "lmic": false
+      },
+      {
+        "code": "NO",
+        "n": 361,
+        "name": "Norway",
+        "lmic": false
+      },
+      {
+        "code": "AT",
+        "n": 338,
+        "name": "Austria",
+        "lmic": false
+      },
+      {
+        "code": "PL",
+        "n": 332,
+        "name": "Poland",
+        "lmic": false
+      },
+      {
+        "code": "FI",
+        "n": 322,
+        "name": "Finland",
+        "lmic": false
+      },
+      {
+        "code": "JP",
+        "n": 313,
+        "name": "Japan",
+        "lmic": false
+      },
+      {
+        "code": "PT",
+        "n": 284,
+        "name": "Portugal",
+        "lmic": false
+      },
+      {
+        "code": "CZ",
+        "n": 273,
+        "name": "Czechia",
+        "lmic": false
+      },
+      {
+        "code": "DK",
+        "n": 249,
+        "name": "Denmark",
+        "lmic": false
+      },
+      {
+        "code": "ZA",
+        "n": 224,
+        "name": "South Africa",
+        "lmic": true
+      },
+      {
+        "code": "NZ",
+        "n": 189,
+        "name": "New Zealand",
+        "lmic": false
+      },
+      {
+        "code": "AR",
+        "n": 187,
+        "name": "Argentina",
+        "lmic": true
+      },
+      {
+        "code": "MX",
+        "n": 184,
+        "name": "Mexico",
+        "lmic": true
+      },
+      {
+        "code": "IL",
+        "n": 170,
+        "name": "Israel",
+        "lmic": false
+      },
+      {
+        "code": "CL",
+        "n": 144,
+        "name": "Chile",
+        "lmic": false
+      },
+      {
+        "code": "SG",
+        "n": 122,
+        "name": "Singapore",
+        "lmic": false
+      },
+      {
+        "code": "HU",
+        "n": 121,
+        "name": "Hungary",
+        "lmic": false
+      },
+      {
+        "code": "IN",
+        "n": 119,
+        "name": "India",
+        "lmic": true
+      },
+      {
+        "code": "IE",
+        "n": 118,
+        "name": "Ireland",
+        "lmic": false
+      },
+      {
+        "code": "TR",
+        "n": 99,
+        "name": "Turkiye",
+        "lmic": true
+      },
+      {
+        "code": "HK",
+        "n": 96,
+        "name": "Hong Kong SAR, China",
+        "lmic": false
+      },
+      {
+        "code": "ID",
+        "n": 94,
+        "name": "Indonesia",
+        "lmic": true
+      },
+      {
+        "code": "CO",
+        "n": 92,
+        "name": "Colombia",
+        "lmic": true
+      },
+      {
+        "code": "KR",
+        "n": 87,
+        "name": "Korea, Rep.",
+        "lmic": false
+      },
+      {
+        "code": "MY",
+        "n": 73,
+        "name": "Malaysia",
+        "lmic": true
+      },
+      {
+        "code": "GR",
+        "n": 69,
+        "name": "Greece",
+        "lmic": false
+      },
+      {
+        "code": "RU",
+        "n": 66,
+        "name": "Russian Federation",
+        "lmic": false
+      },
+      {
+        "code": "SI",
+        "n": 63,
+        "name": "Slovenia",
+        "lmic": false
+      },
+      {
+        "code": "SK",
+        "n": 62,
+        "name": "Slovak Republic",
+        "lmic": false
+      },
+      {
+        "code": "EE",
+        "n": 61,
+        "name": "Estonia",
+        "lmic": false
+      },
+      {
+        "code": "PE",
+        "n": 58,
+        "name": "Peru",
+        "lmic": true
+      },
+      {
+        "code": "KE",
+        "n": 57,
+        "name": "Kenya",
+        "lmic": true
+      },
+      {
+        "code": "RO",
+        "n": 57,
+        "name": "Romania",
+        "lmic": false
+      },
+      {
+        "code": "TW",
+        "n": 56,
+        "name": {},
+        "lmic": false
+      },
+      {
+        "code": "RS",
+        "n": 43,
+        "name": "Serbia",
+        "lmic": true
+      },
+      {
+        "code": "TH",
+        "n": 42,
+        "name": "Thailand",
+        "lmic": true
+      },
+      {
+        "code": "EC",
+        "n": 39,
+        "name": "Ecuador",
+        "lmic": true
+      },
+      {
+        "code": "PH",
+        "n": 38,
+        "name": "Philippines",
+        "lmic": true
+      },
+      {
+        "code": "SA",
+        "n": 38,
+        "name": "Saudi Arabia",
+        "lmic": false
+      },
+      {
+        "code": "HR",
+        "n": 35,
+        "name": "Croatia",
+        "lmic": false
+      },
+      {
+        "code": "NG",
+        "n": 35,
+        "name": "Nigeria",
+        "lmic": true
+      },
+      {
+        "code": "UY",
+        "n": 35,
+        "name": "Uruguay",
+        "lmic": false
+      },
+      {
+        "code": "IR",
+        "n": 33,
+        "name": "Iran, Islamic Rep.",
+        "lmic": true
+      },
+      {
+        "code": "PA",
+        "n": 33,
+        "name": "Panama",
+        "lmic": false
+      },
+      {
+        "code": "UA",
+        "n": 33,
+        "name": "Ukraine",
+        "lmic": true
+      },
+      {
+        "code": "AE",
+        "n": 32,
+        "name": "United Arab Emirates",
+        "lmic": false
+      },
+      {
+        "code": "CR",
+        "n": 29,
+        "name": "Costa Rica",
+        "lmic": false
+      },
+      {
+        "code": "IS",
+        "n": 29,
+        "name": "Iceland",
+        "lmic": false
+      },
+      {
+        "code": "EG",
+        "n": 25,
+        "name": "Egypt, Arab Rep.",
+        "lmic": true
+      },
+      {
+        "code": "VN",
+        "n": 24,
+        "name": "Viet Nam",
+        "lmic": true
+      },
+      {
+        "code": "BD",
+        "n": 23,
+        "name": "Bangladesh",
+        "lmic": true
+      },
+      {
+        "code": "LU",
+        "n": 23,
+        "name": "Luxembourg",
+        "lmic": false
+      },
+      {
+        "code": "MA",
+        "n": 23,
+        "name": "Morocco",
+        "lmic": true
+      },
+      {
+        "code": "CY",
+        "n": 22,
+        "name": "Cyprus",
+        "lmic": false
+      },
+      {
+        "code": "GH",
+        "n": 22,
+        "name": "Ghana",
+        "lmic": true
+      },
+      {
+        "code": "TZ",
+        "n": 20,
+        "name": "Tanzania",
+        "lmic": true
+      },
+      {
+        "code": "BG",
+        "n": 19,
+        "name": "Bulgaria",
+        "lmic": false
+      },
+      {
+        "code": "GP",
+        "n": 19,
+        "name": {},
+        "lmic": false
+      },
+      {
+        "code": "UG",
+        "n": 19,
+        "name": "Uganda",
+        "lmic": true
+      },
+      {
+        "code": "CM",
+        "n": 18,
+        "name": "Cameroon",
+        "lmic": true
+      },
+      {
+        "code": "ET",
+        "n": 18,
+        "name": "Ethiopia",
+        "lmic": true
+      },
+      {
+        "code": "LT",
+        "n": 18,
+        "name": "Lithuania",
+        "lmic": false
+      },
+      {
+        "code": "PK",
+        "n": 17,
+        "name": "Pakistan",
+        "lmic": true
+      },
+      {
+        "code": "LV",
+        "n": 16,
+        "name": "Latvia",
+        "lmic": false
+      },
+      {
+        "code": "MG",
+        "n": 16,
+        "name": "Madagascar",
+        "lmic": true
+      },
+      {
+        "code": "DZ",
+        "n": 15,
+        "name": "Algeria",
+        "lmic": true
+      },
+      {
+        "code": "PR",
+        "n": 15,
+        "name": "Puerto Rico (US)",
+        "lmic": false
+      },
+      {
+        "code": "RE",
+        "n": 12,
+        "name": {},
+        "lmic": false
+      },
+      {
+        "code": "TN",
+        "n": 12,
+        "name": "Tunisia",
+        "lmic": true
+      },
+      {
+        "code": "BJ",
+        "n": 11,
+        "name": "Benin",
+        "lmic": true
+      },
+      {
+        "code": "BO",
+        "n": 11,
+        "name": "Bolivia",
+        "lmic": true
+      },
+      {
+        "code": "NP",
+        "n": 11,
+        "name": "Nepal",
+        "lmic": true
+      },
+      {
+        "code": "BF",
+        "n": 10,
+        "name": "Burkina Faso",
+        "lmic": true
+      },
+      {
+        "code": "MZ",
+        "n": 10,
+        "name": "Mozambique",
+        "lmic": true
+      },
+      {
+        "code": "NA",
+        "n": 10,
+        "name": "Namibia",
+        "lmic": true
+      },
+      {
+        "code": "SN",
+        "n": 10,
+        "name": "Senegal",
+        "lmic": true
+      },
+      {
+        "code": "CD",
+        "n": 9,
+        "name": "Congo, Dem. Rep.",
+        "lmic": true
+      },
+      {
+        "code": "CU",
+        "n": 9,
+        "name": "Cuba",
+        "lmic": true
+      },
+      {
+        "code": "GF",
+        "n": 9,
+        "name": {},
+        "lmic": false
+      },
+      {
+        "code": "MO",
+        "n": 9,
+        "name": "Macao SAR, China",
+        "lmic": false
+      },
+      {
+        "code": "ZM",
+        "n": 9,
+        "name": "Zambia",
+        "lmic": true
+      },
+      {
+        "code": "ZW",
+        "n": 9,
+        "name": "Zimbabwe",
+        "lmic": true
+      },
+      {
+        "code": "CI",
+        "n": 8,
+        "name": "Cote d'Ivoire",
+        "lmic": true
+      },
+      {
+        "code": "HN",
+        "n": 8,
+        "name": "Honduras",
+        "lmic": true
+      },
+      {
+        "code": "KZ",
+        "n": 8,
+        "name": "Kazakhstan",
+        "lmic": true
+      },
+      {
+        "code": "LB",
+        "n": 8,
+        "name": "Lebanon",
+        "lmic": true
+      },
+      {
+        "code": "BA",
+        "n": 7,
+        "name": "Bosnia and Herzegovina",
+        "lmic": true
+      },
+      {
+        "code": "BW",
+        "n": 7,
+        "name": "Botswana",
+        "lmic": true
+      },
+      {
+        "code": "GE",
+        "n": 7,
+        "name": "Georgia",
+        "lmic": true
+      },
+      {
+        "code": "NC",
+        "n": 7,
+        "name": "New Caledonia",
+        "lmic": false
+      },
+      {
+        "code": "PY",
+        "n": 7,
+        "name": "Paraguay",
+        "lmic": true
+      },
+      {
+        "code": "QA",
+        "n": 7,
+        "name": "Qatar",
+        "lmic": false
+      },
+      {
+        "code": "GT",
+        "n": 6,
+        "name": "Guatemala",
+        "lmic": true
+      },
+      {
+        "code": "JO",
+        "n": 6,
+        "name": "Jordan",
+        "lmic": true
+      },
+      {
+        "code": "KH",
+        "n": 6,
+        "name": "Cambodia",
+        "lmic": true
+      },
+      {
+        "code": "LK",
+        "n": 6,
+        "name": "Sri Lanka",
+        "lmic": true
+      },
+      {
+        "code": "PF",
+        "n": 6,
+        "name": "French Polynesia",
+        "lmic": false
+      },
+      {
+        "code": "AL",
+        "n": 5,
+        "name": "Albania",
+        "lmic": true
+      },
+      {
+        "code": "BN",
+        "n": 5,
+        "name": "Brunei Darussalam",
+        "lmic": false
+      },
+      {
+        "code": "CG",
+        "n": 5,
+        "name": "Congo, Rep.",
+        "lmic": true
+      },
+      {
+        "code": "GA",
+        "n": 5,
+        "name": "Gabon",
+        "lmic": true
+      },
+      {
+        "code": "GL",
+        "n": 5,
+        "name": "Greenland",
+        "lmic": false
+      },
+      {
+        "code": "MN",
+        "n": 5,
+        "name": "Mongolia",
+        "lmic": true
+      },
+      {
+        "code": "MW",
+        "n": 5,
+        "name": "Malawi",
+        "lmic": true
+      },
+      {
+        "code": "VE",
+        "n": 5,
+        "name": "Venezuela, RB",
+        "lmic": true
+      },
+      {
+        "code": "BY",
+        "n": 4,
+        "name": "Belarus",
+        "lmic": true
+      },
+      {
+        "code": "KW",
+        "n": 4,
+        "name": "Kuwait",
+        "lmic": false
+      },
+      {
+        "code": "LY",
+        "n": 4,
+        "name": "Libya",
+        "lmic": true
+      },
+      {
+        "code": "MC",
+        "n": 4,
+        "name": "Monaco",
+        "lmic": false
+      },
+      {
+        "code": "MM",
+        "n": 4,
+        "name": "Myanmar",
+        "lmic": true
+      },
+      {
+        "code": "PW",
+        "n": 4,
+        "name": "Palau",
+        "lmic": false
+      },
+      {
+        "code": "RW",
+        "n": 4,
+        "name": "Rwanda",
+        "lmic": true
+      },
+      {
+        "code": "SV",
+        "n": 4,
+        "name": "El Salvador",
+        "lmic": true
+      },
+      {
+        "code": "AM",
+        "n": 3,
+        "name": "Armenia",
+        "lmic": true
+      },
+      {
+        "code": "BS",
+        "n": 3,
+        "name": "Bahamas, The",
+        "lmic": false
+      },
+      {
+        "code": "DO",
+        "n": 3,
+        "name": "Dominican Republic",
+        "lmic": true
+      },
+      {
+        "code": "FJ",
+        "n": 3,
+        "name": "Fiji",
+        "lmic": true
+      },
+      {
+        "code": "FK",
+        "n": 3,
+        "name": {},
+        "lmic": false
+      },
+      {
+        "code": "GN",
+        "n": 3,
+        "name": "Guinea",
+        "lmic": true
+      },
+      {
+        "code": "GY",
+        "n": 3,
+        "name": "Guyana",
+        "lmic": false
+      },
+      {
+        "code": "ML",
+        "n": 3,
+        "name": "Mali",
+        "lmic": true
+      },
+      {
+        "code": "PG",
+        "n": 3,
+        "name": "Papua New Guinea",
+        "lmic": true
+      },
+      {
+        "code": "TT",
+        "n": 3,
+        "name": "Trinidad and Tobago",
+        "lmic": false
+      },
+      {
+        "code": "UZ",
+        "n": 3,
+        "name": "Uzbekistan",
+        "lmic": true
+      },
+      {
+        "code": "BI",
+        "n": 2,
+        "name": "Burundi",
+        "lmic": true
+      },
+      {
+        "code": "BZ",
+        "n": 2,
+        "name": "Belize",
+        "lmic": true
+      },
+      {
+        "code": "FO",
+        "n": 2,
+        "name": "Faroe Islands",
+        "lmic": false
+      },
+      {
+        "code": "GU",
+        "n": 2,
+        "name": "Guam",
+        "lmic": false
+      },
+      {
+        "code": "JE",
+        "n": 2,
+        "name": {},
+        "lmic": false
+      },
+      {
+        "code": "KN",
+        "n": 2,
+        "name": "St. Kitts and Nevis",
+        "lmic": false
+      },
+      {
+        "code": "KY",
+        "n": 2,
+        "name": "Cayman Islands",
+        "lmic": false
+      },
+      {
+        "code": "LA",
+        "n": 2,
+        "name": "Lao PDR",
+        "lmic": true
+      },
+      {
+        "code": "MK",
+        "n": 2,
+        "name": "North Macedonia",
+        "lmic": true
+      },
+      {
+        "code": "MU",
+        "n": 2,
+        "name": "Mauritius",
+        "lmic": true
+      },
+      {
+        "code": "NI",
+        "n": 2,
+        "name": "Nicaragua",
+        "lmic": true
+      },
+      {
+        "code": "SD",
+        "n": 2,
+        "name": "Sudan",
+        "lmic": true
+      },
+      {
+        "code": "SJ",
+        "n": 2,
+        "name": {},
+        "lmic": false
+      },
+      {
+        "code": "SZ",
+        "n": 2,
+        "name": "Eswatini",
+        "lmic": true
+      },
+      {
+        "code": "AS",
+        "n": 1,
+        "name": "American Samoa",
+        "lmic": false
+      },
+      {
+        "code": "BB",
+        "n": 1,
+        "name": "Barbados",
+        "lmic": false
+      },
+      {
+        "code": "BQ",
+        "n": 1,
+        "name": {},
+        "lmic": false
+      },
+      {
+        "code": "GD",
+        "n": 1,
+        "name": "Grenada",
+        "lmic": true
+      },
+      {
+        "code": "GI",
+        "n": 1,
+        "name": "Gibraltar",
+        "lmic": false
+      },
+      {
+        "code": "GM",
+        "n": 1,
+        "name": "Gambia, The",
+        "lmic": true
+      },
+      {
+        "code": "IQ",
+        "n": 1,
+        "name": "Iraq",
+        "lmic": true
+      },
+      {
+        "code": "JM",
+        "n": 1,
+        "name": "Jamaica",
+        "lmic": true
+      },
+      {
+        "code": "KG",
+        "n": 1,
+        "name": "Kyrgyz Republic",
+        "lmic": true
+      },
+      {
+        "code": "MD",
+        "n": 1,
+        "name": "Moldova",
+        "lmic": true
+      },
+      {
+        "code": "MQ",
+        "n": 1,
+        "name": {},
+        "lmic": false
+      },
+      {
+        "code": "MT",
+        "n": 1,
+        "name": "Malta",
+        "lmic": false
+      },
+      {
+        "code": "OM",
+        "n": 1,
+        "name": "Oman",
+        "lmic": false
+      },
+      {
+        "code": "PS",
+        "n": 1,
+        "name": "West Bank and Gaza",
+        "lmic": true
+      },
+      {
+        "code": "SC",
+        "n": 1,
+        "name": "Seychelles",
+        "lmic": false
+      },
+      {
+        "code": "SL",
+        "n": 1,
+        "name": "Sierra Leone",
+        "lmic": true
+      },
+      {
+        "code": "SX",
+        "n": 1,
+        "name": "Sint Maarten (Dutch part)",
+        "lmic": false
+      },
+      {
+        "code": "TG",
+        "n": 1,
+        "name": "Togo",
+        "lmic": true
+      },
+      {
+        "code": "VU",
+        "n": 1,
+        "name": "Vanuatu",
+        "lmic": true
+      },
+      {
+        "code": "XK",
+        "n": 1,
+        "name": "Kosovo",
+        "lmic": true
+      }
+    ],
+    "prestige_total": 371,
+    "prestige_venues": [
+      {
+        "venue": "eLife",
+        "n": 86
+      },
+      {
+        "venue": "Nature Communications",
+        "n": 69
+      },
+      {
+        "venue": "Proceedings of the National Academy of Sciences",
+        "n": 36
+      },
+      {
+        "venue": "Science",
+        "n": 25
+      },
+      {
+        "venue": "Nature Ecology & Evolution",
+        "n": 22
+      },
+      {
+        "venue": "Science Advances",
+        "n": 22
+      },
+      {
+        "venue": "Nature Human Behaviour",
+        "n": 20
+      },
+      {
+        "venue": "Nature",
+        "n": 18
+      },
+      {
+        "venue": "Cell Reports",
+        "n": 7
+      },
+      {
+        "venue": "PNAS Nexus",
+        "n": 7
+      }
+    ],
+    "examples": [
+      {
+        "title": "Bayesian Analysis Reporting Guidelines",
+        "venue": "Nature Human Behaviour",
+        "year": 2021,
+        "cited_by": 572,
+        "doi": "https://doi.org/10.1038/s41562-021-01177-7",
+        "packages": "bayestestR"
+      },
+      {
+        "title": "Trust in scientists and their role in society across 68 countries",
+        "venue": "Nature Human Behaviour",
+        "year": 2025,
+        "cited_by": 558,
+        "doi": "https://doi.org/10.1038/s41562-024-02090-5",
+        "packages": "datawizard"
+      },
+      {
+        "title": "Behavioural nudges increase COVID-19 vaccinations",
+        "venue": "Nature",
+        "year": 2021,
+        "cited_by": 521,
+        "doi": "https://doi.org/10.1038/s41586-021-03843-2",
+        "packages": "effectsize"
+      },
+      {
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "venue": "Nature Communications",
+        "year": 2021,
+        "cited_by": 441,
+        "doi": "https://doi.org/10.1038/s41467-021-25675-4",
+        "packages": "effectsize"
+      },
+      {
+        "title": "Inferring and perturbing cell fate regulomes in human brain organoids",
+        "venue": "Nature",
+        "year": 2022,
+        "cited_by": 371,
+        "doi": "https://doi.org/10.1038/s41586-022-05279-8",
+        "packages": "bayestestR"
+      },
+      {
+        "title": "A canonical trajectory of executive function maturation from adolescence to adulthood",
+        "venue": "Nature Communications",
+        "year": 2023,
+        "cited_by": 359,
+        "doi": "https://doi.org/10.1038/s41467-023-42540-8",
+        "packages": "performance"
+      }
+    ],
+    "works_with_company": 258,
+    "works_with_company_or_hospital": 1703,
+    "works_with_agency": 1212,
+    "n_companies": 210,
+    "companies": [
+      {
+        "name": "Roche",
+        "n": 5
+      },
+      {
+        "name": "Boehringer Ingelheim",
+        "n": 4
+      },
+      {
+        "name": "DCS Corporation",
+        "n": 4
+      },
+      {
+        "name": "Exponent",
+        "n": 4
+      },
+      {
+        "name": "Google",
+        "n": 4
+      },
+      {
+        "name": "Orange",
+        "n": 4
+      },
+      {
+        "name": "Pfizer",
+        "n": 4
+      },
+      {
+        "name": "Siemens Healthineers",
+        "n": 4
+      },
+      {
+        "name": "Syngenta",
+        "n": 4
+      },
+      {
+        "name": "Western EcoSystems Technology",
+        "n": 4
+      },
+      {
+        "name": "BASF",
+        "n": 3
+      },
+      {
+        "name": "Bayer",
+        "n": 3
+      },
+      {
+        "name": "Bevital",
+        "n": 3
+      },
+      {
+        "name": "Corteva",
+        "n": 3
+      },
+      {
+        "name": "Medtronic",
+        "n": 3
+      },
+      {
+        "name": "Microsoft",
+        "n": 3
+      },
+      {
+        "name": "Reneco",
+        "n": 3
+      },
+      {
+        "name": "Royal GD",
+        "n": 3
+      },
+      {
+        "name": "23andMe",
+        "n": 2
+      },
+      {
+        "name": "Agricultural Development Advisory Service",
+        "n": 2
+      },
+      {
+        "name": "Akvaplan-niva",
+        "n": 2
+      },
+      {
+        "name": "BC Hydro",
+        "n": 2
+      },
+      {
+        "name": "Bureau Waardenburg",
+        "n": 2
+      },
+      {
+        "name": "Cesar Australia",
+        "n": 2
+      },
+      {
+        "name": "Epigenes Australia",
+        "n": 2
+      },
+      {
+        "name": "Eurofins",
+        "n": 2
+      },
+      {
+        "name": "FrieslandCampina",
+        "n": 2
+      },
+      {
+        "name": "GlaxoSmithKline",
+        "n": 2
+      },
+      {
+        "name": "Illumina",
+        "n": 2
+      },
+      {
+        "name": "Janssen",
+        "n": 2
+      },
+      {
+        "name": "Janssen Research & Development",
+        "n": 2
+      },
+      {
+        "name": "Johnson & Johnson",
+        "n": 2
+      },
+      {
+        "name": "Leidos",
+        "n": 2
+      },
+      {
+        "name": "MedinCell",
+        "n": 2
+      },
+      {
+        "name": "MSD",
+        "n": 2
+      },
+      {
+        "name": "Novonesis",
+        "n": 2
+      },
+      {
+        "name": "Robert Bosch",
+        "n": 2
+      },
+      {
+        "name": "Sonova",
+        "n": 2
+      },
+      {
+        "name": "Tetra Tech",
+        "n": 2
+      },
+      {
+        "name": "Toyota",
+        "n": 2
+      },
+      {
+        "name": "Vale",
+        "n": 2
+      },
+      {
+        "name": "Virbac New Zealand",
+        "n": 2
+      },
+      {
+        "name": "Vizzuality",
+        "n": 2
+      },
+      {
+        "name": "AbbVie",
+        "n": 1
+      },
+      {
+        "name": "ABLE Human Motion S.L.",
+        "n": 1
+      },
+      {
+        "name": "Adama",
+        "n": 1
+      },
+      {
+        "name": "Adisseo France SAS",
+        "n": 1
+      },
+      {
+        "name": "Advanced MRI Technologies",
+        "n": 1
+      },
+      {
+        "name": "Advocates for Human Potential",
+        "n": 1
+      },
+      {
+        "name": "Aflac",
+        "n": 1
+      },
+      {
+        "name": "Airbus",
+        "n": 1
+      },
+      {
+        "name": "Amazon",
+        "n": 1
+      },
+      {
+        "name": "APDM",
+        "n": 1
+      },
+      {
+        "name": "Applied Biotechnology Institute",
+        "n": 1
+      },
+      {
+        "name": "Arla Foods",
+        "n": 1
+      },
+      {
+        "name": "Arquimea",
+        "n": 1
+      },
+      {
+        "name": "Artemed SE",
+        "n": 1
+      },
+      {
+        "name": "ARUP Laboratories",
+        "n": 1
+      },
+      {
+        "name": "AtkinsRéalis",
+        "n": 1
+      },
+      {
+        "name": "Atos",
+        "n": 1
+      },
+      {
+        "name": "Austrian Competence Centre for Feed and Food Quality, Safety & Innovation",
+        "n": 1
+      },
+      {
+        "name": "AviChina Industry & Technology",
+        "n": 1
+      },
+      {
+        "name": "Ball Horticultural",
+        "n": 1
+      },
+      {
+        "name": "Beiersdorf",
+        "n": 1
+      },
+      {
+        "name": "Beleco",
+        "n": 1
+      },
+      {
+        "name": "BioConsult SH",
+        "n": 1
+      },
+      {
+        "name": "Bionor",
+        "n": 1
+      },
+      {
+        "name": "BMW",
+        "n": 1
+      },
+      {
+        "name": "Boliden",
+        "n": 1
+      },
+      {
+        "name": "Branston",
+        "n": 1
+      },
+      {
+        "name": "Calico Life Sciences",
+        "n": 1
+      },
+      {
+        "name": "Care UK",
+        "n": 1
+      },
+      {
+        "name": "Carl Zeiss",
+        "n": 1
+      },
+      {
+        "name": "Cegid",
+        "n": 1
+      },
+      {
+        "name": "Centogene",
+        "n": 1
+      },
+      {
+        "name": "Centre d'Higiene Mental Les Corts",
+        "n": 1
+      },
+      {
+        "name": "Charles River Laboratories",
+        "n": 1
+      },
+      {
+        "name": "Cito",
+        "n": 1
+      },
+      {
+        "name": "Clinilabs",
+        "n": 1
+      },
+      {
+        "name": "Companhia das Lezírias",
+        "n": 1
+      },
+      {
+        "name": "Companhia União Fabril",
+        "n": 1
+      },
+      {
+        "name": "Coventry",
+        "n": 1
+      },
+      {
+        "name": "Daimler Truck",
+        "n": 1
+      },
+      {
+        "name": "Dassault Systèmes",
+        "n": 1
+      },
+      {
+        "name": "Denka",
+        "n": 1
+      },
+      {
+        "name": "Dr. Reddy's Laboratories",
+        "n": 1
+      },
+      {
+        "name": "Dragonfly Data Science",
+        "n": 1
+      },
+      {
+        "name": "Ecoplan",
+        "n": 1
+      },
+      {
+        "name": "Ekologické Služby",
+        "n": 1
+      },
+      {
+        "name": "Elekta",
+        "n": 1
+      },
+      {
+        "name": "Eli Lilly",
+        "n": 1
+      },
+      {
+        "name": "Emweb",
+        "n": 1
+      },
+      {
+        "name": "ENKI",
+        "n": 1
+      },
+      {
+        "name": "Environmental Systems Research Institute",
+        "n": 1
+      },
+      {
+        "name": "ESSA Technologies",
+        "n": 1
+      },
+      {
+        "name": "Estácio",
+        "n": 1
+      },
+      {
+        "name": "EURECAT Centre Tecnològic de Catalunya",
+        "n": 1
+      },
+      {
+        "name": "Faculty",
+        "n": 1
+      },
+      {
+        "name": "Fera Science",
+        "n": 1
+      },
+      {
+        "name": "Forsite Consultants Ltd",
+        "n": 1
+      },
+      {
+        "name": "Gedeon Richter",
+        "n": 1
+      },
+      {
+        "name": "General Dynamics",
+        "n": 1
+      },
+      {
+        "name": "Genethon",
+        "n": 1
+      },
+      {
+        "name": "Gil Vicente Futebol Clube Futebol SDUQ Lda",
+        "n": 1
+      },
+      {
+        "name": "Global Science & Technology",
+        "n": 1
+      },
+      {
+        "name": "GreenLight Biosciences",
+        "n": 1
+      },
+      {
+        "name": "HERD International",
+        "n": 1
+      },
+      {
+        "name": "HumanTotalCare",
+        "n": 1
+      },
+      {
+        "name": "Hungarian Central Statistical Office",
+        "n": 1
+      },
+      {
+        "name": "Hybu Cig Cymru",
+        "n": 1
+      },
+      {
+        "name": "IBO – Österreichisches Institut für Bauen und Ökologie",
+        "n": 1
+      },
+      {
+        "name": "IDEO",
+        "n": 1
+      },
+      {
+        "name": "IGEA Clinical Biophysics",
+        "n": 1
+      },
+      {
+        "name": "Inagro",
+        "n": 1
+      },
+      {
+        "name": "Innovation Research and Training",
+        "n": 1
+      },
+      {
+        "name": "Institute of Forest Ecosystem Research",
+        "n": 1
+      },
+      {
+        "name": "Integral Consulting",
+        "n": 1
+      },
+      {
+        "name": "Intellectual Ventures",
+        "n": 1
+      },
+      {
+        "name": "Invicro",
+        "n": 1
+      },
+      {
+        "name": "Irida Labs",
+        "n": 1
+      },
+      {
+        "name": "Istituto per le Piante da Legno e l'Ambiente",
+        "n": 1
+      },
+      {
+        "name": "Iteris",
+        "n": 1
+      },
+      {
+        "name": "Jain Irrigation Systems",
+        "n": 1
+      },
+      {
+        "name": "JES Tech",
+        "n": 1
+      },
+      {
+        "name": "Kagome Co., Ltd.",
+        "n": 1
+      },
+      {
+        "name": "KBR",
+        "n": 1
+      },
+      {
+        "name": "Kirloskar Group",
+        "n": 1
+      },
+      {
+        "name": "Kodiak Sciences",
+        "n": 1
+      },
+      {
+        "name": "Kohler",
+        "n": 1
+      },
+      {
+        "name": "Laboklin",
+        "n": 1
+      },
+      {
+        "name": "Laboratorios Sophia",
+        "n": 1
+      },
+      {
+        "name": "Les Laboratoires Iso-BioKem",
+        "n": 1
+      },
+      {
+        "name": "Lesprojekt",
+        "n": 1
+      },
+      {
+        "name": "Lesprojekt Východní Čechy",
+        "n": 1
+      },
+      {
+        "name": "LI-COR Biosciences",
+        "n": 1
+      },
+      {
+        "name": "Linde",
+        "n": 1
+      },
+      {
+        "name": "Luftfartsverket",
+        "n": 1
+      },
+      {
+        "name": "MAN",
+        "n": 1
+      },
+      {
+        "name": "Marine & Environmental Research Lab Ltd",
+        "n": 1
+      },
+      {
+        "name": "Mercedes-Benz",
+        "n": 1
+      },
+      {
+        "name": "Merck & Co., Inc., Rahway, NJ, USA",
+        "n": 1
+      },
+      {
+        "name": "Meta",
+        "n": 1
+      },
+      {
+        "name": "Metsähallitus",
+        "n": 1
+      },
+      {
+        "name": "Monterey Technologies",
+        "n": 1
+      },
+      {
+        "name": "Møreforsking",
+        "n": 1
+      },
+      {
+        "name": "Nanostring Technologies",
+        "n": 1
+      },
+      {
+        "name": "National Grid",
+        "n": 1
+      },
+      {
+        "name": "Naver",
+        "n": 1
+      },
+      {
+        "name": "NAVER Cloud",
+        "n": 1
+      },
+      {
+        "name": "Nestlé",
+        "n": 1
+      },
+      {
+        "name": "Norconsult",
+        "n": 1
+      },
+      {
+        "name": "Nordic Seed A/S",
+        "n": 1
+      },
+      {
+        "name": "Norsvin",
+        "n": 1
+      },
+      {
+        "name": "Novartis",
+        "n": 1
+      },
+      {
+        "name": "Novo Holdings",
+        "n": 1
+      },
+      {
+        "name": "Novo Nordisk",
+        "n": 1
+      },
+      {
+        "name": "Novozymes",
+        "n": 1
+      },
+      {
+        "name": "NTT",
+        "n": 1
+      },
+      {
+        "name": "Nvidia",
+        "n": 1
+      },
+      {
+        "name": "Omnicell",
+        "n": 1
+      },
+      {
+        "name": "Ono Pharmaceutical",
+        "n": 1
+      },
+      {
+        "name": "OpenAI",
+        "n": 1
+      },
+      {
+        "name": "Optum",
+        "n": 1
+      },
+      {
+        "name": "Oracle",
+        "n": 1
+      },
+      {
+        "name": "Orano",
+        "n": 1
+      },
+      {
+        "name": "Organisation de Coordination pour la lutte contre les Endémies en Afrique Centrale",
+        "n": 1
+      },
+      {
+        "name": "Pacific Radiology",
+        "n": 1
+      },
+      {
+        "name": "Pearson",
+        "n": 1
+      },
+      {
+        "name": "Petrobras",
+        "n": 1
+      },
+      {
+        "name": "Philips",
+        "n": 1
+      },
+      {
+        "name": "Posit Software, PBC",
+        "n": 1
+      },
+      {
+        "name": "Prioris.ai",
+        "n": 1
+      },
+      {
+        "name": "Ricardo",
+        "n": 1
+      },
+      {
+        "name": "Ricoh",
+        "n": 1
+      },
+      {
+        "name": "Rio Tinto",
+        "n": 1
+      },
+      {
+        "name": "Riverside Insights",
+        "n": 1
+      },
+      {
+        "name": "Riverside Technology",
+        "n": 1
+      },
+      {
+        "name": "Sagaplant",
+        "n": 1
+      },
+      {
+        "name": "SAS Institute",
+        "n": 1
+      },
+      {
+        "name": "SeaGen Aquaculture",
+        "n": 1
+      },
+      {
+        "name": "Shenzhen Institute of Building Research",
+        "n": 1
+      },
+      {
+        "name": "Shine 2Europe",
+        "n": 1
+      },
+      {
+        "name": "Société Nationale des Chemins de Fer Français",
+        "n": 1
+      },
+      {
+        "name": "Sonatrach",
+        "n": 1
+      },
+      {
+        "name": "Stantec",
+        "n": 1
+      },
+      {
+        "name": "State Grid Hunan Electric Power Company Limited",
+        "n": 1
+      },
+      {
+        "name": "State Grid Zhejiang Electric Power Company",
+        "n": 1
+      },
+      {
+        "name": "Strata Oncology",
+        "n": 1
+      },
+      {
+        "name": "Suzano",
+        "n": 1
+      },
+      {
+        "name": "System Science Applications",
+        "n": 1
+      },
+      {
+        "name": "Taxus",
+        "n": 1
+      },
+      {
+        "name": "Terraprima",
+        "n": 1
+      },
+      {
+        "name": "Thales",
+        "n": 1
+      },
+      {
+        "name": "Theravance Biopharma",
+        "n": 1
+      },
+      {
+        "name": "Thermo Fisher Scientific",
+        "n": 1
+      },
+      {
+        "name": "Tobii",
+        "n": 1
+      },
+      {
+        "name": "Triad National Security",
+        "n": 1
+      },
+      {
+        "name": "UCB Pharma",
+        "n": 1
+      },
+      {
+        "name": "Unicharm",
+        "n": 1
+      },
+      {
+        "name": "Universal Music Group",
+        "n": 1
+      },
+      {
+        "name": "Verily Life Sciences LLC",
+        "n": 1
+      },
+      {
+        "name": "Vestaron",
+        "n": 1
+      },
+      {
+        "name": "Virtual Marine",
+        "n": 1
+      },
+      {
+        "name": "Viscando Traffic Systems",
+        "n": 1
+      },
+      {
+        "name": "Volvo Cars",
+        "n": 1
+      },
+      {
+        "name": "Watchfrog",
+        "n": 1
+      },
+      {
+        "name": "Waters",
+        "n": 1
+      },
+      {
+        "name": "Weyerhaeuser",
+        "n": 1
+      },
+      {
+        "name": "Withings",
+        "n": 1
+      },
+      {
+        "name": "WSP",
+        "n": 1
+      }
+    ],
+    "hospitals": [
+      {
+        "name": "University Medical Center Hamburg-Eppendorf",
+        "n": 75
+      },
+      {
+        "name": "Charité – Universitätsmedizin Berlin",
+        "n": 55
+      },
+      {
+        "name": "Vanderbilt University Medical Center",
+        "n": 38
+      },
+      {
+        "name": "Universitäre Psychiatrische Kliniken Basel",
+        "n": 36
+      },
+      {
+        "name": "Central Institute of Mental Health",
+        "n": 29
+      },
+      {
+        "name": "Massachusetts General Hospital",
+        "n": 26
+      },
+      {
+        "name": "Amsterdam UMC",
+        "n": 22
+      },
+      {
+        "name": "LMU Klinikum",
+        "n": 22
+      },
+      {
+        "name": "Radboud University Medical Center",
+        "n": 22
+      },
+      {
+        "name": "Oslo University Hospital",
+        "n": 21
+      },
+      {
+        "name": "University Medical Center Freiburg",
+        "n": 21
+      },
+      {
+        "name": "Psychiatrische Universitätsklinik Zürich",
+        "n": 19
+      },
+      {
+        "name": "University Hospital Cologne",
+        "n": 18
+      },
+      {
+        "name": "Brigham and Women's Hospital",
+        "n": 17
+      },
+      {
+        "name": "Erasmus MC",
+        "n": 17
+      }
+    ],
+    "agencies": [
+      {
+        "name": "Agricultural Research Service",
+        "n": 78
+      },
+      {
+        "name": "United States Department of Agriculture",
+        "n": 74
+      },
+      {
+        "name": "United States Geological Survey",
+        "n": 64
+      },
+      {
+        "name": "United States Fish and Wildlife Service",
+        "n": 45
+      },
+      {
+        "name": "US Forest Service",
+        "n": 45
+      },
+      {
+        "name": "National Park Service",
+        "n": 36
+      },
+      {
+        "name": "Fisheries and Oceans Canada",
+        "n": 32
+      },
+      {
+        "name": "Environment and Climate Change Canada",
+        "n": 30
+      },
+      {
+        "name": "National Oceanic and Atmospheric Administration",
+        "n": 26
+      },
+      {
+        "name": "Northern Research Station",
+        "n": 25
+      },
+      {
+        "name": "Florida Fish and Wildlife Conservation Commission",
+        "n": 20
+      },
+      {
+        "name": "British Antarctic Survey",
+        "n": 18
+      },
+      {
+        "name": "Istituto Superiore per la Protezione e la Ricerca Ambientale",
+        "n": 18
+      },
+      {
+        "name": "Ministry of Natural Resources and Forestry",
+        "n": 18
+      },
+      {
+        "name": "Rocky Mountain Research Station",
+        "n": 18
+      }
+    ]
+  },
+  "mentions": {
+    "retrieved": "2026-12-08",
+    "source": "Europe PMC",
+    "counts": [
+      {
+        "term": "probability of direction",
+        "year": 2015,
+        "n": 2,
+        "partial": false
+      },
+      {
+        "term": "probability of direction",
+        "year": 2016,
+        "n": 4,
+        "partial": false
+      },
+      {
+        "term": "probability of direction",
+        "year": 2017,
+        "n": 5,
+        "partial": false
+      },
+      {
+        "term": "probability of direction",
+        "year": 2018,
+        "n": 5,
+        "partial": false
+      },
+      {
+        "term": "probability of direction",
+        "year": 2019,
+        "n": 14,
+        "partial": false
+      },
+      {
+        "term": "probability of direction",
+        "year": 2020,
+        "n": 23,
+        "partial": false
+      },
+      {
+        "term": "probability of direction",
+        "year": 2021,
+        "n": 24,
+        "partial": false
+      },
+      {
+        "term": "probability of direction",
+        "year": 2022,
+        "n": 72,
+        "partial": false
+      },
+      {
+        "term": "probability of direction",
+        "year": 2023,
+        "n": 72,
+        "partial": false
+      },
+      {
+        "term": "probability of direction",
+        "year": 2024,
+        "n": 92,
+        "partial": false
+      },
+      {
+        "term": "probability of direction",
+        "year": 2025,
+        "n": 141,
+        "partial": false
+      },
+      {
+        "term": "probability of direction",
+        "year": 2026,
+        "n": 187,
+        "partial": true
+      },
+      {
+        "term": "bayestestR",
+        "year": 2015,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "bayestestR",
+        "year": 2016,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "bayestestR",
+        "year": 2017,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "bayestestR",
+        "year": 2018,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "bayestestR",
+        "year": 2019,
+        "n": 1,
+        "partial": false
+      },
+      {
+        "term": "bayestestR",
+        "year": 2020,
+        "n": 13,
+        "partial": false
+      },
+      {
+        "term": "bayestestR",
+        "year": 2021,
+        "n": 40,
+        "partial": false
+      },
+      {
+        "term": "bayestestR",
+        "year": 2022,
+        "n": 56,
+        "partial": false
+      },
+      {
+        "term": "bayestestR",
+        "year": 2023,
+        "n": 74,
+        "partial": false
+      },
+      {
+        "term": "bayestestR",
+        "year": 2024,
+        "n": 66,
+        "partial": false
+      },
+      {
+        "term": "bayestestR",
+        "year": 2025,
+        "n": 101,
+        "partial": false
+      },
+      {
+        "term": "bayestestR",
+        "year": 2026,
+        "n": 103,
+        "partial": true
+      },
+      {
+        "term": "easystats",
+        "year": 2015,
+        "n": 1,
+        "partial": false
+      },
+      {
+        "term": "easystats",
+        "year": 2016,
+        "n": 2,
+        "partial": false
+      },
+      {
+        "term": "easystats",
+        "year": 2017,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "easystats",
+        "year": 2018,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "easystats",
+        "year": 2019,
+        "n": 1,
+        "partial": false
+      },
+      {
+        "term": "easystats",
+        "year": 2020,
+        "n": 2,
+        "partial": false
+      },
+      {
+        "term": "easystats",
+        "year": 2021,
+        "n": 4,
+        "partial": false
+      },
+      {
+        "term": "easystats",
+        "year": 2022,
+        "n": 11,
+        "partial": false
+      },
+      {
+        "term": "easystats",
+        "year": 2023,
+        "n": 20,
+        "partial": false
+      },
+      {
+        "term": "easystats",
+        "year": 2024,
+        "n": 24,
+        "partial": false
+      },
+      {
+        "term": "easystats",
+        "year": 2025,
+        "n": 29,
+        "partial": false
+      },
+      {
+        "term": "easystats",
+        "year": 2026,
+        "n": 29,
+        "partial": true
+      }
+    ]
+  },
+  "github": {
+    "retrieved": "2026-12-08",
+    "contributors": 101,
+    "commits": 27549,
+    "issues_closed": 3862,
+    "prs_merged": 4072,
+    "cran_releases": 415,
+    "first_cran_release": "2019-03-05",
+    "exported_functions": 891,
+    "stars_package_repos": 6860,
+    "stars_all_repos": 6890,
+    "insight_version": "1.5.4.1",
+    "insight_model_classes": 251,
+    "packages": [
+      {
+        "package": "insight",
+        "stars": 444,
+        "commits": 5401,
+        "exported_functions": 127,
+        "cran_releases": 84,
+        "first_cran_release": "2019-03-05"
+      },
+      {
+        "package": "datawizard",
+        "stars": 238,
+        "commits": 1475,
+        "exported_functions": 113,
+        "cran_releases": 39,
+        "first_cran_release": "2021-06-18"
+      },
+      {
+        "package": "bayestestR",
+        "stars": 601,
+        "commits": 3167,
+        "exported_functions": 92,
+        "cran_releases": 37,
+        "first_cran_release": "2019-04-08"
+      },
+      {
+        "package": "performance",
+        "stars": 1161,
+        "commits": 2671,
+        "exported_functions": 98,
+        "cran_releases": 52,
+        "first_cran_release": "2019-04-24"
+      },
+      {
+        "package": "parameters",
+        "stars": 503,
+        "commits": 5620,
+        "exported_functions": 86,
+        "cran_releases": 59,
+        "first_cran_release": "2019-08-26"
+      },
+      {
+        "package": "effectsize",
+        "stars": 353,
+        "commits": 1953,
+        "exported_functions": 180,
+        "cran_releases": 31,
+        "first_cran_release": "2019-11-15"
+      },
+      {
+        "package": "correlation",
+        "stars": 455,
+        "commits": 995,
+        "exported_functions": 26,
+        "cran_releases": 19,
+        "first_cran_release": "2020-03-16"
+      },
+      {
+        "package": "see",
+        "stars": 958,
+        "commits": 1868,
+        "exported_functions": 131,
+        "cran_releases": 38,
+        "first_cran_release": "2019-05-24"
+      },
+      {
+        "package": "modelbased",
+        "stars": 264,
+        "commits": 1938,
+        "exported_functions": 31,
+        "cran_releases": 31,
+        "first_cran_release": "2020-01-12"
+      },
+      {
+        "package": "report",
+        "stars": 721,
+        "commits": 1119,
+        "exported_functions": 44,
+        "cran_releases": 15,
+        "first_cran_release": "2021-04-15"
+      },
+      {
+        "package": "easystats",
+        "stars": 1162,
+        "commits": 1342,
+        "exported_functions": 15,
+        "cran_releases": 10,
+        "first_cran_release": "2022-08-30"
+      }
+    ]
+  }
+}
