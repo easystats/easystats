@@ -2,6 +2,8 @@
 
 ## easystats 0.7.7
 
+CRAN release: 2026-12-03
+
 - New
   [`easystats_arguments()`](https://easystats.github.io/easystats/reference/easystats_arguments.md)
   function, to list all arguments used across *easystats* methods. Can
