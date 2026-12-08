@@ -175,6 +175,15 @@ The countries with the most citing publications are the United States
 (3,991), Germany (2,122), the United Kingdom (1,832), Canada (1,142),
 France (978) and Australia (963).
 
+![World map of the countries where the authors of publications citing
+easystats work, shaded by the number of
+publications.](impact_files/figure-html/map-1.png)
+
+Countries of the institutions of the authors of citing publications. A
+publication counts once for each country among its authors. Dots mark
+countries too small to see. Source: OpenAlex; map outlines from the
+`maps` package.
+
 ## Beyond universities
 
 Many of the citing publications have co-authors outside universities.
