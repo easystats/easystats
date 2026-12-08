@@ -123,7 +123,7 @@ We now see that high `alertness` was most likely for the `coffee` group in the `
 
 We can also visualize these results, using the `plot()` method. In short, this will give us a visual interpretation of the model.
 
-```{r, fig.width = 6, fig.height = 4.5, out.width = "80%", out.height = "80%"}
+```{r, fig.width = 6, fig.height = 4.5, out.width = "80%", out.height = "80%", fig.alt = "Point estimates with confidence intervals of the predicted probability of alertness in the morning, at noon, and in the afternoon, shown separately for the coffee and control groups."}
 # plot predicted probabilities
 plot(predictions)
 ```

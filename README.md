@@ -18,7 +18,7 @@ challenge, do check if there is an *easystats* answer for it in other
 packages. You will slowly uncover how using them together facilitates
 your life. And, who knows, you might even end up using them all.
 
-<img src="man/figures/logo_wall.png" alt="" width="600px" style="display: block; margin: auto;" />
+<img src="man/figures/logo_wall.png" alt="Hexagonal logos of the easystats packages: modelbased, report, see, correlation, effectsize, easystats, bayestestR, insight, performance, parameters, and datawizard." width="600px" style="display: block; margin: auto;" />
 
 ## Statement of Need
 
@@ -236,7 +236,7 @@ library(deepdep)
 plot_dependencies("easystats", depth = 2L, show_stamp = FALSE)
 ```
 
-<img src="man/figures/depnetwork-1.png" alt="" width="100%" />
+<img src="man/figures/depnetwork-1.png" alt="Network graph of the dependencies of the easystats package up to depth 2." width="100%" />
 
 As we can see, the only exception is the
 [`{see}`](https://easystats.github.io/see/) package, which is
@@ -270,7 +270,7 @@ easystats_downloads()
 
 ### Download Trends
 
-<img src="man/figures/README-6-1.png" alt="" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/README-6-1.png" alt="Line chart of monthly CRAN downloads over time for each easystats package, with a dotted linear trend line per package." width="100%" style="display: block; margin: auto;" />
 
 <!-- ### Average monthly downloads -->
 

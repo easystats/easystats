@@ -47,7 +47,7 @@ This vignette shows how to use the [*performance* package](https://easystats.git
 - if necessary, fit another model that could potentially improve the fit
 - compare the model fit indices and perform statistical tests to determine which model is the best fit
 
-![](images/figure_performance_workflow.png){width="75%"}
+![Workflow diagram. Two models are each checked with check_model() and summarized with model_performance(). The results are combined by compare_performance() and tested with test_performance().](images/figure_performance_workflow.png){width="75%"}
 
 In the following, we will demonstrate this workflow using a model with a count response variable. We will fit a Poisson regression model to the Salamanders dataset from the *glmmTMB* package. The dataset contains counts of salamanders in different sites, along with information on the number of mines and the species of salamanders. We will check the model fit and assess the model fit indices.
 
@@ -81,7 +81,7 @@ In *performance*, we can conduct a comprehensive visual inspection of our model 
 
 For now, we want to focus on the _posterior predictive checks_, _dispersion and zero-inflation_ as well as the Q-Q plot (_uniformity of residuals_).
 
-```{r fig.height=12, fig.width=10}
+```{r fig.height=12, fig.width=10, fig.alt="Diagnostic plots for the Poisson model without a zero-inflation component, including the posterior predictive check, dispersion and zero-inflation checks, and the Q-Q plot of the uniformity of residuals."}
 check_model(model1)
 ```
 
@@ -101,7 +101,7 @@ As we can see, our model seems to suffer both from overdispersion and zero-infla
 
 We can try to improve the model fit by fitting a model with zero-inflation component:
 
-```{r fig.height=12, fig.width=10}
+```{r fig.height=12, fig.width=10, fig.alt="Diagnostic plots for the zero-inflated Poisson model, including the posterior predictive check, dispersion and zero-inflation checks, and the Q-Q plot of the uniformity of residuals."}
 model2 <- glmmTMB::glmmTMB(
   count ~ mined + spp + (1 | site),
   ziformula = ~ mined + spp,
@@ -125,7 +125,7 @@ Indeed, the overdispersion is still present.
 
 We can try to address this issue by fitting a negative binomial model instead of using a Poisson distribution.
 
-```{r fig.height=12, fig.width=10}
+```{r fig.height=12, fig.width=10, fig.alt="Diagnostic plots for the zero-inflated negative binomial model (nbinom1), including the posterior predictive check, dispersion and zero-inflation checks, and the Q-Q plot of the uniformity of residuals."}
 model3 <- glmmTMB::glmmTMB(
   count ~ mined + spp + (1 | site),
   ziformula = ~ mined + spp,
@@ -147,7 +147,7 @@ check_zeroinflation(model3)
 
 There are different model fit indices that can be used to compare models. For our purpose, we rely on the Akaike Information Criterion (AIC), the corrected Akaike Information Criterion (AICc), the Bayesian Information Criterion (BIC), and the Proper Scoring Rules. We can compare the models using `compare_performance()` and `plot()`.
 
-```{r}
+```{r fig.alt="Plot comparing the models by weighted AIC, AICc, BIC, and Proper Scoring Rules."}
 result <- compare_performance(
   model1, model2, model3,
   metrics = c("AIC", "AICc", "BIC", "SCORE")
@@ -188,7 +188,7 @@ model_parameters(model3)
 
 Obviously, although we might have found the best fitting model, coefficients for the _zero-inflation_ component of our model look rather spurious. We have *very* high coefficients here. We still might find a better distributional family for our model, and try `nbinom2` now.
 
-```{r fig.height=12, fig.width=10}
+```{r fig.height=12, fig.width=10, fig.alt="Diagnostic plots for the zero-inflated negative binomial model (nbinom2), including the posterior predictive check, dispersion and zero-inflation checks, and the Q-Q plot of the uniformity of residuals."}
 model4 <- glmmTMB::glmmTMB(
   count ~ mined + spp + (1 | site),
   ziformula = ~ mined + spp,
