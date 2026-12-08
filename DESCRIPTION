@@ -91,5 +91,5 @@ Encoding: UTF-8
 Language: en-US
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
-Config/Needs/website: easystats/easystatstemplate
+Config/Needs/website: easystats/easystatstemplate, maps
 Config/roxygen2/version: 8.1.1

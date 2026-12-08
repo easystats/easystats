@@ -39,6 +39,7 @@ gh <- impact$github
 
 can_plot <- requireNamespace("ggplot2", quietly = TRUE) &&
   requireNamespace("see", quietly = TRUE)
+can_map <- can_plot && requireNamespace("maps", quietly = TRUE)
 if (can_plot) {
   library(ggplot2)
 }
@@ -368,6 +369,85 @@ The authors of the citing publications work in
 middle-income economies (World Bank classification). The countries with the
 most citing publications are
 `r and_list(sprintf("%s (%s)", tidy_country(top_countries$name), fmt(top_countries$n)))`.
+
+```{r map, eval=can_map, fig.height=3.7, fig.alt="World map of the countries where the authors of publications citing easystats work, shaded by the number of publications."}
+# Equal Earth projection (Savric, Patterson & Jenny, 2018), lon/lat in degrees
+equal_earth <- function(lon, lat) {
+  a1 <- 1.340264
+  a2 <- -0.081106
+  a3 <- 0.000893
+  a4 <- 0.003796
+  m <- sqrt(3) / 2
+  theta <- asin(m * sin(lat * pi / 180))
+  t2 <- theta^2
+  t6 <- t2^3
+  data.frame(
+    x = (lon * pi / 180) * cos(theta) / (m * (a1 + 3 * a2 * t2 + t6 * (7 * a3 + 9 * a4 * t2))),
+    y = theta * (a1 + a2 * t2 + t6 * (a3 + a4 * t2))
+  )
+}
+
+world <- ggplot2::map_data("world")
+world <- world[world$region != "Antarctica", ]
+world[c("x", "y")] <- equal_earth(pmin(pmax(world$long, -180), 180), world$lat)
+
+# Match ISO country codes to the map: most are regions of the maps package,
+# a few are subregions of another country (Hong Kong, Macao, Svalbard...)
+iso <- maps::iso3166
+iso$key <- sub("\\(\\?!.*\\)$", "", iso$mapname)
+iso <- iso[!duplicated(iso$key), ]
+subregion_key <- paste0(world$region, ":", world$subregion)
+world$key <- ifelse(subregion_key %in% iso$key, subregion_key, world$region)
+counts <- ci$countries
+counts$key <- iso$key[match(counts$code, iso$a2)]
+
+# Power-of-ten bins, as in a log scale
+top <- ceiling(log10(max(counts$n) + 1))
+edges <- 10^(0:top)
+bin_labels <- c(
+  paste0(fmt(edges[-length(edges)][-top]), "–", fmt(edges[-1][-top] - 1)),
+  paste0(fmt(edges[top]), "+")
+)
+bin_levels <- c(bin_labels, "none recorded")
+counts$bin <- cut(counts$n, breaks = c(edges[-length(edges)], Inf), right = FALSE, labels = bin_labels)
+world$bin <- as.character(counts$bin[match(world$key, counts$key)])
+world$bin <- factor(ifelse(is.na(world$bin), "none recorded", world$bin), levels = bin_levels)
+
+# Countries too small to see (under about one square degree) get a dot at the
+# centre of their largest piece
+poly_area <- function(x, y) abs(sum(x * c(y[-1], y[1]) - c(x[-1], x[1]) * y)) / 2
+pieces <- do.call(rbind, lapply(split(world, world$group), function(g) {
+  data.frame(key = g$key[1], bin = g$bin[1], area = poly_area(g$x, g$y), x = mean(g$x), y = mean(g$y))
+}))
+pieces <- pieces[order(-pieces$area), ]
+dots <- pieces[!duplicated(pieces$key), ]
+dots$total_area <- tapply(pieces$area, pieces$key, sum)[dots$key]
+dots <- dots[dots$total_area < 2.5e-4 & dots$bin != "none recorded", ]
+
+blues <- grDevices::colorRampPalette(c("#9ec5f4", "#3987e5", "#0d366b"))(length(bin_labels))
+
+ggplot(world, aes(x = x, y = y)) +
+  geom_polygon(aes(group = group, fill = bin), colour = "white", linewidth = 0.1) +
+  geom_point(
+    data = dots, aes(fill = bin),
+    shape = 21, size = 1.5, colour = "white", stroke = 0.3, show.legend = FALSE
+  ) +
+  scale_fill_manual(values = c(blues, "#e3e8ec"), drop = FALSE) +
+  coord_equal() +
+  labs(fill = "Citing publications") +
+  theme_void() +
+  theme(
+    legend.position = "bottom",
+    legend.title = element_text(face = "bold", size = 9),
+    legend.text = element_text(size = 8)
+  ) +
+  guides(fill = guide_legend(nrow = 1, title.position = "top", title.hjust = 0.5))
+```
+
+<small>Countries of the institutions of the authors of citing publications. A
+publication counts once for each country among its authors. Dots mark
+countries too small to see. Source: OpenAlex; map outlines from the `maps`
+package.</small>
 
 ## Beyond universities
 
