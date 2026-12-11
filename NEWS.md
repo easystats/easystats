@@ -1,5 +1,8 @@
 # easystats 0.7.7
 
+* New article "Map of the easystats packages", which shows the layers and
+  dependencies of the packages (#26).
+
 * New `easystats_arguments()` function, to list all arguments used across
   *easystats* methods. Can be filtered by argument, method name, or both.
 

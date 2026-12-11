@@ -1,0 +1,73 @@
+---
+title: "Map of the easystats packages"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  \usepackage[utf8]{inputenc}
+  %\VignetteIndexEntry{Map of the easystats packages}
+  %\VignetteEngine{knitr::rmarkdown}
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+options(knitr.kable.NA = "", digits = 2)
+
+knitr::opts_chunk$set(
+  comment = ">",
+  dpi = 450,
+  message = FALSE,
+  warning = FALSE
+)
+```
+
+The *easystats* packages form layers. Lower layers do not depend on higher layers. Entry points for users are the higher layers. Each package also works on its own.
+
+## Layers
+
+```{r echo=FALSE}
+layers <- data.frame(
+  Layer = c("Presentation", "Analysis", "Analysis", "Analysis", "Analysis", "Analysis", "Presentation", "Foundation", "Foundation"),
+  Package = c("report", "modelbased", "effectsize", "performance", "parameters", "bayestestR", "see", "datawizard", "insight"),
+  Task = c(
+    "Text reports of models, tests, and samples",
+    "Estimated means, contrasts, slopes, and predictions",
+    "Effect sizes and their interpretation",
+    "Model quality, assumption checks, and model comparison",
+    "Model parameters, p-values, and confidence intervals",
+    "Posterior summaries, Bayes factors, and equivalence tests",
+    "Plots and themes for the results of the other packages",
+    "Data wrangling, transformation, and standardization",
+    "Access to model information for many model classes"
+  )
+)
+layers <- rbind(
+  layers,
+  data.frame(Layer = "Analysis", Package = "correlation", Task = "Correlation analysis")
+)
+layers$Layer <- factor(layers$Layer, c("Presentation", "Analysis", "Foundation"))
+knitr::kable(layers[order(layers$Layer), ], row.names = FALSE)
+```
+
+## Dependencies
+
+The table shows which *easystats* packages each package imports or depends on. It is computed from the installed packages.
+
+```{r echo=FALSE}
+pkgs <- setdiff(easystats::easystats_packages(), "easystats")
+installed <- utils::installed.packages()
+deps <- tools::package_dependencies(
+  pkgs,
+  db = installed,
+  which = c("Depends", "Imports"),
+  recursive = FALSE
+)
+deps <- lapply(deps, function(x) sort(intersect(x, pkgs)))
+out <- data.frame(
+  Package = pkgs,
+  `Depends on` = vapply(deps, paste, character(1), collapse = ", "),
+  check.names = FALSE
+)
+knitr::kable(out, row.names = FALSE)
+```
+
+The `easystats` package attaches all packages above with `library(easystats)`. The vignette "Analytic workflows of easystats packages" shows how they interact in an analysis.
