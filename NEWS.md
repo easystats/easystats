@@ -1,5 +1,10 @@
 # easystats 0.7.7
 
+* `easystats_update()` gets a `source` argument. `source = "development"` or
+  `source = "github"` installs the latest development versions of the core
+  packages via `install_latest()`. The default, `"cran"`, keeps the current
+  behaviour (#473).
+
 * New `easystats_arguments()` function, to list all arguments used across
   *easystats* methods. Can be filtered by argument, method name, or both.
 

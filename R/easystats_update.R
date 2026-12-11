@@ -4,6 +4,12 @@
 #'   dependencies (`which = "deps"`) or both (`which = "all"`) should be
 #'   checked for available updates.
 #'
+#' @param source String, where to install the *easystats* core packages from.
+#'   `"cran"` (the default) installs from CRAN. `"development"` and `"github"`
+#'   call [install_latest()] with the same `source`, to install the latest
+#'   development versions from R-universe or GitHub. Dependencies are always
+#'   updated from CRAN.
+#'
 #' @return Invisible `NULL`.
 #'
 #' @details If package `{pak}` is installed, `pak::pkg_install()` will be used
@@ -17,9 +23,24 @@
 #' # update only easystats core-packages
 #' easystats_update("core")
 #'
+#' # update easystats core-packages to the latest development versions
+#' easystats_update("core", source = "development")
+#'
 #' @export
-easystats_update <- function(which = "all") {
+easystats_update <- function(which = "all", source = "cran") {
   which <- insight::validate_argument(which, c("all", "core", "deps"))
+  source <- insight::validate_argument(source, c("cran", "development", "github"))
+
+  # development versions are installed by `install_latest()`
+  if (source != "cran") {
+    if (which != "deps") {
+      install_latest(source = source)
+    }
+    if (which == "core") {
+      return(invisible())
+    }
+    which <- "deps"
+  }
 
   if (which %in% c("all", "core")) {
     core <- .easystats_version()
