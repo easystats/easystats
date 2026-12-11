@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "downloads": {
     "retrieved": "2026-12-08",
     "source": "cranlogs.r-pkg.org (Posit's CRAN mirror only)",
@@ -3611,30 +3611,72 @@
     ]
   },
   "github": {
-    "retrieved": "2026-12-08",
-    "contributors": 101,
-    "commits": 27549,
-    "issues_closed": 3862,
-    "prs_merged": 4072,
+    "retrieved": "2026-12-11",
+    "contributors": 100,
+    "commits": 27668,
+    "issues_closed": 3900,
+    "prs_merged": 3797,
+    "prs_by_year": [
+      {
+        "year": 2019,
+        "n": 302,
+        "partial": false
+      },
+      {
+        "year": 2020,
+        "n": 263,
+        "partial": false
+      },
+      {
+        "year": 2021,
+        "n": 553,
+        "partial": false
+      },
+      {
+        "year": 2022,
+        "n": 616,
+        "partial": false
+      },
+      {
+        "year": 2023,
+        "n": 410,
+        "partial": false
+      },
+      {
+        "year": 2024,
+        "n": 395,
+        "partial": false
+      },
+      {
+        "year": 2025,
+        "n": 529,
+        "partial": false
+      },
+      {
+        "year": 2026,
+        "n": 729,
+        "partial": true
+      }
+    ],
     "cran_releases": 415,
     "first_cran_release": "2019-03-05",
-    "exported_functions": 891,
-    "stars_package_repos": 6860,
-    "stars_all_repos": 6890,
-    "insight_version": "1.5.4.1",
+    "exported_functions": 893,
+    "stars_package_repos": 6871,
+    "stars_all_repos": 6901,
+    "insight_version": "1.5.4.2",
     "insight_model_classes": 251,
     "packages": [
       {
         "package": "insight",
-        "stars": 444,
-        "commits": 5401,
+        "stars": 445,
+        "commits": 5443,
         "exported_functions": 127,
         "cran_releases": 84,
         "first_cran_release": "2019-03-05"
       },
       {
         "package": "datawizard",
-        "stars": 238,
+        "stars": 240,
         "commits": 1475,
         "exported_functions": 113,
         "cran_releases": 39,
@@ -3643,15 +3685,15 @@
       {
         "package": "bayestestR",
         "stars": 601,
-        "commits": 3167,
+        "commits": 3176,
         "exported_functions": 92,
         "cran_releases": 37,
         "first_cran_release": "2019-04-08"
       },
       {
         "package": "performance",
-        "stars": 1161,
-        "commits": 2671,
+        "stars": 1162,
+        "commits": 2678,
         "exported_functions": 98,
         "cran_releases": 52,
         "first_cran_release": "2019-04-24"
@@ -3659,22 +3701,22 @@
       {
         "package": "parameters",
         "stars": 503,
-        "commits": 5620,
+        "commits": 5636,
         "exported_functions": 86,
         "cran_releases": 59,
         "first_cran_release": "2019-08-26"
       },
       {
         "package": "effectsize",
-        "stars": 353,
-        "commits": 1953,
+        "stars": 354,
+        "commits": 1958,
         "exported_functions": 180,
         "cran_releases": 31,
         "first_cran_release": "2019-11-15"
       },
       {
         "package": "correlation",
-        "stars": 455,
+        "stars": 457,
         "commits": 995,
         "exported_functions": 26,
         "cran_releases": 19,
@@ -3682,32 +3724,32 @@
       },
       {
         "package": "see",
-        "stars": 958,
-        "commits": 1868,
+        "stars": 959,
+        "commits": 1875,
         "exported_functions": 131,
         "cran_releases": 38,
         "first_cran_release": "2019-05-24"
       },
       {
         "package": "modelbased",
-        "stars": 264,
-        "commits": 1938,
-        "exported_functions": 31,
+        "stars": 265,
+        "commits": 1954,
+        "exported_functions": 33,
         "cran_releases": 31,
         "first_cran_release": "2020-01-12"
       },
       {
         "package": "report",
-        "stars": 721,
-        "commits": 1119,
+        "stars": 722,
+        "commits": 1132,
         "exported_functions": 44,
         "cran_releases": 15,
         "first_cran_release": "2021-04-15"
       },
       {
         "package": "easystats",
-        "stars": 1162,
-        "commits": 1342,
+        "stars": 1163,
+        "commits": 1346,
         "exported_functions": 15,
         "cran_releases": 10,
         "first_cran_release": "2022-08-30"

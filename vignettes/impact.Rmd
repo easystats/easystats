@@ -531,6 +531,22 @@ by an international team. Since `r month_year(gh$first_cran_release)`:
 - **`r gh$exported_functions` exported functions** across the packages;
 - **`r fmt(gh$stars_package_repos)` GitHub stars** on the package repositories.
 
+```{r prs-setup}
+prs <- gh$prs_by_year
+prs_now <- prs[prs$partial, ]
+busiest <- nrow(prs_now) && prs_now$n > max(prs$n[!prs$partial])
+```
+
+`r if (busiest) sprintf("Development is busier than ever: by %s, **%s pull requests** had been merged in %s, more than in any previous year.", day_month(gh$retrieved), fmt(prs_now$n), prs_now$year) else "Here is how many pull requests were merged each year:"`
+
+```{r prs-per-year, eval=can_plot, fig.alt="Bar chart of pull requests merged into the easystats repositories per year."}
+plot_years(prs, "Pull requests merged per year\n", see::material_colors("green"))
+```
+
+<small>Pull requests merged in the repositories of the *easystats* GitHub
+organization, not counting those opened by bots.
+`r partial_note(prs, day_month(gh$retrieved))` Source: GitHub.</small>
+
 Thank you to everyone who has used, cited, taught, reported bugs in, or
 contributed to *easystats*! If it helped your work, please
 [cite it](https://easystats.github.io/easystats/articles/citation.html): it is
@@ -558,7 +574,8 @@ what makes this page possible.
   [Europe PMC](https://europepmc.org/) full-text search.
 - **Development** (retrieved `r date_fmt(gh$retrieved)`): the GitHub and
   [R-universe](https://easystats.r-universe.dev/) APIs, and the CRAN archive
-  for releases.
+  for releases. Pull requests opened by bots (Dependabot, GitHub Actions and
+  Copilot) are not counted.
 
 The data are in
 [`vignettes/impact_data.json`](https://github.com/easystats/easystats/blob/main/vignettes/impact_data.json),

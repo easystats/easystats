@@ -40,14 +40,17 @@ The other sections keep their previous values and retrieval dates.
 | `revdeps`   | CRAN and Bioconductor packages that depend on easystats  | CRAN and Bioconductor package indexes               |
 | `citations` | Publications citing the papers and package DOIs          | OpenAlex, World Bank income groups                  |
 | `mentions`  | Publications mentioning the probability of direction etc. | Europe PMC                                          |
-| `github`    | Contributors, commits, issues, pull requests, releases   | GitHub, R-universe, CRAN archive                    |
+| `github`    | Contributors, commits, issues, PRs per year, releases    | GitHub, R-universe, CRAN archive                    |
 
 All sources are public and need no account. Raw responses are cached for a
 week in `scripts/impact/cache/` (ignored by git), so an interrupted run resumes
 where it stopped; delete the folder to start from scratch.
 
 - **GitHub** allows 60 calls an hour without a token and a run uses about 15.
-  If you hit the limit, set `GITHUB_PAT` (or `GITHUB_TOKEN`).
+  If you hit the limit, set `GITHUB_PAT` (or `GITHUB_TOKEN`). Counts of issues
+  and pull requests come from about 10 searches, which GitHub limits to 10 a
+  minute: the script waits between them, so this part takes a minute or so.
+  Pull requests opened by the bot accounts listed in `BOTS` are not counted.
 - **OpenAlex** needs no key for now. If it starts asking for one, set
   `OPENALEX_API_KEY`.
 - **Download countries** come from the raw logs of Posit's CRAN mirror (about

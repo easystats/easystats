@@ -22,7 +22,9 @@
 #
 # Optional environment variables:
 #   GITHUB_PAT (or GITHUB_TOKEN)  lifts GitHub's limit of 60 calls an hour
-#                                 (a run uses about 15)
+#                                 (a run uses about 15, plus about 10
+#                                 searches, spaced out to stay under 10 a
+#                                 minute)
 #   OPENALEX_API_KEY              if OpenAlex starts asking for a key
 #
 # Needs: httr, jsonlite and insight.
@@ -64,6 +66,9 @@ TERMS <- c(
   bayestestR = "bayestestR",
   easystats = "easystats"
 )
+
+# Bot accounts whose pull requests are not counted
+BOTS <- c("app/dependabot", "app/github-actions", "app/copilot-swe-agent")
 
 SECTIONS <- c("downloads", "revdeps", "citations", "mentions", "github")
 OUTPUT <- file.path("vignettes", "impact_data.json")
@@ -651,7 +656,7 @@ gh_count <- function(path) {
 }
 
 gh_search_count <- function(q) {
-  Sys.sleep(3) # search API: 10 requests a minute without a token
+  Sys.sleep(6.5) # search API: 10 requests a minute without a token
   r <- gh_get("/search/issues", list(q = q, per_page = 1))
   jsonlite::fromJSON(httr::content(r, as = "text", encoding = "UTF-8"))$total_count
 }
@@ -701,15 +706,30 @@ section_github <- function() {
     )
   }
   packages <- do.call(rbind, c(rows, make.row.names = FALSE))
+  first_release <- min(packages$first_cran_release, na.rm = TRUE)
+
+  # Pull requests merged each year since the first release, bots excluded
+  not_bots <- paste0("-author:", BOTS, collapse = " ")
+  this_year <- as.integer(format(Sys.Date(), "%Y"))
+  years <- seq(as.integer(substr(first_release, 1, 4)), this_year)
+  message("  pull requests per year")
+  prs_by_year <- data.frame(
+    year = years,
+    n = vapply(years, function(y) {
+      gh_search_count(sprintf("org:easystats is:pr is:merged merged:%d-01-01..%d-12-31 %s", y, y, not_bots))
+    }, numeric(1)),
+    partial = years == this_year
+  )
 
   list(
     retrieved = as.character(Sys.Date()),
     contributors = length(contributors),
     commits = sum(packages$commits),
     issues_closed = gh_search_count("org:easystats is:issue is:closed"),
-    prs_merged = gh_search_count("org:easystats is:pr is:merged"),
+    prs_merged = gh_search_count(paste("org:easystats is:pr is:merged", not_bots)),
+    prs_by_year = prs_by_year,
     cran_releases = sum(packages$cran_releases),
-    first_cran_release = min(packages$first_cran_release, na.rm = TRUE),
+    first_cran_release = first_release,
     exported_functions = length(exports),
     stars_package_repos = sum(packages$stars),
     stars_all_repos = sum(org$stargazers_count[!org$fork]),
