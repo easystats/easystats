@@ -32,6 +32,7 @@ All package vignettes are available at [https://easystats.github.io/easystats/](
 ## Introductions to easystats
 
 * [Learning resources](https://easystats.github.io/easystats/articles/resources.html)
+* [Equivalence between 'broom' and 'easystats'](https://easystats.github.io/easystats/articles/broom_and_easystats.html)
 
 ## About easystats
 

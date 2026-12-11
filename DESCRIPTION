@@ -63,6 +63,7 @@ Imports:
     tools,
     utils
 Suggests:
+    broom,
     callr,
     collapse,
     cranlogs,
