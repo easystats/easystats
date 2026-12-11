@@ -1,5 +1,9 @@
 # easystats 0.7.7
 
+* Added a `SKILL.md` to `inst/skills/easystats`, which describes the
+  *easystats* packages, their main functions, and usage rules for AI agents. It
+  can be loaded with `btw::btw_skill_install_package("easystats")` (#489).
+
 * New `easystats_arguments()` function, to list all arguments used across
   *easystats* methods. Can be filtered by argument, method name, or both.
 
