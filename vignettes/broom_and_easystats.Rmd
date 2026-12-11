@@ -47,12 +47,11 @@ The function `broom::augment()` combines three tasks.
 
 *broom* returns plain data frames with a consistent set of column names. *easystats* returns data frames with a class that has a `print()` method for formatted console output. `as.data.frame()` returns the underlying data frame. The function `parameters::standardize_names()` renames the columns to the *broom* convention.
 
-```{r eval=can_evaluate}
-library(parameters)
-library(performance)
-
+```{r}
 model <- lm(mpg ~ hp + factor(cyl), data = mtcars)
+```
 
+```{r eval=can_evaluate}
 # broom
 broom::tidy(model)
 broom::glance(model)
@@ -60,17 +59,21 @@ broom::glance(model)
 
 ```{r}
 # easystats, default output
-model_parameters(model)
-model_performance(model)
+parameters::model_parameters(model)
+performance::model_performance(model)
 ```
 
 ```{r}
 # easystats, broom-style column names
-model_parameters(model) |>
-  standardize_names(style = "broom")
+parameters::standardize_names(
+  parameters::model_parameters(model),
+  style = "broom"
+)
 
-model_performance(model) |>
-  standardize_names(style = "broom")
+parameters::standardize_names(
+  performance::model_performance(model),
+  style = "broom"
+)
 ```
 
 Predictions for the data of the model and for new data use the same function in both ecosystems.
@@ -81,16 +84,14 @@ head(broom::augment(model, newdata = data.frame(hp = 100, cyl = 4)), 3)
 ```
 
 ```{r}
-library(insight)
-
-head(get_predicted(model), 3)
-get_predicted(model, data = data.frame(hp = 100, cyl = 4))
+head(insight::get_predicted(model), 3)
+insight::get_predicted(model, data = data.frame(hp = 100, cyl = 4))
 ```
 
 Model diagnostics are in *performance*.
 
 ```{r}
-check_outliers(model)
+performance::check_outliers(model)
 ```
 
 ## Differences
