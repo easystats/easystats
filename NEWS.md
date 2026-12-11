@@ -1,5 +1,8 @@
 # easystats 0.7.7
 
+* New article "Equivalence between 'broom' and 'easystats'", which maps `tidy()`,
+  `glance()`, and `augment()` to their *easystats* equivalents (#104).
+
 * New `easystats_arguments()` function, to list all arguments used across
   *easystats* methods. Can be filtered by argument, method name, or both.
 
