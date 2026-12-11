@@ -54,6 +54,7 @@ articles:
     navbar: ~
     contents:
       - resources
+      - package_map
 
   - title: About easystats
     navbar: ~
