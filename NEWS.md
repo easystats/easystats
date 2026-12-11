@@ -1,5 +1,8 @@
 # easystats 0.7.7
 
+* `model_dashboard()` gets a new argument `code_file`. If set, the R code that
+  produces the dashboard is written to this file (#284).
+
 * New `easystats_arguments()` function, to list all arguments used across
   *easystats* methods. Can be filtered by argument, method name, or both.
 
