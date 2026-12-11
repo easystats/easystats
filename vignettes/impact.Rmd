@@ -143,6 +143,8 @@ rank_rest <- if (length(others_top2)) {
 
 top_imports <- rd$direct_by_package[order(-rd$direct_by_package$n), ][1:3, ]
 
+n_type <- function(types) sum(ci$by_type$n[ci$by_type$type %in% types])
+
 fields_text <- if (ci$n_fields == 26) {
   "all 26 scientific fields"
 } else {
@@ -241,8 +243,38 @@ if (!is.null(dl$week)) {
 
 ## Built into other software
 
-The *easystats* packages are lightweight and have few dependencies, which makes
-them safe to build on. Many developers do:
+```{r revdeps-setup}
+rbp <- rd$by_package[rd$by_package$package != "easystats", ]
+standalone <- rbp$package[rbp$needs == 0]
+inside_only <- rbp$package[rbp$needs > 0 & rbp$needs_outside == 0]
+light_text <- paste0(
+  and_list(pkg(standalone)), if (length(standalone) > 1) " need" else " needs",
+  " no package beyond base R"
+)
+if (!length(standalone)) {
+  light_text <- "they have few dependencies"
+} else if (length(inside_only)) {
+  light_text <- paste0(
+    light_text, ", and ", words(length(inside_only)),
+    " others need only other *easystats* packages"
+  )
+}
+rbp <- rbp[order(rbp$revdeps_rank), ]
+rbp$pct <- 100 * rbp$revdeps_rank / rd$n_cran_packages
+dep_best <- rbp[1, ]
+dep_top2 <- setdiff(rbp$package[rbp$pct <= 2], dep_best$package)
+dep_rest <- if (length(dep_top2)) {
+  sprintf(
+    ", and %s %s in the top 2%%", and_list(pkg(dep_top2)),
+    if (length(dep_top2) > 1) "are also" else "is also"
+  )
+} else {
+  ""
+}
+```
+
+The *easystats* packages are lightweight: `r light_text`. This makes them safe
+to build on, and many developers do:
 
 - **`r rd$cran_direct` CRAN packages** import an *easystats* package directly,
   and **`r rd$cran_indirect` more** depend on those, so
@@ -254,6 +286,10 @@ them safe to build on. Many developers do:
   `r rd$cran_total` packages were downloaded
   **`r millions(rd$downstream_downloads_last12m)` times**: many people use
   *easystats* without ever installing it themselves.
+- Ranked by the number of CRAN packages that depend on them directly,
+  *`r dep_best$package`* comes **`r ordinal(dep_best$revdeps_rank)` of the
+  `r fmt(rd$n_cran_packages)` CRAN packages** (top
+  `r ceiling(dep_best$pct)`%)`r dep_rest`.
 
 *insight*, which gives a single interface to statistical models of any kind,
 supports **`r gh$insight_model_classes` model classes**. The *easystats*
@@ -284,6 +320,22 @@ grows <- all(diff(full_years$n) > 0)
 by_pkg <- ci$by_package[order(-ci$by_package$n), ]
 venues <- ci$prestige_venues
 venues$venue[venues$venue == "Proceedings of the National Academy of Sciences"] <- "PNAS"
+
+# The papers that describe the packages (not the DOIs that CRAN gives them)
+pp <- ci$papers[!grepl("CRAN$", ci$papers$paper), ]
+pp$package <- sub(" \\|.*", "", pp$paper)
+pp$publication <- sub(".*\\| ", "", pp$paper)
+pp <- pp[order(-pp$cited_by), ]
+in_joss <- pp[!is.na(pp$joss_rank), ]
+in_joss <- in_joss[order(in_joss$joss_rank), ]
+joss_next <- utils::head(in_joss[-1, ], 2)
+round_up <- function(r) c(10, 15, 20, 25, 50, 100, 200)[which(c(10, 15, 20, 25, 50, 100, 200) >= r)[1]]
+fwci_best <- pp[which.max(pp$fwci), ]
+fwci_fmt <- function(x) ifelse(is.na(x), "", ifelse(x < 10, sprintf("%.1f", x), fmt(x)))
+
+funders <- utils::head(ci$funders, 4)
+the <- c("National Institutes of Health", "National Science Foundation", "European Commission")
+funders$name <- ifelse(funders$name %in% the, paste("the", funders$name), funders$name)
 ```
 
 [OpenAlex](https://openalex.org/) lists **`r fmt(ci$unique)` publications** that
@@ -303,6 +355,41 @@ The most cited packages are
 followed by
 `r and_list(sprintf("%s (%s)", pkg(by_pkg$package[4:5]), fmt(by_pkg$n[4:5])))`.
 
+The papers that describe the packages are among the most cited of their kind.
+The *`r in_joss$package[1]`* paper is the
+**`r ordinal(in_joss$joss_rank[1])` most cited** of the
+`r fmt(ci$joss_papers)` papers published in the *Journal of Open Source
+Software*, and the `r and_list(pkg(joss_next$package))` papers are in its top
+`r round_up(max(joss_next$joss_rank))`. Compared with publications of the same
+field, year and type, the *`r fwci_best$package`* paper has been cited
+**`r fmt(fwci_best$fwci)` times as often** as average.
+
+```{r papers-table}
+knitr::kable(
+  data.frame(
+    Package = pkg(pp$package),
+    Publication = pp$publication,
+    Citations = fmt(pp$cited_by),
+    `Field-weighted impact` = fwci_fmt(pp$fwci),
+    # the script only looks at the 200 most cited JOSS papers
+    `Rank in JOSS` = ifelse(
+      is.na(pp$joss_rank),
+      ifelse(startsWith(pp$doi, "10.21105/joss"), "> 200", ""),
+      pp$joss_rank
+    ),
+    check.names = FALSE
+  ),
+  align = "llrrr",
+  row.names = FALSE
+)
+```
+
+<small>JOSS: *Journal of Open Source Software*; BRM: *Behavior Research
+Methods*. The field-weighted impact compares the citations of a publication
+with those of the average publication of the same field, year and type (1 is
+average). JOSS ranks are out of its `r fmt(ci$joss_papers)` papers. Source:
+OpenAlex.</small>
+
 These are not obscure papers:
 
 - **`r fmt(ci$top1)`** of them are among the **1% most cited** publications of
@@ -312,6 +399,9 @@ These are not obscure papers:
   themselves.
 - **`r fmt(ci$prestige_total)`** appeared in flagship journals, such as
   `r and_list(sprintf("*%s* (%s)", venues$venue, venues$n))`.
+- **`r fmt(ci$works_with_funder)`** acknowledge funding from one or more of
+  `r fmt(ci$n_funders)` research funders, most often
+  `r and_list(sprintf("%s (%s)", funders$name, fmt(funders$n)))`.
 
 Some of the most cited examples:
 
@@ -504,6 +594,33 @@ The reporting guidelines for Bayesian analyses published in *Nature Human
 Behaviour* ([Kruschke, 2021](https://doi.org/10.1038/s41562-021-01177-7)) also
 cite *bayestestR*.
 
+```{r functions-setup}
+fn <- me$counts[me$counts$term == "functions" & me$counts$year >= 2019, ]
+fn_grows <- all(diff(fn$n[!fn$partial]) > 0)
+ft <- utils::head(me$functions, 4)
+copied <- sum(me$counts$n[me$counts$term == "output text"])
+example_text <- me$output_text[which.max(nchar(me$output_text))]
+```
+
+*easystats* also helps researchers check their models before they report them,
+and they say so: **`r fmt(sum(fn$n))` publications** in Europe PMC name the
+*easystats* functions they used, most often
+`r and_list(sprintf("<code>%s()</code> (%s)", ft$name, fmt(ft$n)))`.
+`r if (fn_grows) "Their number has grown every year:" else "Here is how many appeared each year:"`
+
+```{r functions-per-year, eval=can_plot, fig.alt="Bar chart of publications naming easystats functions per year."}
+plot_years(fn, "Publications naming\neasystats functions\n", see::material_colors("teal"))
+```
+
+<small>Publications whose full text names at least one of
+`r nrow(me$functions)` *easystats* functions, written as in R code (for
+example, `check_model`). `r partial_note(fn, day_month(me$retrieved))` Source:
+Europe PMC.</small>
+
+Some go further and keep the text that *easystats* writes for them:
+**`r fmt(copied)` publications** contain sentences generated by *report* or
+*parameters*, such as “`r example_text`.”
+
 ## Taught and recognised
 
 - Andy Field's *Discovering Statistics Using R and RStudio* (SAGE, 2nd edition,
@@ -513,6 +630,9 @@ cite *bayestestR*.
 - In *Learning Analytics Methods and Tutorials* (Springer, 2024), the chapter by
   Tikka and colleagues teaches introductory statistics to education researchers
   with *report*, *correlation*, *performance* and *see*.
+- **`r fmt(n_type("dissertation"))` theses and dissertations** and
+  **`r fmt(n_type(c("book", "book-chapter")))` books and book chapters** cite
+  *easystats*, according to OpenAlex.
 - The Society for the Improvement of Psychological Science (SIPS) gave the
   *easystats* collection its **Mission Award** in 2023, and a
   **Commendation** to *bayestestR* in 2020.
@@ -562,16 +682,20 @@ what makes this page possible.
   conda-forge downloads come from anaconda.org.
 - **Dependencies** (retrieved `r date_fmt(rd$retrieved)`): the CRAN and
   Bioconductor package indexes (`Depends`, `Imports` and `LinkingTo` fields,
-  followed recursively).
+  followed recursively). Ranks compare the number of CRAN packages that depend
+  directly on each CRAN package.
 - **Citations** (retrieved `r date_fmt(ci$retrieved)`):
   [OpenAlex](https://openalex.org/) (CC0), for the `r nrow(ci$papers)`
   publications that describe the packages: papers in the Journal of Open
   Source Software, Frontiers in Psychology and Behavior Research Methods, and
   the DOIs that CRAN gives each package. Each
-  citing publication is counted once. Fields, author countries and citation
-  percentiles are OpenAlex's; income groups come from the World Bank.
+  citing publication is counted once. Fields, publication types, funders,
+  author countries, citation percentiles and field-weighted citation impact
+  are OpenAlex's; income groups come from the World Bank.
 - **Mentions** (retrieved `r date_fmt(me$retrieved)`):
-  [Europe PMC](https://europepmc.org/) full-text search.
+  [Europe PMC](https://europepmc.org/) full-text search. Function names are
+  searched with their underscore (`check_model`, not "check model"), so that
+  they match R code rather than ordinary phrases.
 - **Development** (retrieved `r date_fmt(gh$retrieved)`): the GitHub and
   [R-universe](https://easystats.r-universe.dev/) APIs, and the CRAN archive
   for releases. Pull requests opened by bots (Dependabot, GitHub Actions and

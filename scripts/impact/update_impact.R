@@ -60,11 +60,32 @@ PAPERS <- c(
   "easystats | CRAN" = "10.32614/cran.package.easystats"
 )
 
+# easystats functions searched in the full text of publications (Europe PMC).
+# Written with their underscore, they don't match ordinary phrases such as
+# "check model"; only add names that no other package uses.
+FUNCTIONS <- c(
+  "check_model", "check_collinearity", "check_overdispersion", "compare_performance",
+  "r2_nakagawa", "standardize_parameters", "model_parameters", "check_outliers",
+  "check_normality", "model_performance", "check_heteroscedasticity",
+  "describe_posterior", "p_direction", "estimate_contrasts", "estimate_means"
+)
+
+# Sentences that the print methods of parameters and report write, and that
+# authors copy into their papers
+OUTPUT_TEXT <- c(
+  "Wald t-distribution approximation",
+  "Standardized parameters were obtained by fitting the model on a standardized version of the dataset"
+)
+
+quoted_or <- function(x) paste0("\"", x, "\"", collapse = " OR ")
+
 # Europe PMC queries, counted per publication year
 TERMS <- c(
   "probability of direction" = "\"probability of direction\"",
   bayestestR = "bayestestR",
-  easystats = "easystats"
+  easystats = "easystats",
+  functions = quoted_or(FUNCTIONS),
+  "output text" = quoted_or(OUTPUT_TEXT)
 )
 
 # Bot accounts whose pull requests are not counted
@@ -158,11 +179,12 @@ get_json <- function(url, query = NULL, headers = NULL, simplify = TRUE) {
 }
 
 # Reads `name` from the cache if it is recent enough, otherwise calls fetch()
-# and caches the result. Records the date of what was used.
-cached <- function(name, fetch, days = CACHE_DAYS) {
+# and caches the result. Records the date of what was used, unless `track` is
+# FALSE (for reference lists that should not set a section's retrieval date).
+cached <- function(name, fetch, days = CACHE_DAYS, track = TRUE) {
   path <- file.path(CACHE, name)
   if (file.exists(path) && difftime(Sys.time(), file.mtime(path), units = "days") < days) {
-    .memo$used <- c(.memo$used, as.Date(file.mtime(path)))
+    if (track) .memo$used <- c(.memo$used, as.Date(file.mtime(path)))
     return(readRDS(path))
   }
   x <- fetch()
@@ -170,7 +192,7 @@ cached <- function(name, fetch, days = CACHE_DAYS) {
     dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
     saveRDS(x, path)
   }
-  .memo$used <- c(.memo$used, Sys.Date())
+  if (track) .memo$used <- c(.memo$used, Sys.Date())
   x
 }
 
@@ -236,7 +258,7 @@ cran_last12 <- function(window) {
 }
 
 world_bank <- function() {
-  x <- cached("worldbank_countries.rds", days = 365, function() {
+  x <- cached("worldbank_countries.rds", days = 365, track = FALSE, function() {
     get_json("https://api.worldbank.org/v2/country", query = list(format = "json", per_page = 400))
   })
   d <- x[[2]]
@@ -399,6 +421,26 @@ section_revdeps <- function() {
   top <- top[order(-top$downloads_last12m), ]
 
   cran_strong <- all_strong[is_cran(all_strong)]
+
+  # How each package ranks among all CRAN packages by the number of CRAN
+  # packages that depend on it directly, and how many packages it needs itself
+  # (recursively, apart from base R)
+  cran_rev <- lengths(tools::package_dependencies(cran[, "Package"], db = cran, which = strong, reverse = TRUE))
+  cran_rank <- rank(-cran_rev, ties.method = "min")
+  base_r <- c(
+    "R", "base", "compiler", "datasets", "graphics", "grDevices", "grid", "methods",
+    "parallel", "splines", "stats", "stats4", "tcltk", "tools", "utils"
+  )
+  needs <- tools::package_dependencies(PACKAGES, db = db, which = strong, recursive = TRUE)
+  by_package <- data.frame(
+    package = PACKAGES,
+    revdeps_direct = unname(cran_rev[PACKAGES]),
+    revdeps_rank = unname(cran_rank[PACKAGES]),
+    needs = vapply(PACKAGES, function(p) length(setdiff(needs[[p]], base_r)), integer(1)),
+    needs_outside = vapply(PACKAGES, function(p) length(setdiff(needs[[p]], c(base_r, PACKAGES))), integer(1)),
+    row.names = NULL
+  )
+
   list(
     retrieved = as.character(Sys.Date()),
     n_cran_packages = nrow(cran),
@@ -416,6 +458,7 @@ section_revdeps <- function() {
       }, integer(1)),
       row.names = NULL
     ),
+    by_package = by_package,
     top = utils::head(top, 15)
   )
 }
@@ -432,15 +475,17 @@ openalex_get <- function(path, query) {
 }
 
 citing_works <- function(work_id) {
+  # Rename the cache files below whenever these fields change
   select <- paste(
     "id", "doi", "display_name", "publication_year", "type", "primary_location",
     "authorships", "primary_topic", "cited_by_count", "citation_normalized_percentile",
+    "funders",
     sep = ","
   )
   out <- list()
   page <- 1
   repeat {
-    data <- cached(sprintf("openalex/%s_p%03d.rds", work_id, page), function() {
+    data <- cached(sprintf("openalex/citing_%s_p%03d.rds", work_id, page), function() {
       openalex_get("works", list(
         filter = paste0("cites:", work_id), `per-page` = 100, page = page, select = select
       ))
@@ -467,6 +512,7 @@ flatten_work <- function(w) {
     doi = w$doi %||% NA_character_,
     title = w$display_name %||% NA_character_,
     year = as.integer(w$publication_year %||% NA_integer_),
+    type = w$type %||% NA_character_,
     venue = source$display_name %||% NA_character_,
     domain = topic$domain$display_name %||% NA_character_,
     field = topic$field$display_name %||% NA_character_,
@@ -477,7 +523,8 @@ flatten_work <- function(w) {
     countries = unique(unlist(lapply(w$authorships, function(a) a$countries))),
     companies = unique(inst_name[inst_type %in% "company"]),
     hospitals = unique(inst_name[inst_type %in% "healthcare"]),
-    government = unique(inst_name[inst_type %in% "government"])
+    government = unique(inst_name[inst_type %in% "government"]),
+    funders = unique(vapply(w$funders, function(f) f$display_name %||% NA_character_, character(1)))
   )
 }
 
@@ -498,8 +545,10 @@ section_citations <- function() {
   papers <- list()
   for (label in names(PAPERS)) {
     doi <- PAPERS[[label]]
-    w <- cached(sprintf("openalex/doi_%s.rds", gsub("[^A-Za-z0-9]+", "_", doi)), function() {
-      openalex_get(paste0("works/doi:", doi), list(select = "id,display_name,cited_by_count"))
+    w <- cached(sprintf("openalex/paper_%s.rds", gsub("[^A-Za-z0-9]+", "_", doi)), function() {
+      openalex_get(paste0("works/doi:", doi), list(
+        select = "id,display_name,cited_by_count,fwci,citation_normalized_percentile"
+      ))
     })
     if (is.null(w)) {
       warning("DOI ", doi, " (", label, ") was not found in OpenAlex.", call. = FALSE)
@@ -514,9 +563,27 @@ section_citations <- function() {
       ids <- c(ids, f$id)
     }
     links[[label]] <- data.frame(id = ids, package = rep(sub(" \\|.*", "", label), length(ids)))
-    papers[[label]] <- data.frame(paper = label, doi = doi, cited_by = w$cited_by_count)
+    papers[[label]] <- data.frame(
+      paper = label, doi = doi, cited_by = w$cited_by_count,
+      # field-weighted citation impact: citations relative to the average
+      # publication of the same field, year and type
+      fwci = as.numeric(w$fwci %||% NA_real_),
+      percentile = as.numeric(w$citation_normalized_percentile$value %||% NA_real_)
+    )
   }
   links <- unique(do.call(rbind, links))
+  papers <- do.call(rbind, c(papers, make.row.names = FALSE))
+
+  # Rank of our papers among all papers of the Journal of Open Source Software
+  joss <- cached("openalex/joss_most_cited.rds", function() {
+    openalex_get("works", list(
+      filter = "primary_location.source.issn:2475-9066", sort = "cited_by_count:desc",
+      `per-page` = 200, select = "doi"
+    ))
+  })
+  joss_dois <- vapply(joss$results, function(x) x$doi %||% NA_character_, character(1))
+  joss_dois <- tolower(sub("^https://doi.org/", "", joss_dois))
+  papers$joss_rank <- match(tolower(papers$doi), joss_dois) # NA if not among the 200 most cited
   W <- mget(ls(works, sorted = FALSE), envir = works)
 
   chr <- function(field) vapply(W, function(w) w[[field]], character(1), USE.NAMES = FALSE)
@@ -529,6 +596,7 @@ section_citations <- function() {
     field = chr("field"),
     subfield = chr("subfield"),
     year = vapply(W, function(w) w$year, integer(1), USE.NAMES = FALSE),
+    type = chr("type"),
     cited_by = vapply(W, function(w) w$cited_by, numeric(1), USE.NAMES = FALSE),
     top1 = vapply(W, function(w) w$top1, logical(1), USE.NAMES = FALSE),
     top10 = vapply(W, function(w) w$top10, logical(1), USE.NAMES = FALSE),
@@ -576,12 +644,17 @@ section_citations <- function() {
   agencies <- lapply(listed("government"), function(g) g[!grepl(RESEARCH_BODY, g, perl = TRUE)])
   company_names <- unlist(lapply(companies, function(x) unique(vapply(x, company_name, character(1)))))
 
+  # Funders acknowledged by the citing works
+  funders <- lapply(listed("funders"), function(f) f[!is.na(f)])
+
   list(
     retrieved = retrieved(),
     source = "OpenAlex (CC0)",
-    papers = do.call(rbind, c(papers, make.row.names = FALSE)),
+    papers = papers,
+    joss_papers = joss$meta$count,
     unique = nrow(df),
     by_year = by_year,
+    by_type = count_table(df$type[!is.na(df$type)], "type"),
     by_package = count_table(links$package, "package"),
     second_order = sum(df$cited_by),
     top1 = sum(df$top1),
@@ -601,35 +674,47 @@ section_citations <- function() {
     n_companies = length(unique(company_names)),
     companies = count_table(company_names),
     hospitals = utils::head(count_table(unlist(hospitals)), 15),
-    agencies = utils::head(count_table(unlist(agencies)), 15)
+    agencies = utils::head(count_table(unlist(agencies)), 15),
+    works_with_funder = sum(lengths(funders) > 0),
+    n_funders = length(unique(unlist(funders))),
+    funders = utils::head(count_table(unlist(funders)), 15)
   )
 }
 
 
 # Mentions (Europe PMC) --------------------------------------------------------
 
+epmc_count <- function(query) {
+  x <- get_json(
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+    query = list(query = query, format = "json", pageSize = 1, resultType = "idlist")
+  )
+  Sys.sleep(0.1)
+  as.integer(x$hitCount)
+}
+
 section_mentions <- function() {
   years <- 2015:as.integer(format(Sys.Date(), "%Y"))
   rows <- list()
   for (term in names(TERMS)) {
     n <- vapply(years, function(y) {
-      x <- get_json(
-        "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
-        query = list(
-          query = sprintf("%s AND PUB_YEAR:%d", TERMS[[term]], y),
-          format = "json", pageSize = 1, resultType = "idlist"
-        )
-      )
-      Sys.sleep(0.1)
-      as.integer(x$hitCount)
+      epmc_count(sprintf("(%s) AND PUB_YEAR:%d", TERMS[[term]], y))
     }, integer(1))
     message(sprintf("  %-26s %s", term, paste(n, collapse = " ")))
     rows[[term]] <- data.frame(term = term, year = years, n = n, partial = years == max(years))
   }
+  message("  functions, all years")
+  functions <- data.frame(
+    name = FUNCTIONS,
+    n = vapply(FUNCTIONS, function(f) epmc_count(quoted_or(f)), integer(1)),
+    row.names = NULL
+  )
   list(
     retrieved = as.character(Sys.Date()),
     source = "Europe PMC",
-    counts = do.call(rbind, c(rows, make.row.names = FALSE))
+    counts = do.call(rbind, c(rows, make.row.names = FALSE)),
+    functions = functions[order(-functions$n), ],
+    output_text = OUTPUT_TEXT
   )
 }
 

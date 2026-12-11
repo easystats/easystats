@@ -61,14 +61,14 @@ December 2026:
 - 🔗 **253 CRAN packages** (about 1 in 100) depend on *easystats*, such
   as *modelsummary*, *marginaleffects*, *ggeffects*, *sjPlot*, *MuMIn*
   and *ggstatsplot*.
-- 📚 Cited by **more than 13,000 publications**, 293 of which are among
-  the 1% most cited in their field, and 371 of which appeared in
+- 📚 Cited by **more than 13,000 publications**, 296 of which are among
+  the 1% most cited in their field, and 365 of which appeared in
   journals such as *Nature*, *Science*, *PNAS*, *Nature Communications*
   and *eLife*.
 - 🌍 Cited in **all 26 scientific fields** of the OpenAlex
   classification, from ecology and agriculture to psychology, medicine
-  and neuroscience, by researchers in **171 countries**.
-- 🏥 Used beyond universities: more than 1,700 citing publications have
+  and neuroscience, by researchers in **180 countries**.
+- 🏥 Used beyond universities: more than 1,600 citing publications have
   co-authors at hospitals or companies, and more than 1,200 at public
   agencies.
 - 🎓 Taught in textbooks such as Andy Field’s *Discovering Statistics

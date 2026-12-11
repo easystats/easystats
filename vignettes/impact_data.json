@@ -806,12 +806,12 @@
     }
   },
   "revdeps": {
-    "retrieved": "2026-12-08",
-    "n_cran_packages": 25960,
+    "retrieved": "2026-12-11",
+    "n_cran_packages": 25998,
     "cran_direct": 96,
     "cran_indirect": 157,
     "cran_total": 253,
-    "cran_suggests_only": 51,
+    "cran_suggests_only": 52,
     "bioc_total": 10,
     "downstream_downloads_last12m": 5988672,
     "downloads_window": [
@@ -862,6 +862,85 @@
       {
         "package": "easystats",
         "n": 0
+      }
+    ],
+    "by_package": [
+      {
+        "package": "insight",
+        "revdeps_direct": 50,
+        "revdeps_rank": 283,
+        "needs": 0,
+        "needs_outside": 0
+      },
+      {
+        "package": "datawizard",
+        "revdeps_direct": 16,
+        "revdeps_rank": 659,
+        "needs": 1,
+        "needs_outside": 0
+      },
+      {
+        "package": "bayestestR",
+        "revdeps_direct": 28,
+        "revdeps_rank": 431,
+        "needs": 2,
+        "needs_outside": 0
+      },
+      {
+        "package": "performance",
+        "revdeps_direct": 28,
+        "revdeps_rank": 431,
+        "needs": 3,
+        "needs_outside": 0
+      },
+      {
+        "package": "parameters",
+        "revdeps_direct": 24,
+        "revdeps_rank": 487,
+        "needs": 3,
+        "needs_outside": 0
+      },
+      {
+        "package": "effectsize",
+        "revdeps_direct": 19,
+        "revdeps_rank": 589,
+        "needs": 5,
+        "needs_outside": 0
+      },
+      {
+        "package": "correlation",
+        "revdeps_direct": 10,
+        "revdeps_rank": 888,
+        "needs": 4,
+        "needs_outside": 0
+      },
+      {
+        "package": "see",
+        "revdeps_direct": 4,
+        "revdeps_rank": 1657,
+        "needs": 26,
+        "needs_outside": 18
+      },
+      {
+        "package": "modelbased",
+        "revdeps_direct": 3,
+        "revdeps_rank": 1979,
+        "needs": 4,
+        "needs_outside": 0
+      },
+      {
+        "package": "report",
+        "revdeps_direct": 2,
+        "revdeps_rank": 2486,
+        "needs": 6,
+        "needs_outside": 0
+      },
+      {
+        "package": "easystats",
+        "revdeps_direct": 0,
+        "revdeps_rank": 6035,
+        "needs": 28,
+        "needs_outside": 18
       }
     ],
     "top": [
@@ -943,227 +1022,375 @@
     ]
   },
   "citations": {
-    "retrieved": "2026-12-08",
+    "retrieved": "2026-12-11",
     "source": "OpenAlex (CC0)",
     "papers": [
       {
         "paper": "insight | JOSS 2019",
         "doi": "10.21105/joss.01412",
-        "cited_by": 174
+        "cited_by": 166,
+        "fwci": 10.3925,
+        "percentile": 0.9885902,
+        "joss_rank": 151
       },
       {
         "paper": "bayestestR | JOSS 2019",
         "doi": "10.21105/joss.01541",
-        "cited_by": 1777
+        "cited_by": 1721,
+        "fwci": 63.3943,
+        "percentile": 0.99904421,
+        "joss_rank": 13
       },
       {
         "paper": "bayestestR | Frontiers 2019",
         "doi": "10.3389/fpsyg.2019.02767",
-        "cited_by": 1197
+        "cited_by": 1154,
+        "fwci": 40.8277,
+        "percentile": 0.9979092,
+        "joss_rank": null
       },
       {
         "paper": "bayestestR | CRAN",
         "doi": "10.32614/cran.package.bayestestr",
-        "cited_by": 16
+        "cited_by": 16,
+        "fwci": null,
+        "percentile": null,
+        "joss_rank": null
       },
       {
         "paper": "correlation | JOSS 2020",
         "doi": "10.21105/joss.02306",
-        "cited_by": 620
+        "cited_by": 589,
+        "fwci": 30.2206,
+        "percentile": 0.99755834,
+        "joss_rank": 43
       },
       {
         "paper": "correlation | CRAN",
         "doi": "10.32614/cran.package.correlation",
-        "cited_by": 27
+        "cited_by": 27,
+        "fwci": null,
+        "percentile": null,
+        "joss_rank": null
       },
       {
         "paper": "parameters | JOSS 2020",
         "doi": "10.21105/joss.02445",
-        "cited_by": 678
+        "cited_by": 658,
+        "fwci": 30.3586,
+        "percentile": 0.99761513,
+        "joss_rank": 33
       },
       {
         "paper": "parameters | CRAN",
         "doi": "10.32614/cran.package.parameters",
-        "cited_by": 14
+        "cited_by": 14,
+        "fwci": null,
+        "percentile": null,
+        "joss_rank": null
       },
       {
         "paper": "effectsize | JOSS 2020",
         "doi": "10.21105/joss.02815",
-        "cited_by": 2641
+        "cited_by": 2595,
+        "fwci": 56.0727,
+        "percentile": 0.99896014,
+        "joss_rank": 7
       },
       {
         "paper": "effectsize | CRAN",
         "doi": "10.32614/cran.package.effectsize",
-        "cited_by": 62
+        "cited_by": 62,
+        "fwci": null,
+        "percentile": null,
+        "joss_rank": null
       },
       {
         "paper": "performance | JOSS 2021",
         "doi": "10.21105/joss.03139",
-        "cited_by": 7272
+        "cited_by": 7226,
+        "fwci": 359.3281,
+        "percentile": 0.99988921,
+        "joss_rank": 4
       },
       {
         "paper": "performance | CRAN",
         "doi": "10.32614/cran.package.performance",
-        "cited_by": 529
+        "cited_by": 531,
+        "fwci": null,
+        "percentile": null,
+        "joss_rank": null
       },
       {
         "paper": "performance | outliers, BRM 2024",
         "doi": "10.3758/s13428-024-02356-w",
-        "cited_by": 81
+        "cited_by": 79,
+        "fwci": 12.6507,
+        "percentile": 0.99319685,
+        "joss_rank": null
       },
       {
         "paper": "see | JOSS 2021",
         "doi": "10.21105/joss.03393",
-        "cited_by": 176
+        "cited_by": 173,
+        "fwci": 8.761,
+        "percentile": 0.98670507,
+        "joss_rank": 139
       },
       {
         "paper": "datawizard | JOSS 2022",
         "doi": "10.21105/joss.04684",
-        "cited_by": 84
+        "cited_by": 82,
+        "fwci": 7.0732,
+        "percentile": 0.9824481,
+        "joss_rank": null
       },
       {
         "paper": "modelbased | JOSS 2025",
         "doi": "10.21105/joss.07969",
-        "cited_by": 55
+        "cited_by": 55,
+        "fwci": 17.5983,
+        "percentile": 0.9961311,
+        "joss_rank": null
       },
       {
         "paper": "modelbased | CRAN",
         "doi": "10.32614/cran.package.modelbased",
-        "cited_by": 92
+        "cited_by": 92,
+        "fwci": null,
+        "percentile": null,
+        "joss_rank": null
       },
       {
         "paper": "report | CRAN",
         "doi": "10.32614/cran.package.report",
-        "cited_by": 25
+        "cited_by": 26,
+        "fwci": null,
+        "percentile": null,
+        "joss_rank": null
       },
       {
         "paper": "easystats | CRAN",
         "doi": "10.32614/cran.package.easystats",
-        "cited_by": 143
+        "cited_by": 143,
+        "fwci": null,
+        "percentile": null,
+        "joss_rank": null
       }
     ],
-    "unique": 13547,
+    "joss_papers": 3821,
+    "unique": 13586,
     "by_year": [
       {
         "year": 2019,
-        "n": 19,
+        "n": 18,
         "partial": false
       },
       {
         "year": 2020,
-        "n": 175,
+        "n": 172,
         "partial": false
       },
       {
         "year": 2021,
-        "n": 654,
+        "n": 640,
         "partial": false
       },
       {
         "year": 2022,
-        "n": 1220,
+        "n": 1210,
         "partial": false
       },
       {
         "year": 2023,
-        "n": 1710,
+        "n": 1704,
         "partial": false
       },
       {
         "year": 2024,
-        "n": 2297,
+        "n": 2285,
         "partial": false
       },
       {
         "year": 2025,
-        "n": 3090,
+        "n": 3104,
         "partial": false
       },
       {
         "year": 2026,
-        "n": 4356,
+        "n": 4430,
         "partial": true
+      }
+    ],
+    "by_type": [
+      {
+        "type": "article",
+        "n": 11283
+      },
+      {
+        "type": "preprint",
+        "n": 825
+      },
+      {
+        "type": "dissertation",
+        "n": 800
+      },
+      {
+        "type": "review",
+        "n": 189
+      },
+      {
+        "type": "conference-paper",
+        "n": 139
+      },
+      {
+        "type": "peer-review",
+        "n": 130
+      },
+      {
+        "type": "book-chapter",
+        "n": 79
+      },
+      {
+        "type": "book",
+        "n": 60
+      },
+      {
+        "type": "dataset",
+        "n": 20
+      },
+      {
+        "type": "other",
+        "n": 16
+      },
+      {
+        "type": "report",
+        "n": 15
+      },
+      {
+        "type": "supplementary-materials",
+        "n": 7
+      },
+      {
+        "type": "editorial",
+        "n": 4
+      },
+      {
+        "type": "software-paper",
+        "n": 4
+      },
+      {
+        "type": "conference-abstract",
+        "n": 3
+      },
+      {
+        "type": "data-paper",
+        "n": 3
+      },
+      {
+        "type": "book-review",
+        "n": 2
+      },
+      {
+        "type": "erratum",
+        "n": 2
+      },
+      {
+        "type": "reference-entry",
+        "n": 2
+      },
+      {
+        "type": "letter",
+        "n": 1
+      },
+      {
+        "type": "retraction",
+        "n": 1
+      },
+      {
+        "type": "study-registration",
+        "n": 1
       }
     ],
     "by_package": [
       {
         "package": "performance",
-        "n": 7477
+        "n": 7521
       },
       {
         "package": "effectsize",
-        "n": 2552
+        "n": 2557
       },
       {
         "package": "bayestestR",
-        "n": 2449
+        "n": 2434
       },
       {
         "package": "parameters",
-        "n": 646
+        "n": 641
       },
       {
         "package": "correlation",
-        "n": 580
-      },
-      {
-        "package": "insight",
-        "n": 166
+        "n": 587
       },
       {
         "package": "see",
         "n": 164
       },
       {
+        "package": "insight",
+        "n": 163
+      },
+      {
         "package": "modelbased",
-        "n": 145
+        "n": 146
       },
       {
         "package": "easystats",
-        "n": 137
+        "n": 138
       },
       {
         "package": "datawizard",
-        "n": 79
+        "n": 78
       },
       {
         "package": "report",
         "n": 26
       }
     ],
-    "second_order": 134738,
-    "top1": 293,
-    "top10": 2509,
+    "second_order": 135968,
+    "top1": 296,
+    "top10": 2531,
     "n_fields": 26,
     "n_subfields": 216,
     "fields": [
       {
         "field": "Agricultural and Biological Sciences",
-        "n": 2974,
+        "n": 3003,
         "domain": "Life Sciences",
         "top_subfields": "Ecology, Evolution, Behavior and Systematics; Insect Science; Plant Science"
       },
       {
         "field": "Environmental Science",
-        "n": 2919,
+        "n": 2937,
         "domain": "Physical Sciences",
         "top_subfields": "Ecology; Nature and Landscape Conservation; Global and Planetary Change"
       },
       {
         "field": "Psychology",
-        "n": 1630,
+        "n": 1629,
         "domain": "Social Sciences",
         "top_subfields": "Experimental and Cognitive Psychology; Clinical Psychology; Developmental and Educational Psychology"
       },
       {
         "field": "Medicine",
-        "n": 1415,
+        "n": 1419,
         "domain": "Health Sciences",
         "top_subfields": "Public Health, Environmental and Occupational Health; Psychiatry and Mental health; Orthopedics and Sports Medicine"
       },
       {
         "field": "Neuroscience",
-        "n": 1341,
+        "n": 1330,
         "domain": "Life Sciences",
         "top_subfields": "Cognitive Neuroscience; Neurology; Cellular and Molecular Neuroscience"
       },
@@ -1175,7 +1402,7 @@
       },
       {
         "field": "Biochemistry, Genetics and Molecular Biology",
-        "n": 379,
+        "n": 380,
         "domain": "Life Sciences",
         "top_subfields": "Genetics; Molecular Biology; Cell Biology"
       },
@@ -1193,27 +1420,27 @@
       },
       {
         "field": "Mathematics",
-        "n": 252,
+        "n": 251,
         "domain": "Physical Sciences",
         "top_subfields": "Statistics and Probability; Modeling and Simulation; Applied Mathematics"
       },
       {
         "field": "Immunology and Microbiology",
-        "n": 230,
+        "n": 233,
         "domain": "Life Sciences",
         "top_subfields": "Parasitology; Immunology; Microbiology"
       },
       {
         "field": "Decision Sciences",
-        "n": 191,
+        "n": 187,
         "domain": "Social Sciences",
         "top_subfields": "General Decision Sciences; Management Science and Operations Research; Statistics, Probability and Uncertainty"
       },
       {
         "field": "Arts and Humanities",
-        "n": 166,
+        "n": 167,
         "domain": "Social Sciences",
-        "top_subfields": "Language and Linguistics; Philosophy; Visual Arts and Performing Arts"
+        "top_subfields": "Language and Linguistics; Philosophy; Archeology (arts and humanities)"
       },
       {
         "field": "Health Professions",
@@ -1241,7 +1468,7 @@
       },
       {
         "field": "Nursing",
-        "n": 52,
+        "n": 54,
         "domain": "Health Sciences",
         "top_subfields": "Nutrition and Dietetics; Research and Theory; Leadership and Management"
       },
@@ -1253,7 +1480,7 @@
       },
       {
         "field": "Physics and Astronomy",
-        "n": 33,
+        "n": 32,
         "domain": "Physical Sciences",
         "top_subfields": "Acoustics and Ultrasonics; Astronomy and Astrophysics; Radiation"
       },
@@ -1265,7 +1492,7 @@
       },
       {
         "field": "Pharmacology, Toxicology and Pharmaceutics",
-        "n": 19,
+        "n": 18,
         "domain": "Life Sciences",
         "top_subfields": "Toxicology; Pharmacology"
       },
@@ -1294,152 +1521,158 @@
         "top_subfields": "Filtration and Separation; Chemical Health and Safety; Fluid Flow and Transfer Processes"
       }
     ],
-    "n_countries": 171,
-    "n_lmic": 92,
+    "n_countries": 180,
+    "n_lmic": 99,
     "countries": [
       {
         "code": "US",
-        "n": 3991,
+        "n": 4016,
         "name": "United States",
         "lmic": false
       },
       {
         "code": "DE",
-        "n": 2122,
+        "n": 2144,
         "name": "Germany",
         "lmic": false
       },
       {
         "code": "GB",
-        "n": 1832,
+        "n": 1839,
         "name": "United Kingdom",
         "lmic": false
       },
       {
         "code": "CA",
-        "n": 1142,
+        "n": 1147,
         "name": "Canada",
         "lmic": false
       },
       {
         "code": "FR",
-        "n": 978,
+        "n": 1038,
         "name": "France",
         "lmic": false
       },
       {
         "code": "AU",
-        "n": 963,
+        "n": 969,
         "name": "Australia",
         "lmic": false
       },
       {
         "code": "ES",
-        "n": 815,
+        "n": 826,
         "name": "Spain",
         "lmic": false
       },
       {
         "code": "IT",
-        "n": 738,
+        "n": 749,
         "name": "Italy",
         "lmic": false
       },
       {
         "code": "NL",
-        "n": 667,
+        "n": 671,
         "name": "Netherlands",
         "lmic": false
       },
       {
         "code": "CH",
-        "n": 659,
+        "n": 657,
         "name": "Switzerland",
         "lmic": false
       },
       {
         "code": "CN",
-        "n": 580,
+        "n": 582,
         "name": "China",
         "lmic": true
       },
       {
         "code": "BR",
-        "n": 548,
+        "n": 555,
         "name": "Brazil",
         "lmic": true
       },
       {
         "code": "SE",
-        "n": 485,
+        "n": 490,
         "name": "Sweden",
         "lmic": false
       },
       {
         "code": "BE",
-        "n": 375,
+        "n": 384,
         "name": "Belgium",
         "lmic": false
       },
       {
         "code": "NO",
-        "n": 361,
+        "n": 365,
         "name": "Norway",
         "lmic": false
       },
       {
         "code": "AT",
-        "n": 338,
+        "n": 343,
         "name": "Austria",
         "lmic": false
       },
       {
         "code": "PL",
-        "n": 332,
+        "n": 327,
         "name": "Poland",
         "lmic": false
       },
       {
         "code": "FI",
-        "n": 322,
+        "n": 324,
         "name": "Finland",
         "lmic": false
       },
       {
         "code": "JP",
-        "n": 313,
+        "n": 317,
         "name": "Japan",
         "lmic": false
       },
       {
         "code": "PT",
-        "n": 284,
+        "n": 287,
         "name": "Portugal",
         "lmic": false
       },
       {
         "code": "CZ",
-        "n": 273,
+        "n": 278,
         "name": "Czechia",
         "lmic": false
       },
       {
         "code": "DK",
-        "n": 249,
+        "n": 256,
         "name": "Denmark",
         "lmic": false
       },
       {
         "code": "ZA",
-        "n": 224,
+        "n": 227,
         "name": "South Africa",
         "lmic": true
       },
       {
         "code": "NZ",
-        "n": 189,
+        "n": 193,
         "name": "New Zealand",
         "lmic": false
+      },
+      {
+        "code": "MX",
+        "n": 188,
+        "name": "Mexico",
+        "lmic": true
       },
       {
         "code": "AR",
@@ -1448,141 +1681,141 @@
         "lmic": true
       },
       {
-        "code": "MX",
-        "n": 184,
-        "name": "Mexico",
-        "lmic": true
-      },
-      {
         "code": "IL",
-        "n": 170,
+        "n": 172,
         "name": "Israel",
         "lmic": false
       },
       {
         "code": "CL",
-        "n": 144,
+        "n": 143,
         "name": "Chile",
         "lmic": false
       },
       {
-        "code": "SG",
-        "n": 122,
-        "name": "Singapore",
-        "lmic": false
-      },
-      {
-        "code": "HU",
-        "n": 121,
-        "name": "Hungary",
-        "lmic": false
-      },
-      {
         "code": "IN",
-        "n": 119,
+        "n": 129,
         "name": "India",
         "lmic": true
       },
       {
+        "code": "HU",
+        "n": 124,
+        "name": "Hungary",
+        "lmic": false
+      },
+      {
+        "code": "SG",
+        "n": 121,
+        "name": "Singapore",
+        "lmic": false
+      },
+      {
         "code": "IE",
-        "n": 118,
+        "n": 120,
         "name": "Ireland",
         "lmic": false
       },
       {
         "code": "TR",
-        "n": 99,
+        "n": 101,
         "name": "Turkiye",
         "lmic": true
       },
       {
         "code": "HK",
-        "n": 96,
+        "n": 97,
         "name": "Hong Kong SAR, China",
         "lmic": false
       },
       {
         "code": "ID",
-        "n": 94,
+        "n": 97,
         "name": "Indonesia",
         "lmic": true
       },
       {
         "code": "CO",
-        "n": 92,
+        "n": 96,
         "name": "Colombia",
         "lmic": true
       },
       {
         "code": "KR",
-        "n": 87,
+        "n": 88,
         "name": "Korea, Rep.",
         "lmic": false
       },
       {
         "code": "MY",
-        "n": 73,
+        "n": 77,
         "name": "Malaysia",
         "lmic": true
       },
       {
         "code": "GR",
-        "n": 69,
+        "n": 71,
         "name": "Greece",
         "lmic": false
       },
       {
         "code": "RU",
-        "n": 66,
+        "n": 67,
         "name": "Russian Federation",
         "lmic": false
       },
       {
         "code": "SI",
-        "n": 63,
+        "n": 66,
         "name": "Slovenia",
         "lmic": false
       },
       {
         "code": "SK",
-        "n": 62,
+        "n": 66,
         "name": "Slovak Republic",
         "lmic": false
       },
       {
         "code": "EE",
-        "n": 61,
+        "n": 63,
         "name": "Estonia",
         "lmic": false
       },
       {
         "code": "PE",
-        "n": 58,
+        "n": 61,
         "name": "Peru",
         "lmic": true
       },
       {
         "code": "KE",
-        "n": 57,
+        "n": 60,
         "name": "Kenya",
         "lmic": true
       },
       {
         "code": "RO",
-        "n": 57,
+        "n": 60,
         "name": "Romania",
         "lmic": false
       },
       {
         "code": "TW",
         "n": 56,
-        "name": {},
+        "name": null,
         "lmic": false
       },
       {
         "code": "RS",
-        "n": 43,
+        "n": 45,
         "name": "Serbia",
+        "lmic": true
+      },
+      {
+        "code": "EC",
+        "n": 42,
+        "name": "Ecuador",
         "lmic": true
       },
       {
@@ -1592,15 +1825,15 @@
         "lmic": true
       },
       {
-        "code": "EC",
-        "n": 39,
-        "name": "Ecuador",
-        "lmic": true
+        "code": "HR",
+        "n": 38,
+        "name": "Croatia",
+        "lmic": false
       },
       {
-        "code": "PH",
+        "code": "NG",
         "n": 38,
-        "name": "Philippines",
+        "name": "Nigeria",
         "lmic": true
       },
       {
@@ -1610,28 +1843,34 @@
         "lmic": false
       },
       {
-        "code": "HR",
-        "n": 35,
-        "name": "Croatia",
-        "lmic": false
-      },
-      {
-        "code": "NG",
-        "n": 35,
-        "name": "Nigeria",
+        "code": "PH",
+        "n": 37,
+        "name": "Philippines",
         "lmic": true
       },
       {
         "code": "UY",
-        "n": 35,
+        "n": 36,
         "name": "Uruguay",
         "lmic": false
       },
       {
         "code": "IR",
-        "n": 33,
+        "n": 34,
         "name": "Iran, Islamic Rep.",
         "lmic": true
+      },
+      {
+        "code": "UA",
+        "n": 34,
+        "name": "Ukraine",
+        "lmic": true
+      },
+      {
+        "code": "AE",
+        "n": 33,
+        "name": "United Arab Emirates",
+        "lmic": false
       },
       {
         "code": "PA",
@@ -1640,20 +1879,8 @@
         "lmic": false
       },
       {
-        "code": "UA",
-        "n": 33,
-        "name": "Ukraine",
-        "lmic": true
-      },
-      {
-        "code": "AE",
-        "n": 32,
-        "name": "United Arab Emirates",
-        "lmic": false
-      },
-      {
         "code": "CR",
-        "n": 29,
+        "n": 30,
         "name": "Costa Rica",
         "lmic": false
       },
@@ -1670,15 +1897,21 @@
         "lmic": true
       },
       {
+        "code": "BD",
+        "n": 24,
+        "name": "Bangladesh",
+        "lmic": true
+      },
+      {
         "code": "VN",
         "n": 24,
         "name": "Viet Nam",
         "lmic": true
       },
       {
-        "code": "BD",
+        "code": "GH",
         "n": 23,
-        "name": "Bangladesh",
+        "name": "Ghana",
         "lmic": true
       },
       {
@@ -1694,56 +1927,56 @@
         "lmic": true
       },
       {
-        "code": "CY",
-        "n": 22,
-        "name": "Cyprus",
-        "lmic": false
-      },
-      {
-        "code": "GH",
-        "n": 22,
-        "name": "Ghana",
-        "lmic": true
-      },
-      {
         "code": "TZ",
-        "n": 20,
+        "n": 23,
         "name": "Tanzania",
         "lmic": true
       },
       {
-        "code": "BG",
-        "n": 19,
-        "name": "Bulgaria",
-        "lmic": false
-      },
-      {
-        "code": "GP",
-        "n": 19,
-        "name": {},
-        "lmic": false
-      },
-      {
         "code": "UG",
-        "n": 19,
+        "n": 22,
         "name": "Uganda",
         "lmic": true
       },
       {
+        "code": "CY",
+        "n": 21,
+        "name": "Cyprus",
+        "lmic": false
+      },
+      {
+        "code": "MG",
+        "n": 21,
+        "name": "Madagascar",
+        "lmic": true
+      },
+      {
+        "code": "BG",
+        "n": 20,
+        "name": "Bulgaria",
+        "lmic": false
+      },
+      {
         "code": "CM",
-        "n": 18,
+        "n": 20,
         "name": "Cameroon",
         "lmic": true
       },
       {
+        "code": "GP",
+        "n": 20,
+        "name": null,
+        "lmic": false
+      },
+      {
         "code": "ET",
-        "n": 18,
+        "n": 19,
         "name": "Ethiopia",
         "lmic": true
       },
       {
         "code": "LT",
-        "n": 18,
+        "n": 17,
         "name": "Lithuania",
         "lmic": false
       },
@@ -1754,21 +1987,21 @@
         "lmic": true
       },
       {
+        "code": "DZ",
+        "n": 16,
+        "name": "Algeria",
+        "lmic": true
+      },
+      {
         "code": "LV",
         "n": 16,
         "name": "Latvia",
         "lmic": false
       },
       {
-        "code": "MG",
+        "code": "NP",
         "n": 16,
-        "name": "Madagascar",
-        "lmic": true
-      },
-      {
-        "code": "DZ",
-        "n": 15,
-        "name": "Algeria",
+        "name": "Nepal",
         "lmic": true
       },
       {
@@ -1778,9 +2011,33 @@
         "lmic": false
       },
       {
+        "code": "ZW",
+        "n": 14,
+        "name": "Zimbabwe",
+        "lmic": true
+      },
+      {
+        "code": "BJ",
+        "n": 12,
+        "name": "Benin",
+        "lmic": true
+      },
+      {
+        "code": "BO",
+        "n": 12,
+        "name": "Bolivia",
+        "lmic": true
+      },
+      {
+        "code": "MZ",
+        "n": 12,
+        "name": "Mozambique",
+        "lmic": true
+      },
+      {
         "code": "RE",
         "n": 12,
-        "name": {},
+        "name": null,
         "lmic": false
       },
       {
@@ -1790,64 +2047,64 @@
         "lmic": true
       },
       {
-        "code": "BJ",
-        "n": 11,
-        "name": "Benin",
-        "lmic": true
-      },
-      {
-        "code": "BO",
-        "n": 11,
-        "name": "Bolivia",
-        "lmic": true
-      },
-      {
-        "code": "NP",
-        "n": 11,
-        "name": "Nepal",
-        "lmic": true
-      },
-      {
         "code": "BF",
-        "n": 10,
+        "n": 11,
         "name": "Burkina Faso",
         "lmic": true
       },
       {
-        "code": "MZ",
-        "n": 10,
-        "name": "Mozambique",
-        "lmic": true
-      },
-      {
-        "code": "NA",
-        "n": 10,
-        "name": "Namibia",
-        "lmic": true
-      },
-      {
-        "code": "SN",
-        "n": 10,
-        "name": "Senegal",
-        "lmic": true
-      },
-      {
-        "code": "CD",
-        "n": 9,
-        "name": "Congo, Dem. Rep.",
-        "lmic": true
-      },
-      {
         "code": "CU",
-        "n": 9,
+        "n": 11,
         "name": "Cuba",
         "lmic": true
       },
       {
         "code": "GF",
-        "n": 9,
-        "name": {},
+        "n": 11,
+        "name": null,
         "lmic": false
+      },
+      {
+        "code": "NA",
+        "n": 11,
+        "name": "Namibia",
+        "lmic": true
+      },
+      {
+        "code": "SN",
+        "n": 11,
+        "name": "Senegal",
+        "lmic": true
+      },
+      {
+        "code": "CD",
+        "n": 10,
+        "name": "Congo, Dem. Rep.",
+        "lmic": true
+      },
+      {
+        "code": "CI",
+        "n": 9,
+        "name": "Cote d'Ivoire",
+        "lmic": true
+      },
+      {
+        "code": "HN",
+        "n": 9,
+        "name": "Honduras",
+        "lmic": true
+      },
+      {
+        "code": "KZ",
+        "n": 9,
+        "name": "Kazakhstan",
+        "lmic": true
+      },
+      {
+        "code": "LB",
+        "n": 9,
+        "name": "Lebanon",
+        "lmic": true
       },
       {
         "code": "MO",
@@ -1856,39 +2113,15 @@
         "lmic": false
       },
       {
+        "code": "PY",
+        "n": 9,
+        "name": "Paraguay",
+        "lmic": true
+      },
+      {
         "code": "ZM",
         "n": 9,
         "name": "Zambia",
-        "lmic": true
-      },
-      {
-        "code": "ZW",
-        "n": 9,
-        "name": "Zimbabwe",
-        "lmic": true
-      },
-      {
-        "code": "CI",
-        "n": 8,
-        "name": "Cote d'Ivoire",
-        "lmic": true
-      },
-      {
-        "code": "HN",
-        "n": 8,
-        "name": "Honduras",
-        "lmic": true
-      },
-      {
-        "code": "KZ",
-        "n": 8,
-        "name": "Kazakhstan",
-        "lmic": true
-      },
-      {
-        "code": "LB",
-        "n": 8,
-        "name": "Lebanon",
         "lmic": true
       },
       {
@@ -1904,9 +2137,27 @@
         "lmic": true
       },
       {
+        "code": "BZ",
+        "n": 7,
+        "name": "Belize",
+        "lmic": true
+      },
+      {
         "code": "GE",
         "n": 7,
         "name": "Georgia",
+        "lmic": true
+      },
+      {
+        "code": "GT",
+        "n": 7,
+        "name": "Guatemala",
+        "lmic": true
+      },
+      {
+        "code": "KH",
+        "n": 7,
+        "name": "Cambodia",
         "lmic": true
       },
       {
@@ -1916,21 +2167,15 @@
         "lmic": false
       },
       {
-        "code": "PY",
-        "n": 7,
-        "name": "Paraguay",
-        "lmic": true
-      },
-      {
         "code": "QA",
         "n": 7,
         "name": "Qatar",
         "lmic": false
       },
       {
-        "code": "GT",
+        "code": "GA",
         "n": 6,
-        "name": "Guatemala",
+        "name": "Gabon",
         "lmic": true
       },
       {
@@ -1940,15 +2185,15 @@
         "lmic": true
       },
       {
-        "code": "KH",
-        "n": 6,
-        "name": "Cambodia",
-        "lmic": true
-      },
-      {
         "code": "LK",
         "n": 6,
         "name": "Sri Lanka",
+        "lmic": true
+      },
+      {
+        "code": "MN",
+        "n": 6,
+        "name": "Mongolia",
         "lmic": true
       },
       {
@@ -1976,22 +2221,22 @@
         "lmic": true
       },
       {
-        "code": "GA",
-        "n": 5,
-        "name": "Gabon",
-        "lmic": true
-      },
-      {
         "code": "GL",
         "n": 5,
         "name": "Greenland",
         "lmic": false
       },
       {
-        "code": "MN",
+        "code": "MM",
         "n": 5,
-        "name": "Mongolia",
+        "name": "Myanmar",
         "lmic": true
+      },
+      {
+        "code": "MQ",
+        "n": 5,
+        "name": null,
+        "lmic": false
       },
       {
         "code": "MW",
@@ -2000,15 +2245,15 @@
         "lmic": true
       },
       {
-        "code": "VE",
+        "code": "RW",
         "n": 5,
-        "name": "Venezuela, RB",
+        "name": "Rwanda",
         "lmic": true
       },
       {
-        "code": "BY",
-        "n": 4,
-        "name": "Belarus",
+        "code": "VE",
+        "n": 5,
+        "name": "Venezuela, RB",
         "lmic": true
       },
       {
@@ -2030,9 +2275,9 @@
         "lmic": false
       },
       {
-        "code": "MM",
+        "code": "ML",
         "n": 4,
-        "name": "Myanmar",
+        "name": "Mali",
         "lmic": true
       },
       {
@@ -2040,12 +2285,6 @@
         "n": 4,
         "name": "Palau",
         "lmic": false
-      },
-      {
-        "code": "RW",
-        "n": 4,
-        "name": "Rwanda",
-        "lmic": true
       },
       {
         "code": "SV",
@@ -2066,6 +2305,12 @@
         "lmic": false
       },
       {
+        "code": "BY",
+        "n": 3,
+        "name": "Belarus",
+        "lmic": true
+      },
+      {
         "code": "DO",
         "n": 3,
         "name": "Dominican Republic",
@@ -2080,7 +2325,13 @@
       {
         "code": "FK",
         "n": 3,
-        "name": {},
+        "name": null,
+        "lmic": false
+      },
+      {
+        "code": "FO",
+        "n": 3,
+        "name": "Faroe Islands",
         "lmic": false
       },
       {
@@ -2094,12 +2345,6 @@
         "n": 3,
         "name": "Guyana",
         "lmic": false
-      },
-      {
-        "code": "ML",
-        "n": 3,
-        "name": "Mali",
-        "lmic": true
       },
       {
         "code": "PG",
@@ -2126,15 +2371,9 @@
         "lmic": true
       },
       {
-        "code": "BZ",
+        "code": "BM",
         "n": 2,
-        "name": "Belize",
-        "lmic": true
-      },
-      {
-        "code": "FO",
-        "n": 2,
-        "name": "Faroe Islands",
+        "name": "Bermuda",
         "lmic": false
       },
       {
@@ -2146,7 +2385,7 @@
       {
         "code": "JE",
         "n": 2,
-        "name": {},
+        "name": null,
         "lmic": false
       },
       {
@@ -2186,6 +2425,12 @@
         "lmic": true
       },
       {
+        "code": "SC",
+        "n": 2,
+        "name": "Seychelles",
+        "lmic": false
+      },
+      {
         "code": "SD",
         "n": 2,
         "name": "Sudan",
@@ -2194,7 +2439,7 @@
       {
         "code": "SJ",
         "n": 2,
-        "name": {},
+        "name": null,
         "lmic": false
       },
       {
@@ -2218,8 +2463,20 @@
       {
         "code": "BQ",
         "n": 1,
-        "name": {},
+        "name": null,
         "lmic": false
+      },
+      {
+        "code": "CV",
+        "n": 1,
+        "name": "Cabo Verde",
+        "lmic": true
+      },
+      {
+        "code": "ER",
+        "n": 1,
+        "name": "Eritrea",
+        "lmic": true
       },
       {
         "code": "GD",
@@ -2237,6 +2494,12 @@
         "code": "GM",
         "n": 1,
         "name": "Gambia, The",
+        "lmic": true
+      },
+      {
+        "code": "GW",
+        "n": 1,
+        "name": "Guinea-Bissau",
         "lmic": true
       },
       {
@@ -2258,16 +2521,28 @@
         "lmic": true
       },
       {
+        "code": "KM",
+        "n": 1,
+        "name": "Comoros",
+        "lmic": true
+      },
+      {
+        "code": "LC",
+        "n": 1,
+        "name": "St. Lucia",
+        "lmic": true
+      },
+      {
+        "code": "LR",
+        "n": 1,
+        "name": "Liberia",
+        "lmic": true
+      },
+      {
         "code": "MD",
         "n": 1,
         "name": "Moldova",
         "lmic": true
-      },
-      {
-        "code": "MQ",
-        "n": 1,
-        "name": {},
-        "lmic": false
       },
       {
         "code": "MT",
@@ -2286,12 +2561,6 @@
         "n": 1,
         "name": "West Bank and Gaza",
         "lmic": true
-      },
-      {
-        "code": "SC",
-        "n": 1,
-        "name": "Seychelles",
-        "lmic": false
       },
       {
         "code": "SL",
@@ -2318,17 +2587,29 @@
         "lmic": true
       },
       {
+        "code": "WS",
+        "n": 1,
+        "name": "Samoa",
+        "lmic": true
+      },
+      {
         "code": "XK",
         "n": 1,
         "name": "Kosovo",
         "lmic": true
+      },
+      {
+        "code": "YT",
+        "n": 1,
+        "name": null,
+        "lmic": false
       }
     ],
-    "prestige_total": 371,
+    "prestige_total": 365,
     "prestige_venues": [
       {
         "venue": "eLife",
-        "n": 86
+        "n": 80
       },
       {
         "venue": "Nature Communications",
@@ -2372,7 +2653,7 @@
         "title": "Bayesian Analysis Reporting Guidelines",
         "venue": "Nature Human Behaviour",
         "year": 2021,
-        "cited_by": 572,
+        "cited_by": 573,
         "doi": "https://doi.org/10.1038/s41562-021-01177-7",
         "packages": "bayestestR"
       },
@@ -2380,7 +2661,7 @@
         "title": "Trust in scientists and their role in society across 68 countries",
         "venue": "Nature Human Behaviour",
         "year": 2025,
-        "cited_by": 558,
+        "cited_by": 562,
         "doi": "https://doi.org/10.1038/s41562-024-02090-5",
         "packages": "datawizard"
       },
@@ -2388,7 +2669,7 @@
         "title": "Behavioural nudges increase COVID-19 vaccinations",
         "venue": "Nature",
         "year": 2021,
-        "cited_by": 521,
+        "cited_by": 519,
         "doi": "https://doi.org/10.1038/s41586-021-03843-2",
         "packages": "effectsize"
       },
@@ -2396,7 +2677,7 @@
         "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
         "venue": "Nature Communications",
         "year": 2021,
-        "cited_by": 441,
+        "cited_by": 444,
         "doi": "https://doi.org/10.1038/s41467-021-25675-4",
         "packages": "effectsize"
       },
@@ -2404,7 +2685,7 @@
         "title": "Inferring and perturbing cell fate regulomes in human brain organoids",
         "venue": "Nature",
         "year": 2022,
-        "cited_by": 371,
+        "cited_by": 370,
         "doi": "https://doi.org/10.1038/s41586-022-05279-8",
         "packages": "bayestestR"
       },
@@ -2412,15 +2693,15 @@
         "title": "A canonical trajectory of executive function maturation from adolescence to adulthood",
         "venue": "Nature Communications",
         "year": 2023,
-        "cited_by": 359,
+        "cited_by": 364,
         "doi": "https://doi.org/10.1038/s41467-023-42540-8",
         "packages": "performance"
       }
     ],
-    "works_with_company": 258,
-    "works_with_company_or_hospital": 1703,
-    "works_with_agency": 1212,
-    "n_companies": 210,
+    "works_with_company": 254,
+    "works_with_company_or_hospital": 1693,
+    "works_with_agency": 1213,
+    "n_companies": 207,
     "companies": [
       {
         "name": "Roche",
@@ -2436,10 +2717,6 @@
       },
       {
         "name": "Exponent",
-        "n": 4
-      },
-      {
-        "name": "Google",
         "n": 4
       },
       {
@@ -2476,6 +2753,10 @@
       },
       {
         "name": "Corteva",
+        "n": 3
+      },
+      {
+        "name": "Google",
         "n": 3
       },
       {
@@ -2619,10 +2900,6 @@
         "n": 1
       },
       {
-        "name": "Aflac",
-        "n": 1
-      },
-      {
         "name": "Airbus",
         "n": 1
       },
@@ -2707,10 +2984,6 @@
         "n": 1
       },
       {
-        "name": "Care UK",
-        "n": 1
-      },
-      {
         "name": "Carl Zeiss",
         "n": 1
       },
@@ -2747,10 +3020,6 @@
         "n": 1
       },
       {
-        "name": "Coventry",
-        "n": 1
-      },
-      {
         "name": "Daimler Truck",
         "n": 1
       },
@@ -2768,10 +3037,6 @@
       },
       {
         "name": "Dragonfly Data Science",
-        "n": 1
-      },
-      {
-        "name": "Ecoplan",
         "n": 1
       },
       {
@@ -2963,10 +3228,6 @@
         "n": 1
       },
       {
-        "name": "Linde",
-        "n": 1
-      },
-      {
         "name": "Luftfartsverket",
         "n": 1
       },
@@ -3108,6 +3369,14 @@
       },
       {
         "name": "Prioris.ai",
+        "n": 1
+      },
+      {
+        "name": "Research Institute of Brewing and Malting",
+        "n": 1
+      },
+      {
+        "name": "Rheinmetall",
         "n": 1
       },
       {
@@ -3266,11 +3535,11 @@
     "hospitals": [
       {
         "name": "University Medical Center Hamburg-Eppendorf",
-        "n": 75
+        "n": 72
       },
       {
         "name": "Charité – Universitätsmedizin Berlin",
-        "n": 55
+        "n": 56
       },
       {
         "name": "Vanderbilt University Medical Center",
@@ -3278,7 +3547,7 @@
       },
       {
         "name": "Universitäre Psychiatrische Kliniken Basel",
-        "n": 36
+        "n": 35
       },
       {
         "name": "Central Institute of Mental Health",
@@ -3301,12 +3570,12 @@
         "n": 22
       },
       {
-        "name": "Oslo University Hospital",
-        "n": 21
+        "name": "University Medical Center Freiburg",
+        "n": 22
       },
       {
-        "name": "University Medical Center Freiburg",
-        "n": 21
+        "name": "Oslo University Hospital",
+        "n": 19
       },
       {
         "name": "Psychiatrische Universitätsklinik Zürich",
@@ -3328,22 +3597,22 @@
     "agencies": [
       {
         "name": "Agricultural Research Service",
-        "n": 78
+        "n": 77
       },
       {
         "name": "United States Department of Agriculture",
-        "n": 74
+        "n": 72
       },
       {
         "name": "United States Geological Survey",
         "n": 64
       },
       {
-        "name": "United States Fish and Wildlife Service",
-        "n": 45
+        "name": "US Forest Service",
+        "n": 49
       },
       {
-        "name": "US Forest Service",
+        "name": "United States Fish and Wildlife Service",
         "n": 45
       },
       {
@@ -3352,7 +3621,7 @@
       },
       {
         "name": "Fisheries and Oceans Canada",
-        "n": 32
+        "n": 33
       },
       {
         "name": "Environment and Climate Change Canada",
@@ -3386,10 +3655,74 @@
         "name": "Rocky Mountain Research Station",
         "n": 18
       }
+    ],
+    "works_with_funder": 10146,
+    "n_funders": 4837,
+    "funders": [
+      {
+        "name": "National Science Foundation",
+        "n": 942
+      },
+      {
+        "name": "European Commission",
+        "n": 859
+      },
+      {
+        "name": "Deutsche Forschungsgemeinschaft",
+        "n": 715
+      },
+      {
+        "name": "National Institutes of Health",
+        "n": 601
+      },
+      {
+        "name": "Natural Sciences and Engineering Research Council of Canada",
+        "n": 461
+      },
+      {
+        "name": "U.S. Department of Agriculture",
+        "n": 310
+      },
+      {
+        "name": "Agence Nationale de la Recherche",
+        "n": 306
+      },
+      {
+        "name": "National Natural Science Foundation of China",
+        "n": 274
+      },
+      {
+        "name": "Schweizerischer Nationalfonds zur Förderung der Wissenschaftlichen Forschung",
+        "n": 267
+      },
+      {
+        "name": "Conselho Nacional de Desenvolvimento Científico e Tecnológico",
+        "n": 246
+      },
+      {
+        "name": "Coordenação de Aperfeiçoamento de Pessoal de Nível Superior",
+        "n": 244
+      },
+      {
+        "name": "H2020 European Research Council",
+        "n": 238
+      },
+      {
+        "name": "National Institute of Mental Health",
+        "n": 212
+      },
+      {
+        "name": "Natural Environment Research Council",
+        "n": 207
+      },
+      {
+        "name": "Agencia Estatal de Investigación",
+        "n": 205
+      }
     ]
   },
   "mentions": {
-    "retrieved": "2026-12-08",
+    "retrieved": "2026-12-11",
     "source": "Europe PMC",
     "counts": [
       {
@@ -3461,7 +3794,7 @@
       {
         "term": "probability of direction",
         "year": 2026,
-        "n": 187,
+        "n": 196,
         "partial": true
       },
       {
@@ -3533,7 +3866,7 @@
       {
         "term": "bayestestR",
         "year": 2026,
-        "n": 103,
+        "n": 109,
         "partial": true
       },
       {
@@ -3607,8 +3940,215 @@
         "year": 2026,
         "n": 29,
         "partial": true
+      },
+      {
+        "term": "functions",
+        "year": 2015,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "functions",
+        "year": 2016,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "functions",
+        "year": 2017,
+        "n": 2,
+        "partial": false
+      },
+      {
+        "term": "functions",
+        "year": 2018,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "functions",
+        "year": 2019,
+        "n": 1,
+        "partial": false
+      },
+      {
+        "term": "functions",
+        "year": 2020,
+        "n": 4,
+        "partial": false
+      },
+      {
+        "term": "functions",
+        "year": 2021,
+        "n": 25,
+        "partial": false
+      },
+      {
+        "term": "functions",
+        "year": 2022,
+        "n": 53,
+        "partial": false
+      },
+      {
+        "term": "functions",
+        "year": 2023,
+        "n": 79,
+        "partial": false
+      },
+      {
+        "term": "functions",
+        "year": 2024,
+        "n": 103,
+        "partial": false
+      },
+      {
+        "term": "functions",
+        "year": 2025,
+        "n": 159,
+        "partial": false
+      },
+      {
+        "term": "functions",
+        "year": 2026,
+        "n": 171,
+        "partial": true
+      },
+      {
+        "term": "output text",
+        "year": 2015,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "output text",
+        "year": 2016,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "output text",
+        "year": 2017,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "output text",
+        "year": 2018,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "output text",
+        "year": 2019,
+        "n": 0,
+        "partial": false
+      },
+      {
+        "term": "output text",
+        "year": 2020,
+        "n": 1,
+        "partial": false
+      },
+      {
+        "term": "output text",
+        "year": 2021,
+        "n": 6,
+        "partial": false
+      },
+      {
+        "term": "output text",
+        "year": 2022,
+        "n": 8,
+        "partial": false
+      },
+      {
+        "term": "output text",
+        "year": 2023,
+        "n": 24,
+        "partial": false
+      },
+      {
+        "term": "output text",
+        "year": 2024,
+        "n": 23,
+        "partial": false
+      },
+      {
+        "term": "output text",
+        "year": 2025,
+        "n": 30,
+        "partial": false
+      },
+      {
+        "term": "output text",
+        "year": 2026,
+        "n": 22,
+        "partial": true
       }
-    ]
+    ],
+    "functions": [
+      {
+        "name": "check_model",
+        "n": 217
+      },
+      {
+        "name": "check_collinearity",
+        "n": 149
+      },
+      {
+        "name": "check_overdispersion",
+        "n": 56
+      },
+      {
+        "name": "compare_performance",
+        "n": 49
+      },
+      {
+        "name": "r2_nakagawa",
+        "n": 48
+      },
+      {
+        "name": "standardize_parameters",
+        "n": 32
+      },
+      {
+        "name": "model_parameters",
+        "n": 21
+      },
+      {
+        "name": "check_outliers",
+        "n": 20
+      },
+      {
+        "name": "check_normality",
+        "n": 20
+      },
+      {
+        "name": "model_performance",
+        "n": 18
+      },
+      {
+        "name": "check_heteroscedasticity",
+        "n": 9
+      },
+      {
+        "name": "describe_posterior",
+        "n": 9
+      },
+      {
+        "name": "p_direction",
+        "n": 8
+      },
+      {
+        "name": "estimate_contrasts",
+        "n": 7
+      },
+      {
+        "name": "estimate_means",
+        "n": 2
+      }
+    ],
+    "output_text": ["Wald t-distribution approximation", "Standardized parameters were obtained by fitting the model on a standardized version of the dataset"]
   },
   "github": {
     "retrieved": "2026-12-11",

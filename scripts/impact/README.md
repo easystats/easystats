@@ -37,9 +37,9 @@ The other sections keep their previous values and retrieval dates.
 | Section     | What                                                     | Source                                              |
 |:------------|:---------------------------------------------------------|:----------------------------------------------------|
 | `downloads` | CRAN downloads, ranks among all CRAN packages, conda     | cranlogs (Posit's CRAN mirror only), anaconda.org   |
-| `revdeps`   | CRAN and Bioconductor packages that depend on easystats  | CRAN and Bioconductor package indexes               |
-| `citations` | Publications citing the papers and package DOIs          | OpenAlex, World Bank income groups                  |
-| `mentions`  | Publications mentioning the probability of direction etc. | Europe PMC                                          |
+| `revdeps`   | Packages depending on easystats, ranks, own dependencies | CRAN and Bioconductor package indexes               |
+| `citations` | Citing publications (types, funders...), JOSS ranks      | OpenAlex, World Bank income groups                  |
+| `mentions`  | Publications naming the pd, functions or output text     | Europe PMC                                          |
 | `github`    | Contributors, commits, issues, PRs per year, releases    | GitHub, R-universe, CRAN archive                    |
 
 All sources are public and need no account. Raw responses are cached for a
@@ -51,8 +51,9 @@ where it stopped; delete the folder to start from scratch.
   and pull requests come from about 10 searches, which GitHub limits to 10 a
   minute: the script waits between them, so this part takes a minute or so.
   Pull requests opened by the bot accounts listed in `BOTS` are not counted.
-- **OpenAlex** needs no key for now. If it starts asking for one, set
-  `OPENALEX_API_KEY`.
+- **OpenAlex** works without a key, but keyless requests share a small daily
+  budget per IP address (a run from scratch uses about 200 requests). If it
+  runs out, set `OPENALEX_API_KEY` (free, from openalex.org).
 - **Download countries** come from the raw logs of Posit's CRAN mirror (about
   120 MB a day, so close to 1 GB and 6 minutes for a week), so they are only
   read on request:
@@ -64,4 +65,6 @@ where it stopped; delete the folder to start from scratch.
 The lists at the top of the script define the packages, the publications whose
 citations are counted (`PAPERS`), the Europe PMC queries (`TERMS`), and the
 rules for flagship journals and public agencies. When a new package paper is
-published, add its DOI to `PAPERS`.
+published, add its DOI to `PAPERS`. Europe PMC queries for function names or
+output text should only match *easystats* (check a few hits by hand before
+adding one).
