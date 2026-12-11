@@ -8,7 +8,7 @@ test_that("easystats_update() passes source to install_latest()", {
   )
   local_mocked_bindings(
     .easystats_deps = function() {
-      data.frame(package = "a", local = "1", cran = "1", behind = FALSE)
+      data.frame(package = "a", local = "1", cran = "1", behind = FALSE, stringsAsFactors = FALSE)
     }
   )
   expect_silent(easystats_update("core", source = "github"))
