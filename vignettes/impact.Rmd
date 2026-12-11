@@ -164,6 +164,12 @@ source misses some uses (for example, downloads from other CRAN mirrors, or
 papers that use the packages without citing them), so **every number below is a
 lower bound**.
 
+::: {style="text-align: center;"}
+[![Poster of the main numbers on this page: downloads, citations, dependent packages, countries, scientific fields and contributors.](images/impact_infographic.png){width="50%"}](images/impact_infographic.png)
+
+<small>The main numbers in one image. Click on it to enlarge it.</small>
+:::
+
 ## At a glance
 
 - **`r millions(dl$total)` downloads** from CRAN since `r month_year(dl$first_day)`,
