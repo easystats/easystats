@@ -54,6 +54,7 @@ articles:
     navbar: ~
     contents:
       - resources
+      - essential_functions
 
   - title: About easystats
     navbar: ~
