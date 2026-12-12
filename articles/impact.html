@@ -104,6 +104,11 @@ sources, listed <a href="#sources">at the end</a>. Each source misses
 some uses (for example, downloads from other CRAN mirrors, or papers
 that use the packages without citing them), so <strong>every number
 below is a lower bound</strong>.</p>
+<div style="text-align: center;">
+<p><a href="images/impact_infographic.png"><img src="images/impact_infographic.png" style="width:50.0%" alt="Poster of the main numbers on this page: downloads, citations, dependent packages, countries, scientific fields and contributors."></a></p>
+<p><small>The main numbers in one image. Click on it to enlarge
+it.</small></p>
+</div>
 <div class="section level2">
 <h2 id="at-a-glance">At a glance<a class="anchor" aria-label="anchor" href="#at-a-glance"></a>
 </h2>
@@ -121,15 +126,15 @@ all ten are in the top 5%.</li>
 <em>marginaleffects</em>, <em>ggeffects</em>, <em>sjPlot</em>,
 <em>MuMIn</em> and <em>ggstatsplot</em>.</li>
 <li>
-<strong>13,547 publications</strong> cite <em>easystats</em>;
-<strong>293</strong> of them are among the 1% most cited publications of
+<strong>13,586 publications</strong> cite <em>easystats</em>;
+<strong>296</strong> of them are among the 1% most cited publications of
 their field and year.</li>
 <li>Cited in <strong>all 26 scientific fields</strong> of the OpenAlex
-classification, by authors working in <strong>171
+classification, by authors working in <strong>180
 countries</strong>.</li>
 <li>
-<strong>1,703 citing publications</strong> have co-authors at
-hospitals or companies, and <strong>1,212</strong> at public
+<strong>1,693 citing publications</strong> have co-authors at
+hospitals or companies, and <strong>1,213</strong> at public
 agencies.</li>
 </ul>
 </div>
@@ -272,19 +277,26 @@ from 161 countries</strong>.</p>
 <div class="section level2">
 <h2 id="built-into-other-software">Built into other software<a class="anchor" aria-label="anchor" href="#built-into-other-software"></a>
 </h2>
-<p>The <em>easystats</em> packages are lightweight and have few
-dependencies, which makes them safe to build on. Many developers do:</p>
+<p>The <em>easystats</em> packages are lightweight: <em>insight</em>
+needs no package beyond base R, and eight others need only other
+<em>easystats</em> packages. This makes them safe to build on, and many
+developers do:</p>
 <ul>
 <li>
 <strong>96 CRAN packages</strong> import an <em>easystats</em>
 package directly, and <strong>157 more</strong> depend on those, so
 <strong>253 CRAN packages</strong> (about 1 in 100) rely on
 <em>easystats</em>.</li>
-<li>51 more CRAN packages suggest it as an optional dependency, and 10
+<li>52 more CRAN packages suggest it as an optional dependency, and 10
 Bioconductor packages depend on it.</li>
 <li>In the 12 months to November 2026, these 253 packages were
 downloaded <strong>6.0 million times</strong>: many people use
 <em>easystats</em> without ever installing it themselves.</li>
+<li>Ranked by the number of CRAN packages that depend on them directly,
+<em>insight</em> comes <strong>283rd of the 25,998 CRAN
+packages</strong> (top 2%), and <em>bayestestR</em>,
+<em>performance</em> and <em>parameters</em> are also in the top
+2%.</li>
 </ul>
 <p><em>insight</em>, which gives a single interface to statistical
 models of any kind, supports <strong>251 model classes</strong>. The
@@ -374,33 +386,145 @@ insight, parameters, performance</td>
 <div class="section level2">
 <h2 id="cited-across-the-sciences">Cited across the sciences<a class="anchor" aria-label="anchor" href="#cited-across-the-sciences"></a>
 </h2>
-<p><a href="https://openalex.org/" class="external-link">OpenAlex</a> lists <strong>13,547
+<p><a href="https://openalex.org/" class="external-link">OpenAlex</a> lists <strong>13,586
 publications</strong> that cite the <em>easystats</em> papers or
 packages (a publication that cites several packages is counted once).
 Their number has grown every year:</p>
 <p><img src="impact_files/figure-html/citations-per-year-1.png" class="r-plt" alt="Bar chart of publications citing easystats per year." width="100%"></p>
-<p><small>2026 runs to 8 December (lighter bar). Source:
+<p><small>2026 runs to 11 December (lighter bar). Source:
 OpenAlex.</small></p>
-<p>The most cited packages are <em>performance</em> (7,477 citing
-publications), <em>effectsize</em> (2,552) and <em>bayestestR</em>
-(2,449), followed by <em>parameters</em> (646) and <em>correlation</em>
-(580).</p>
+<p>The most cited packages are <em>performance</em> (7,521 citing
+publications), <em>effectsize</em> (2,557) and <em>bayestestR</em>
+(2,434), followed by <em>parameters</em> (641) and <em>correlation</em>
+(587).</p>
+<p>The papers that describe the packages are among the most cited of
+their kind. The <em>performance</em> paper is the <strong>4th most
+cited</strong> of the 3,821 papers published in the <em>Journal of Open
+Source Software</em>, and the <em>effectsize</em> and
+<em>bayestestR</em> papers are in its top 15. Compared with publications
+of the same field, year and type, the <em>performance</em> paper has
+been cited <strong>359 times as often</strong> as average.</p>
+<table class="table">
+<colgroup>
+<col width="17%">
+<col width="24%">
+<col width="12%">
+<col width="28%">
+<col width="16%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Package</th>
+<th align="left">Publication</th>
+<th align="right">Citations</th>
+<th align="right">Field-weighted impact</th>
+<th align="right">Rank in JOSS</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><em>performance</em></td>
+<td align="left">JOSS 2021</td>
+<td align="right">7,226</td>
+<td align="right">359</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="left"><em>effectsize</em></td>
+<td align="left">JOSS 2020</td>
+<td align="right">2,595</td>
+<td align="right">56</td>
+<td align="right">7</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>bayestestR</em></td>
+<td align="left">JOSS 2019</td>
+<td align="right">1,721</td>
+<td align="right">63</td>
+<td align="right">13</td>
+</tr>
+<tr class="even">
+<td align="left"><em>bayestestR</em></td>
+<td align="left">Frontiers 2019</td>
+<td align="right">1,154</td>
+<td align="right">41</td>
+<td align="right"></td>
+</tr>
+<tr class="odd">
+<td align="left"><em>parameters</em></td>
+<td align="left">JOSS 2020</td>
+<td align="right">658</td>
+<td align="right">30</td>
+<td align="right">33</td>
+</tr>
+<tr class="even">
+<td align="left"><em>correlation</em></td>
+<td align="left">JOSS 2020</td>
+<td align="right">589</td>
+<td align="right">30</td>
+<td align="right">43</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>see</em></td>
+<td align="left">JOSS 2021</td>
+<td align="right">173</td>
+<td align="right">8.8</td>
+<td align="right">139</td>
+</tr>
+<tr class="even">
+<td align="left"><em>insight</em></td>
+<td align="left">JOSS 2019</td>
+<td align="right">166</td>
+<td align="right">10</td>
+<td align="right">151</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>datawizard</em></td>
+<td align="left">JOSS 2022</td>
+<td align="right">82</td>
+<td align="right">7.1</td>
+<td align="right">&gt; 200</td>
+</tr>
+<tr class="even">
+<td align="left"><em>performance</em></td>
+<td align="left">outliers, BRM 2024</td>
+<td align="right">79</td>
+<td align="right">13</td>
+<td align="right"></td>
+</tr>
+<tr class="odd">
+<td align="left"><em>modelbased</em></td>
+<td align="left">JOSS 2025</td>
+<td align="right">55</td>
+<td align="right">18</td>
+<td align="right">&gt; 200</td>
+</tr>
+</tbody>
+</table>
+<p><small>JOSS: <em>Journal of Open Source Software</em>; BRM:
+<em>Behavior Research Methods</em>. The field-weighted impact compares
+the citations of a publication with those of the average publication of
+the same field, year and type (1 is average). JOSS ranks are out of its
+3,821 papers. Source: OpenAlex.</small></p>
 <p>These are not obscure papers:</p>
 <ul>
 <li>
-<strong>293</strong> of them are among the <strong>1% most
+<strong>296</strong> of them are among the <strong>1% most
 cited</strong> publications of their field and year, and
-<strong>2,509</strong> are in the top 10% (OpenAlex’s field-normalised
+<strong>2,531</strong> are in the top 10% (OpenAlex’s field-normalised
 percentiles).</li>
-<li>Together, they have been cited <strong>134,738 times</strong>
+<li>Together, they have been cited <strong>135,968 times</strong>
 themselves.</li>
 <li>
-<strong>371</strong> appeared in flagship journals, such as
-<em>eLife</em> (86), <em>Nature Communications</em> (69), <em>PNAS</em>
+<strong>365</strong> appeared in flagship journals, such as
+<em>eLife</em> (80), <em>Nature Communications</em> (69), <em>PNAS</em>
 (36), <em>Science</em> (25), <em>Nature Ecology &amp; Evolution</em>
 (22), <em>Science Advances</em> (22), <em>Nature Human Behaviour</em>
 (20), <em>Nature</em> (18), <em>Cell Reports</em> (7) and <em>PNAS
 Nexus</em> (7).</li>
+<li>
+<strong>10,146</strong> acknowledge funding from one or more of
+4,837 research funders, most often the National Science Foundation
+(942), the European Commission (859), Deutsche Forschungsgemeinschaft
+(715) and the National Institutes of Health (601).</li>
 </ul>
 <p>Some of the most cited examples:</p>
 <ul>
@@ -439,7 +563,7 @@ adolescence to adulthood</em>, Nature Communications, 2023 (cites
 <p><em>easystats</em> is cited in <strong>all 26 scientific
 fields</strong> of the OpenAlex classification, and in 216 of their
 subfields. The largest group is <strong>agricultural and biological
-sciences</strong> (2,974 publications, many of them in ecology,
+sciences</strong> (3,003 publications, many of them in ecology,
 evolution, behavior and systematics), followed by environmental science,
 psychology, medicine and neuroscience.</p>
 <p><img src="impact_files/figure-html/fields-1.png" class="r-plt" alt="Horizontal bar chart of the 15 scientific fields with the most publications citing easystats." width="100%"></p>
@@ -450,11 +574,11 @@ OpenAlex.</small></p>
 <div class="section level2">
 <h2 id="around-the-world">Around the world<a class="anchor" aria-label="anchor" href="#around-the-world"></a>
 </h2>
-<p>The authors of the citing publications work in <strong>171
-countries</strong>, 92 of which are low- or middle-income economies
+<p>The authors of the citing publications work in <strong>180
+countries</strong>, 99 of which are low- or middle-income economies
 (World Bank classification). The countries with the most citing
-publications are the United States (3,991), Germany (2,122), the United
-Kingdom (1,832), Canada (1,142), France (978) and Australia (963).</p>
+publications are the United States (4,016), Germany (2,144), the United
+Kingdom (1,839), Canada (1,147), France (1,038) and Australia (969).</p>
 <p><img src="impact_files/figure-html/map-1.png" class="r-plt" alt="World map of the countries where the authors of publications citing easystats work, shaded by the number of publications." width="100%"></p>
 <p><small>Countries of the institutions of the authors of citing
 publications. A publication counts once for each country among its
@@ -465,8 +589,8 @@ outlines from the <code>maps</code> package.</small></p>
 <h2 id="beyond-universities">Beyond universities<a class="anchor" aria-label="anchor" href="#beyond-universities"></a>
 </h2>
 <p>Many of the citing publications have co-authors outside universities.
-<strong>1,703</strong> involve hospitals or companies, and
-<strong>1,212</strong> involve public agencies. The most frequent
+<strong>1,693</strong> involve hospitals or companies, and
+<strong>1,213</strong> involve public agencies. The most frequent
 are:</p>
 <ul>
 <li>
@@ -476,14 +600,14 @@ University Medical Center; Universitäre Psychiatrische Kliniken Basel;
 Central Institute of Mental Health; Massachusetts General Hospital;
 Amsterdam UMC.</li>
 <li>
-<strong>Companies</strong> (210 in total), for example: Roche,
-Boehringer Ingelheim, Google, Pfizer, Siemens Healthineers, Syngenta,
-BASF, Bayer, Corteva, Medtronic, Microsoft, GlaxoSmithKline, Johnson
+<strong>Companies</strong> (207 in total), for example: Roche,
+Boehringer Ingelheim, Pfizer, Siemens Healthineers, Syngenta, BASF,
+Bayer, Corteva, Google, Medtronic, Microsoft, GlaxoSmithKline, Johnson
 &amp; Johnson.</li>
 <li>
 <strong>Public agencies:</strong> Agricultural Research Service;
 United States Department of Agriculture; United States Geological
-Survey; United States Fish and Wildlife Service; US Forest Service;
+Survey; US Forest Service; United States Fish and Wildlife Service;
 National Park Service; Fisheries and Oceans Canada; Environment and
 Climate Change Canada; National Oceanic and Atmospheric
 Administration.</li>
@@ -498,15 +622,32 @@ it also encourages better reporting practices. One example is the
 effect existence for Bayesian models described by <a href="https://doi.org/10.3389/fpsyg.2019.02767" class="external-link">Makowski et
 al. (2019)</a> and computed by <code><a href="https://easystats.github.io/bayestestR/reference/p_direction.html" class="external-link">bayestestR::p_direction()</a></code>.
 Before 2019, the term appeared in 2 to 5 publications a year in the
-Europe PMC full-text database. It appeared in 141 in 2025, and in 187 in
-2026 by 8 December.</p>
+Europe PMC full-text database. It appeared in 141 in 2025, and in 196 in
+2026 by 11 December.</p>
 <p><img src="impact_files/figure-html/pd-per-year-1.png" class="r-plt" alt="Bar chart of publications mentioning the probability of direction per year." width="100%"></p>
 <p><small>Europe PMC searches the full text of open-access papers in the
-life sciences only, so these counts are a lower bound. 2026 runs to 8
+life sciences only, so these counts are a lower bound. 2026 runs to 11
 December (lighter bar).</small></p>
 <p>The reporting guidelines for Bayesian analyses published in
 <em>Nature Human Behaviour</em> (<a href="https://doi.org/10.1038/s41562-021-01177-7" class="external-link">Kruschke, 2021</a>)
 also cite <em>bayestestR</em>.</p>
+<p><em>easystats</em> also helps researchers check their models before
+they report them, and they say so: <strong>595 publications</strong> in
+Europe PMC name the <em>easystats</em> functions they used, most often
+<code>check_model()</code> (217), <code>check_collinearity()</code>
+(149), <code>check_overdispersion()</code> (56) and
+<code>compare_performance()</code> (49). Their number has grown every
+year:</p>
+<p><img src="impact_files/figure-html/functions-per-year-1.png" class="r-plt" alt="Bar chart of publications naming easystats functions per year." width="100%"></p>
+<p><small>Publications whose full text names at least one of 15
+<em>easystats</em> functions, written as in R code (for example,
+<code>check_model</code>). 2026 runs to 11 December (lighter bar).
+Source: Europe PMC.</small></p>
+<p>Some go further and keep the text that <em>easystats</em> writes for
+them: <strong>114 publications</strong> contain sentences generated by
+<em>report</em> or <em>parameters</em>, such as “Standardized parameters
+were obtained by fitting the model on a standardized version of the
+dataset.”</p>
 </div>
 <div class="section level2">
 <h2 id="taught-and-recognised">Taught and recognised<a class="anchor" aria-label="anchor" href="#taught-and-recognised"></a>
@@ -521,6 +662,10 @@ packages.</li>
 2024), the chapter by Tikka and colleagues teaches introductory
 statistics to education researchers with <em>report</em>,
 <em>correlation</em>, <em>performance</em> and <em>see</em>.</li>
+<li>
+<strong>800 theses and dissertations</strong> and <strong>139 books
+and book chapters</strong> cite <em>easystats</em>, according to
+OpenAlex.</li>
 <li>The Society for the Improvement of Psychological Science (SIPS) gave
 the <em>easystats</em> collection its <strong>Mission Award</strong> in
 2023, and a <strong>Commendation</strong> to <em>bayestestR</em> in
@@ -573,19 +718,24 @@ only covers Posit’s CRAN mirror. Ranks compare the downloads of all
 from one week (5 to 11 October 2026) of the raw logs of the same mirror.
 conda-forge downloads come from anaconda.org.</li>
 <li>
-<strong>Dependencies</strong> (retrieved 8 December 2026): the CRAN
+<strong>Dependencies</strong> (retrieved 11 December 2026): the CRAN
 and Bioconductor package indexes (<code>Depends</code>,
 <code>Imports</code> and <code>LinkingTo</code> fields, followed
-recursively).</li>
+recursively). Ranks compare the number of CRAN packages that depend
+directly on each CRAN package.</li>
 <li>
-<strong>Citations</strong> (retrieved 8 December 2026): <a href="https://openalex.org/" class="external-link">OpenAlex</a> (CC0), for the 19 publications
+<strong>Citations</strong> (retrieved 11 December 2026): <a href="https://openalex.org/" class="external-link">OpenAlex</a> (CC0), for the 19 publications
 that describe the packages: papers in the Journal of Open Source
 Software, Frontiers in Psychology and Behavior Research Methods, and the
 DOIs that CRAN gives each package. Each citing publication is counted
-once. Fields, author countries and citation percentiles are OpenAlex’s;
-income groups come from the World Bank.</li>
+once. Fields, publication types, funders, author countries, citation
+percentiles and field-weighted citation impact are OpenAlex’s; income
+groups come from the World Bank.</li>
 <li>
-<strong>Mentions</strong> (retrieved 8 December 2026): <a href="https://europepmc.org/" class="external-link">Europe PMC</a> full-text search.</li>
+<strong>Mentions</strong> (retrieved 11 December 2026): <a href="https://europepmc.org/" class="external-link">Europe PMC</a> full-text search. Function
+names are searched with their underscore (<code>check_model</code>, not
+“check model”), so that they match R code rather than ordinary
+phrases.</li>
 <li>
 <strong>Development</strong> (retrieved 11 December 2026): the
 GitHub and <a href="https://easystats.r-universe.dev/" class="external-link">R-universe</a>
