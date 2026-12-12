@@ -25,6 +25,7 @@ check_dashboard_script <- function(file, mod) {
 }
 
 test_that(".export_dashboard_code() writes a runnable script", {
+  skip_if_not_installed("DT")
   withr::with_tempdir(code = {
     mod <- lm(wt ~ mpg, mtcars)
     .export_dashboard_code(
