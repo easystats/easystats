@@ -13,7 +13,8 @@ model_dashboard(
   output_dir = getwd(),
   rmd_dir = system.file("templates/easydashboard.Rmd", package = "easystats"),
   quiet = FALSE,
-  browse_html = interactive()
+  browse_html = interactive(),
+  code_file = NULL
 )
 }
 \arguments{
@@ -54,6 +55,12 @@ pandoc command line and others. To only suppress printing of the last
 
 \item{browse_html}{A logical deciding if the rendered HTML should be opened
 in the browser. Defaults to \code{\link[=interactive]{interactive()}}.}
+
+\item{code_file}{A string specifying the path of an R script. If not \code{NULL},
+the R code that produces the dashboard is written to this file, so that the
+analysis can be reproduced without the dashboard. The script uses the
+object name given in \code{model} and the values of the \verb{*_args} arguments.
+Default is \code{NULL} (no script is written).}
 }
 \value{
 An HTML dashboard.
