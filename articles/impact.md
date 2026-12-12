@@ -7,10 +7,10 @@ researchers in fields as far apart as ecology, psychology and medicine,
 and part of the infrastructure on which many other R packages are built.
 
 This page gathers the numbers that show this reach. They were retrieved
-on 8 December 2026 from public sources, listed [at the end](#sources).
-Each source misses some uses (for example, downloads from other CRAN
-mirrors, or papers that use the packages without citing them), so
-**every number below is a lower bound**.
+between 8 December 2026 and 11 December 2026 from public sources, listed
+[at the end](#sources). Each source misses some uses (for example,
+downloads from other CRAN mirrors, or papers that use the packages
+without citing them), so **every number below is a lower bound**.
 
 ## At a glance
 
@@ -253,12 +253,22 @@ Human Behaviour* ([Kruschke,
 [GitHub](https://github.com/easystats) by an international team. Since
 March 2019:
 
-- **101 people** have contributed to the packages;
-- **27,549 commits**, **4,072 merged pull requests** and **3,862 closed
+- **100 people** have contributed to the packages;
+- **27,668 commits**, **3,797 merged pull requests** and **3,900 closed
   issues**;
 - **415 releases** on CRAN;
-- **891 exported functions** across the packages;
-- **6,860 GitHub stars** on the package repositories.
+- **893 exported functions** across the packages;
+- **6,871 GitHub stars** on the package repositories.
+
+Development is busier than ever: by 11 December, **729 pull requests**
+had been merged in 2026, more than in any previous year.
+
+![Bar chart of pull requests merged into the easystats repositories per
+year.](impact_files/figure-html/prs-per-year-1.png)
+
+Pull requests merged in the repositories of the *easystats* GitHub
+organization, not counting those opened by bots. 2026 runs to 11
+December (lighter bar). Source: GitHub.
 
 Thank you to everyone who has used, cited, taught, reported bugs in, or
 contributed to *easystats*! If it helped your work, please [cite
@@ -285,9 +295,10 @@ what makes this page possible.
   income groups come from the World Bank.
 - **Mentions** (retrieved 8 December 2026): [Europe
   PMC](https://europepmc.org/) full-text search.
-- **Development** (retrieved 8 December 2026): the GitHub and
+- **Development** (retrieved 11 December 2026): the GitHub and
   [R-universe](https://easystats.r-universe.dev/) APIs, and the CRAN
-  archive for releases.
+  archive for releases. Pull requests opened by bots (Dependabot, GitHub
+  Actions and Copilot) are not counted.
 
 The data are in
 [`vignettes/impact_data.json`](https://github.com/easystats/easystats/blob/main/vignettes/impact_data.json),
