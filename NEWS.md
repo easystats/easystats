@@ -11,7 +11,7 @@
   easystats was loaded.
 
 * Fixed a bug in `install_latest()` where specifying a subset of `packages`
-  caused logical vector recycling, inadvertently updating unrequested packages
+  caused logical vector recycling, inadvertently updating other packages
   or skipping outdated ones.
 
 # easystats 0.7.6
