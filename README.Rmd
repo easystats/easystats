@@ -69,7 +69,7 @@ impact_updated <- max(as.Date(unlist(lapply(impact[-1], function(s) s$retrieved)
 - 📚 Cited by **`r more_than(impact$citations$unique, 1000)` publications**, `r fmt(impact$citations$top1)` of which are among the 1% most cited in their field, and `r fmt(impact$citations$prestige_total)` of which appeared in journals such as *Nature*, *Science*, *PNAS*, *Nature Communications* and *eLife*.
 - 🌍 Cited in **`r if (impact$citations$n_fields == 26) "all 26 scientific fields" else paste(impact$citations$n_fields, "of the 26 scientific fields")`** of the OpenAlex classification, from ecology and agriculture to psychology, medicine and neuroscience, by researchers in **`r impact$citations$n_countries` countries**.
 - 🏥 Used beyond universities: `r more_than(impact$citations$works_with_company_or_hospital, 100)` citing publications have co-authors at hospitals or companies, and `r more_than(impact$citations$works_with_agency, 100)` at public agencies.
-- 🎓 Taught in textbooks such as Andy Field's *Discovering Statistics Using R and RStudio*, and recognised with the 2023 Mission Award of the Society for the Improvement of Psychological Science (SIPS).
+- 🎓 Taught in textbooks such as Andy Field's *Discovering Statistics Using R and RStudio*, and recognized with the 2023 Mission Award of the Society for the Improvement of Psychological Science (SIPS).
 
 See the [Impact article](https://easystats.github.io/easystats/articles/impact.html) for more figures, details and sources.
 
