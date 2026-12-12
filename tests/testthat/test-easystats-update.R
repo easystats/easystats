@@ -14,10 +14,9 @@ test_that("easystats_update checks dependencies when core packages are current",
     .easystats_deps = function() mock_table(c(TRUE, TRUE))
   )
   local_mocked_bindings(menu = function(...) 2L, .package = "utils")
-  out <- capture.output(
-    msg <- capture_messages(easystats_update("all")),
-    type = "output"
-  )
+  msg <- capture_messages({
+    out <- capture.output(easystats_update("all"), type = "output")
+  })
   expect_match(out[1], "easystats-packages are up to date", fixed = TRUE)
   expect_identical(msg[1], "The following packages are out of date:\n")
   expect_identical(msg[2], " * a  (1.0 -> 2.0)\n * bb (1.1 -> 3.0)\n")
