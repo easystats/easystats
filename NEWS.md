@@ -1,3 +1,7 @@
+# easystats 0.7.7.1
+
+* Added a guide to global options across the easystats packages (#419, @M-Colley).
+
 # easystats 0.7.7
 
 * New `easystats_arguments()` function, to list all arguments used across
@@ -7,7 +11,7 @@
   easystats was loaded.
 
 * Fixed a bug in `install_latest()` where specifying a subset of `packages`
-  caused logical vector recycling, inadvertently updating unrequested packages
+  caused logical vector recycling, inadvertently updating other packages
   or skipping outdated ones.
 
 # easystats 0.7.6
