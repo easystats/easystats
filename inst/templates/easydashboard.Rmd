@@ -13,6 +13,7 @@ output:
         google: JetBrains Mono
 params:
   model: model
+  model_name: model
   check_model_args: check_model_args
   parameters_args: parameters_args
   performance_args: performance_args
@@ -35,6 +36,57 @@ knitr::opts_chunk$set(
 # helper function for printing `{report}` outputs
 bracket_to_parantheses <- function(text) {
   gsub("]", ")", gsub("[", "(", text, fixed = TRUE), fixed = TRUE)
+}
+
+# Name of the model object in the user's session, for the code in error messages
+model_name <- params$model_name
+if (!is.character(model_name) || length(model_name) != 1L) {
+  model_name <- "model"
+}
+
+# R code that calls `fun` for the model with the arguments in `args`
+dashboard_code <- function(fun, args = NULL) {
+  args <- args[!vapply(args, is.null, logical(1))]
+  arg_code <- vapply(args, insight::safe_deparse, character(1))
+  if (length(arg_code)) {
+    arg_code <- paste(names(args), "=", arg_code)
+  }
+  sprintf("%s(%s)", fun, paste(c(model_name, arg_code), collapse = ", "))
+}
+
+# Print the code that failed in a section, the error, and where to report it.
+# Running the code outside the dashboard shows whether the error comes from
+# `package` or from the dashboard. Returns `NULL`, so that later chunks can skip
+# the failed output.
+dashboard_error <- function(e, section, code, package) {
+  error_text <- conditionMessage(e)
+  error_call <- conditionCall(e)
+  if (!is.null(error_call)) {
+    error_text <- sprintf("Error in `%s`: %s", insight::safe_deparse(error_call), error_text)
+  }
+  report_text <- sprintf(
+    paste(
+      "Please run this code in R. If it fails with the same error, report the",
+      "error at https://github.com/easystats/%s/issues and include the code.",
+      "Otherwise, report it at https://github.com/easystats/easystats/issues."
+    ),
+    package
+  )
+  cat(
+    sprintf("Something did not work as expected in the \"%s\" section.", section),
+    "This code failed:",
+    "",
+    paste0("    ", code),
+    "",
+    "The error was:",
+    "",
+    paste0("    ", unlist(strsplit(error_text, "\n", fixed = TRUE), use.names = FALSE)),
+    "",
+    strwrap(report_text, width = 80),
+    "",
+    sep = "\n"
+  )
+  NULL
 }
 ```
 
@@ -67,17 +119,22 @@ Column {data-width=700}
 check_model_args <- c(list(model), params$check_model_args)
 # add verbose, if not done yet
 if (is.null(check_model_args$verbose)) check_model_args$verbose <- FALSE
-tryCatch(
-  {
-    do.call(performance::check_model, check_model_args)
-  },
+check_model_code <- dashboard_code("performance::check_model", check_model_args[-1])
+
+diagnostics <- tryCatch(
+  do.call(performance::check_model, check_model_args),
   error = function(e) {
-    cat(insight::format_message(
-      "\nSomething did not work as expected. Please file an issue at {.url https://github.com/easystats/easystats/issues/} and post the following output:",
-      paste0("\n`", e$message, "`")
-    ))
+    dashboard_error(e, "Assumption checks", check_model_code, "performance")
   }
 )
+if (!is.null(diagnostics)) {
+  tryCatch(
+    print(diagnostics),
+    error = function(e) {
+      dashboard_error(e, "Assumption checks", sprintf("plot(%s)", check_model_code), "see")
+    }
+  )
+}
 ```
 
 ```{r easydashboard-2, eval=!is_supported}
@@ -94,8 +151,20 @@ Column {data-width=300}
 performance_args <- c(list(model), params$performance_args)
 # add verbose, if not done yet
 if (is.null(performance_args$verbose)) performance_args$verbose <- FALSE
-table_performance <- do.call(performance::performance, performance_args)
-print_md(table_performance, layout = "vertical", caption = NULL)
+
+table_performance <- tryCatch(
+  do.call(performance::performance, performance_args),
+  error = function(e) {
+    dashboard_error(
+      e, "Indices of model fit",
+      dashboard_code("performance::performance", performance_args[-1]),
+      "performance"
+    )
+  }
+)
+if (!is.null(table_performance)) {
+  print_md(table_performance, layout = "vertical", caption = NULL)
+}
 ```
 
 
@@ -118,9 +187,22 @@ Column {data-width=550}
 parameters_args <- c(list(model), params$parameters_args)
 # add verbose, if not done yet
 if (is.null(parameters_args$verbose)) parameters_args$verbose <- FALSE
-table_parameters <- do.call(parameters::parameters, parameters_args)
+parameters_code <- dashboard_code("parameters::parameters", parameters_args[-1])
 
-plot(table_parameters)
+table_parameters <- tryCatch(
+  do.call(parameters::parameters, parameters_args),
+  error = function(e) {
+    dashboard_error(e, "Parameter estimates", parameters_code, "parameters")
+  }
+)
+if (!is.null(table_parameters)) {
+  tryCatch(
+    print(plot(table_parameters)),
+    error = function(e) {
+      dashboard_error(e, "Parameter estimates", sprintf("plot(%s)", parameters_code), "see")
+    }
+  )
+}
 ```
 
 
@@ -134,7 +216,9 @@ Column {data-width=450}
 ### Tabular summary
 
 ```{r easydashboard-6, eval=is_supported}
-print_md(table_parameters, caption = NULL)
+if (!is.null(table_parameters)) {
+  print_md(table_parameters, caption = NULL)
+}
 ```
 
 
@@ -166,33 +250,40 @@ if (is.null(int_terms)) {
   model_terms <- c(model_terms, setdiff(con_terms, int_terms))
 }
 
-text_modelbased <- tryCatch(
-  {
-    lapply(unique(model_terms), function(i) {
-      estimate_means(model, by = i, verbose = FALSE)
-    })
-  },
-  error = function(e) {
-    cat(insight::format_message(
-      "\nSomething did not work as expected. Please file an issue at {.url https://github.com/easystats/easystats/issues/} and post the following output:",
-      paste0("\n`", e$message, "`")
-    ))
-    NULL
-  }
-)
+text_modelbased <- lapply(unique(model_terms), function(i) {
+  tryCatch(
+    estimate_means(model, by = i, verbose = FALSE),
+    error = function(e) {
+      dashboard_error(
+        e, "Predicted Values",
+        dashboard_code("modelbased::estimate_means", list(by = i, verbose = FALSE)),
+        "modelbased"
+      )
+    }
+  )
+})
+names(text_modelbased) <- unique(model_terms)
+text_modelbased <- Filter(Negate(is.null), text_modelbased)
+if (!length(text_modelbased)) text_modelbased <- NULL
 
 if (!is.null(text_modelbased)) {
   ggplot2::theme_set(theme_modern())
-  # all_plots <- lapply(text_modelbased, function(i) {
-  #   out <- do.call(visualisation_recipe, c(list(i), modelbased_args))
-  #   plot(out) + ggplot2::ggtitle("")
-  # })
-  all_plots <- lapply(text_modelbased, function(i) {
-    out <- visualisation_recipe(i, join_dots = FALSE, show_data = FALSE)
-    plot(out) + ggplot2::ggtitle("")
+  all_plots <- lapply(names(text_modelbased), function(i) {
+    tryCatch(
+      {
+        out <- visualisation_recipe(text_modelbased[[i]], join_dots = FALSE, show_data = FALSE)
+        plot(out) + ggplot2::ggtitle("")
+      },
+      error = function(e) {
+        plot_code <- dashboard_code("modelbased::estimate_means", list(by = i, verbose = FALSE))
+        dashboard_error(e, "Predicted Values", sprintf("plot(%s)", plot_code), "modelbased")
+      }
+    )
   })
-
-  see::plots(all_plots, n_columns = round(sqrt(length(text_modelbased))))
+  all_plots <- Filter(Negate(is.null), all_plots)
+  if (length(all_plots)) {
+    see::plots(all_plots, n_columns = round(sqrt(length(all_plots))))
+  }
 }
 ```
 
@@ -233,29 +324,24 @@ Column {data-width=500}
 ```{r easydashboard-11, eval=is_supported, results='asis', collapse=TRUE}
 # {report}
 text_report <- tryCatch(
-  {
-    report(model, verbose = FALSE)
-  },
+  report(model, verbose = FALSE),
   error = function(e) {
-    cat(insight::format_message(
-      "\nSomething did not work as expected. Please file an issue at {.url https://github.com/easystats/easystats/issues/} and post the following output:",
-      paste0("\n`", e$message, "`")
-    ))
-    NULL
+    dashboard_error(
+      e, "Textual summary",
+      dashboard_code("report::report", list(verbose = FALSE)),
+      "report"
+    )
   }
 )
 
-
 text_report_performance <- tryCatch(
-  {
-    report_performance(model, verbose = FALSE)
-  },
+  report_performance(model, verbose = FALSE),
   error = function(e) {
-    cat(insight::format_message(
-      "\nSomething did not work as expected. Please file an issue at {.url https://github.com/easystats/easystats/issues/} and post the following output:",
-      paste0("\n`", e$message, "`")
-    ))
-    NULL
+    dashboard_error(
+      e, "Textual summary",
+      dashboard_code("report::report_performance", list(verbose = FALSE)),
+      "report"
+    )
   }
 )
 
@@ -263,7 +349,6 @@ if (!is.null(text_report)) {
   cat(bracket_to_parantheses(text_report))
   cat("\n")
 }
-
 if (!is.null(text_report_performance)) {
   cat(bracket_to_parantheses(text_report_performance))
 }
@@ -280,10 +365,20 @@ Column {data-width=500}
 ### Model information
 
 ```{r easydashboard-13, eval=is_supported}
-model_info_data <- insight::model_info(model, verbose = FALSE)
-model_info_data <- datawizard::data_to_long(as.data.frame(insight::compact_list(model_info_data)))
-
-DT::datatable(model_info_data)
+model_info_data <- tryCatch(
+  insight::model_info(model, verbose = FALSE),
+  error = function(e) {
+    dashboard_error(
+      e, "Model information",
+      dashboard_code("insight::model_info", list(verbose = FALSE)),
+      "insight"
+    )
+  }
+)
+if (!is.null(model_info_data)) {
+  model_info_data <- datawizard::data_to_long(as.data.frame(insight::compact_list(model_info_data)))
+  DT::datatable(model_info_data)
+}
 ```
 
 ```{r easydashboard-14, eval=!is_supported}
