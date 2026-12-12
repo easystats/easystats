@@ -67,3 +67,9 @@ articles:
       - conventions
       - list_of_functions
       - version_policy
+
+  - title: From the easystats blog
+    navbar: ~
+    contents:
+      - articles/easystats_threeyears
+      - articles/easystats_oneyear

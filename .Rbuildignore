@@ -45,3 +45,4 @@ hextools
 ^vignettes/w.
 easydashboard.html
 README.html
+^vignettes/articles$
