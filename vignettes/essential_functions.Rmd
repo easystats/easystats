@@ -21,6 +21,8 @@ knitr::opts_chunk$set(
   message = FALSE,
   warning = FALSE
 )
+
+can_run_modelbased <- requireNamespace("marginaleffects", quietly = TRUE)
 ```
 
 This vignette lists the functions that cover most daily use of *easystats*. The complete catalog is in the vignette "List of functions". Each section shows one function on the same linear model.
@@ -74,7 +76,7 @@ eta_squared(model)
 
 `estimate_means()` returns marginal means. `estimate_contrasts()` compares them. `estimate_slopes()` returns marginal effects of numeric predictors.
 
-```{r}
+```{r eval=can_run_modelbased}
 estimate_means(model, by = "cyl")
 estimate_contrasts(model, contrast = "cyl")
 ```
@@ -116,7 +118,7 @@ find_formula(model)
 
 Most results have a `plot()` method that returns a *ggplot2* object. The `see` package provides the theme and color scales.
 
-```{r fig.height=4, fig.width=6}
+```{r fig.height=4, fig.width=6, eval=can_run_modelbased}
 plot(estimate_means(model, by = "cyl"))
 ```
 
