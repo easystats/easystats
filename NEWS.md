@@ -1,3 +1,8 @@
+# easystats 0.7.7.1
+
+* `model_dashboard()` renders dense diagnostic panels such as those for
+  mixed models on the bundled dashboard (related to #476, @M-Colley).
+
 # easystats 0.7.7
 
 * New `easystats_arguments()` function, to list all arguments used across
