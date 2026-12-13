@@ -31,7 +31,7 @@ challenge, do check if there is an *easystats* answer for it in other packages.
 You will slowly uncover how using them together facilitates your life. And, who
 knows, you might even end up using them all.
 
-```{r README-1, echo=FALSE, fig.align="center", out.width="600px"}
+```{r README-1, echo=FALSE, fig.align="center", out.width="600px", fig.alt="Hexagonal logos of the easystats packages: modelbased, report, see, correlation, effectsize, easystats, bayestestR, insight, performance, parameters, and datawizard."}
 knitr::include_graphics("man/figures/logo_wall.png")
 ```
 
@@ -207,7 +207,7 @@ following presentations and talks to learn more about this ecosystem:
 *easystats* packages are designed to be lightweight, *i.e.*, they don't have any third-party hard dependencies, other than base-R packages or other *easystats* packages!
 If you develop R packages, this means that you can safely use *easystats* packages as dependencies in your own packages, without the risk of entering the [dependency hell](https://en.wikipedia.org/wiki/Dependency_hell).
 
-```{r depnetwork}
+```{r depnetwork, fig.alt="Network graph of the dependencies of the easystats package up to depth 2."}
 library(deepdep)
 
 plot_dependencies("easystats", depth = 2L, show_stamp = FALSE)
@@ -305,7 +305,7 @@ average_monthly_downloads <- lapply(split(data, data$Package), function(d) {
 average_monthly_downloads <- do.call(rbind, average_monthly_downloads)
 ```
 
-```{r README-6, fig.align='center', echo=FALSE}
+```{r README-6, fig.align='center', echo=FALSE, fig.alt="Line chart of monthly CRAN downloads over time for each easystats package, with a dotted linear trend line per package."}
 # TIME TREND - total downloads by month
 tmp <- lapply(split(data, data$Package), function(x) {
   x[-nrow(x), ]
