@@ -1,5 +1,9 @@
 # easystats 0.7.7
 
+* `easystats_whatsnew()` no longer fails when the `NEWS.md` of a package has only one section or one line in its latest section. The error for invalid package names has spaces around the names.
+
+* `easystats_update()` with `which = "all"` checks the dependencies when all core packages are up to date. It also lists several outdated dependencies on separate lines.
+
 * New `easystats_arguments()` function, to list all arguments used across
   *easystats* methods. Can be filtered by argument, method name, or both.
 
