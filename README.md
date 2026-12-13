@@ -72,7 +72,7 @@ December 2026:
   co-authors at hospitals or companies, and more than 1,200 at public
   agencies.
 - 🎓 Taught in textbooks such as Andy Field’s *Discovering Statistics
-  Using R and RStudio*, and recognised with the 2023 Mission Award of
+  Using R and RStudio*, and recognized with the 2023 Mission Award of
   the Society for the Improvement of Psychological Science (SIPS).
 
 See the [Impact
