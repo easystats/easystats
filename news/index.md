@@ -18,6 +18,10 @@ CRAN release: 2026-12-03
   recycling, inadvertently updating unrequested packages or skipping
   outdated ones.
 
+- The download trend figure in the README no longer shows linear trend
+  lines. The legend is ordered by average monthly downloads
+  ([\#430](https://github.com/easystats/easystats/issues/430)).
+
 ## easystats 0.7.6
 
 CRAN release: 2026-05-24
