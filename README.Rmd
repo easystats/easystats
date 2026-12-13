@@ -311,7 +311,6 @@ tmp <- lapply(split(data, data$Package), function(x) {
   x[-nrow(x), ]
 })
 tmp <- do.call(rbind, tmp)
-tmp$Package <- relevel(tmp$Package, "bayestestR", names(packages_colours))
 
 out <- data_summary(
   tmp,
@@ -341,6 +340,10 @@ out <- out[out$date != last_month, ]
 
 out$date <- as.Date(out$date)
 
+# order legend by average monthly downloads (decreasing)
+legend_order <- as.character(average_monthly_downloads$package[order(-average_monthly_downloads$monthly_downloads)])
+out$Package <- factor(out$Package, levels = legend_order)
+
 ## FIXME: we didn't have these numbers for Aug/Sep 2025 before, must be a bug?
 ## For now, we cap this number to 350k
 y_upper_lim <- 350000
@@ -359,12 +362,6 @@ out |>
   ggplot(aes(x = date, color = Package)) +
   geom_hline(yintercept = breaks_y, color = "#EEEEEE") +
   geom_line(aes(y = monthly_downloads), linewidth = 0.9, alpha = 0.6) +
-  geom_smooth(aes(y = monthly_downloads),
-    method = "lm",
-    linetype = "dotted",
-    linewidth = 0.75,
-    se = FALSE
-  ) +
   see::theme_modern() +
   scale_x_date(
     date_breaks = "6 months",
