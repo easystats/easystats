@@ -2,7 +2,8 @@
 
 *easystats* started in 2019 as a handful of R packages to help
 researchers understand, check, describe and report their statistical
-models. Since then, it has become part of the everyday toolkit of
+models. Since then, it has become **one of R’s most popular and
+influential toolboxes for statistics**: part of the everyday toolkit of
 researchers in fields as far apart as ecology, psychology and medicine,
 and part of the infrastructure on which many other R packages are built.
 
