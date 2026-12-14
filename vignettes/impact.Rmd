@@ -154,9 +154,10 @@ fields_text <- if (ci$n_fields == 26) {
 
 *easystats* started in 2019 as a handful of R packages to help researchers
 understand, check, describe and report their statistical models. Since then, it
-has become part of the everyday toolkit of researchers in fields as far apart as
-ecology, psychology and medicine, and part of the infrastructure on which many
-other R packages are built.
+has become **one of R's most popular and influential toolboxes for
+statistics**: part of the everyday toolkit of researchers in fields as far apart
+as ecology, psychology and medicine, and part of the infrastructure on which
+many other R packages are built.
 
 This page gathers the numbers that show this reach. They were retrieved
 `r retrieved_text` from public sources, listed [at the end](#sources). Each
