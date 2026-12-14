@@ -163,7 +163,7 @@ These are not obscure papers:
 
 - **296** of them are among the **1% most cited** publications of their
   field and year, and **2,531** are in the top 10% (OpenAlex’s
-  field-normalised percentiles).
+  field-normalized percentiles).
 - Together, they have been cited **135,968 times** themselves.
 - **365** appeared in flagship journals, such as *eLife* (80), *Nature
   Communications* (69), *PNAS* (36), *Science* (25), *Nature Ecology &
@@ -287,7 +287,7 @@ Some go further and keep the text that *easystats* writes for them:
 *parameters*, such as “Standardized parameters were obtained by fitting
 the model on a standardized version of the dataset.”
 
-## Taught and recognised
+## Taught and recognized
 
 - Andy Field’s *Discovering Statistics Using R and RStudio* (SAGE, 2nd
   edition, 2026), a standard statistics textbook, builds its R workflow

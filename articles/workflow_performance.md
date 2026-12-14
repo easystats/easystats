@@ -12,7 +12,14 @@ follows:
 - compare the model fit indices and perform statistical tests to
   determine which model is the best fit
 
-![](images/figure_performance_workflow.png)
+![Workflow diagram. Two models are each checked with check_model() and
+summarized with model_performance(). The results are combined by
+compare_performance() and tested with
+test_performance().](images/figure_performance_workflow.png)
+
+Workflow diagram. Two models are each checked with check_model() and
+summarized with model_performance(). The results are combined by
+compare_performance() and tested with test_performance().
 
 In the following, we will demonstrate this workflow using a model with a
 count response variable. We will fit a Poisson regression model to the
@@ -98,7 +105,10 @@ residuals*).
 \
 [`check_model`](https://easystats.github.io/performance/reference/check_model.html)`(``model1``)`
 
-![](workflow_performance_files/figure-html/unnamed-chunk-4-1.png)
+![Diagnostic plots for the Poisson model without a zero-inflation
+component, including the posterior predictive check, dispersion and
+zero-inflation checks, and the Q-Q plot of the uniformity of
+residuals.](workflow_performance_files/figure-html/unnamed-chunk-4-1.png)
 
 Note that unlike
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html), which is a
@@ -152,7 +162,10 @@ zero-inflation component:
 `)`\
 [`check_model`](https://easystats.github.io/performance/reference/check_model.html)`(``model2``)`
 
-![](workflow_performance_files/figure-html/unnamed-chunk-6-1.png)
+![Diagnostic plots for the zero-inflated Poisson model, including the
+posterior predictive check, dispersion and zero-inflation checks, and
+the Q-Q plot of the uniformity of
+residuals.](workflow_performance_files/figure-html/unnamed-chunk-6-1.png)
 
 Looking at the above plots, the zero-inflation seems to be addressed
 properly (see especially *posterior predictive checks* and *uniformity
@@ -196,7 +209,10 @@ instead of using a Poisson distribution.
 `)`\
 [`check_model`](https://easystats.github.io/performance/reference/check_model.html)`(``model3``)`
 
-![](workflow_performance_files/figure-html/unnamed-chunk-8-1.png)
+![Diagnostic plots for the zero-inflated negative binomial model
+(nbinom1), including the posterior predictive check, dispersion and
+zero-inflation checks, and the Q-Q plot of the uniformity of
+residuals.](workflow_performance_files/figure-html/unnamed-chunk-8-1.png)
 
 Now we see that the plot showing *misspecified dispersion and
 zero-inflation* suggests that the overdispersion is better addressed
@@ -245,7 +261,9 @@ and [`plot()`](https://rdrr.io/r/graphics/plot.default.html).
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](workflow_performance_files/figure-html/unnamed-chunk-10-1.png)
+![Radar plot comparing the three models on weighted AIC, AICc, BIC, and
+Proper Scoring
+Rules.](workflow_performance_files/figure-html/unnamed-chunk-10-1.png)
 
 The weighted AIC and BIC range from 0 to 1, indicating better model fit
 the closer the value is to 1. The AICc is a corrected version of the AIC
@@ -365,7 +383,10 @@ better distributional family for our model, and try `nbinom2` now.
 `)`\
 [`check_model`](https://easystats.github.io/performance/reference/check_model.html)`(``model4``)`
 
-![](workflow_performance_files/figure-html/unnamed-chunk-14-1.png)
+![Diagnostic plots for the zero-inflated negative binomial model
+(nbinom2), including the posterior predictive check, dispersion and
+zero-inflation checks, and the Q-Q plot of the uniformity of
+residuals.](workflow_performance_files/figure-html/unnamed-chunk-14-1.png)
 
 \
 \

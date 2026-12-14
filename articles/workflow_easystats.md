@@ -138,7 +138,10 @@ which gives a graphical summary of several important model checks.
 `# checking model assunptions`\
 [`check_model`](https://easystats.github.io/performance/reference/check_model.html)`(``model``)`
 
-![](workflow_easystats_files/figure-html/unnamed-chunk-4-1.png)
+![Diagnostic plots for the logistic regression model: posterior
+predictive check, binned residuals, influential observations,
+collinearity, and the Q-Q plot of the uniformity of
+residuals.](workflow_easystats_files/figure-html/unnamed-chunk-4-1.png)
 
 The plot looks good - we don’t seem to have concerning issues. If you
 want to learn more about interpreting these plots, [check out this
@@ -199,7 +202,10 @@ short, this will give us a visual interpretation of the model.
 `# plot predicted probabilities`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``predictions``)`
 
-![](workflow_easystats_files/figure-html/unnamed-chunk-6-1.png)
+![Point estimates with confidence intervals of the predicted probability
+of alertness in the morning, at noon, and in the afternoon, shown
+separately for the coffee and control
+groups.](workflow_easystats_files/figure-html/unnamed-chunk-6-1.png)
 
 We can also see that the predicted probabilities of alertness are higher
 for participants who consumed coffee compared to those who did not, but

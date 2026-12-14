@@ -4,6 +4,16 @@
 
 CRAN release: 2026-12-03
 
+- [`easystats_whatsnew()`](https://easystats.github.io/easystats/reference/easystats_whatsnew.md)
+  no longer fails when the `NEWS.md` of a package has only one section
+  or one line in its latest section. The error for invalid package names
+  has spaces around the names.
+
+- [`easystats_update()`](https://easystats.github.io/easystats/reference/easystats_update.md)
+  with `which = "all"` checks the dependencies when all core packages
+  are up to date. It also lists several outdated dependencies on
+  separate lines.
+
 - New
   [`easystats_arguments()`](https://easystats.github.io/easystats/reference/easystats_arguments.md)
   function, to list all arguments used across *easystats* methods. Can

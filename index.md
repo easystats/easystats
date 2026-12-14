@@ -15,7 +15,9 @@ challenge, do check if there is an *easystats* answer for it in other
 packages. You will slowly uncover how using them together facilitates
 your life. And, who knows, you might even end up using them all.
 
-![](reference/figures/logo_wall.png)
+![Hexagonal logos of the easystats packages: modelbased, report, see,
+correlation, effectsize, easystats, bayestestR, insight, performance,
+parameters, and datawizard.](reference/figures/logo_wall.png)
 
 ## Statement of Need
 
@@ -71,7 +73,7 @@ December 2026:
   co-authors at hospitals or companies, and more than 1,200 at public
   agencies.
 - 🎓 Taught in textbooks such as Andy Field’s *Discovering Statistics
-  Using R and RStudio*, and recognised with the 2023 Mission Award of
+  Using R and RStudio*, and recognized with the 2023 Mission Award of
   the Society for the Improvement of Psychological Science (SIPS).
 
 See the [Impact
@@ -264,7 +266,8 @@ hell](https://en.wikipedia.org/wiki/Dependency_hell).
 \
 `plot_dependencies``(``"easystats"``, depth ``=`` ``2L``, show_stamp ``=`` ``FALSE``)`
 
-![](reference/figures/depnetwork-1.png)
+![Network graph of the dependencies of the easystats package up to depth
+2.](reference/figures/depnetwork-1.png)
 
 As we can see, the only exception is the
 [`{see}`](https://easystats.github.io/see/) package, which is
@@ -299,7 +302,9 @@ Download statistics for
 
 ### Download Trends
 
-![](reference/figures/README-6-1.png)
+![Line chart of monthly CRAN downloads over time for each easystats
+package, with a dotted linear trend line per
+package.](reference/figures/README-6-1.png)
 
 ## Citations
 
