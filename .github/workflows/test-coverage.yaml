@@ -9,3 +9,5 @@ name: test-coverage
 jobs:
   test-coverage:
     uses: easystats/workflows/.github/workflows/test-coverage.yaml@main
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
