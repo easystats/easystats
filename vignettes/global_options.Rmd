@@ -1,0 +1,73 @@
+---
+title: "Global options"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Global options}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Use `options()` to set defaults for the current R session. Use `getOption()` to inspect a setting. `options()` returns the previous settings, which you can restore after a calculation.
+
+```{r}
+previous_options <- options(easystats_ci_separator = " to ")
+insight::format_ci(0.3, 0.8)
+options(previous_options)
+```
+
+## Shared options
+
+| Option | Effect |
+| --- | --- |
+| `easystats_display_format` | Sets the output format for supporting `display()` methods. Use `"markdown"`, `"html"`, or `"tt"`. |
+| `easystats_table_width` | Sets the width used to wrap text tables. |
+| `easystats_ci_brackets` | Controls the marks around formatted confidence intervals. Use `FALSE` to omit them, `TRUE` for the usual marks, or two strings for custom marks. |
+| `easystats_ci_separator` | Sets the text between formatted confidence limits. |
+| `insight_use_symbols` | Use `TRUE` to show statistical symbols as Unicode characters in supported tables. |
+| `easystats_errors` | Use `TRUE` to surface errors that supported functions normally catch. |
+
+See [global options in insight](https://easystats.github.io/insight/reference/insight-options.html) for details.
+
+## Model parameter tables
+
+| Option | Effect |
+| --- | --- |
+| `parameters_info` | Use `TRUE` to include model summaries for non-mixed models. |
+| `parameters_mixed_info` | Use `TRUE` to include model summaries for mixed models. |
+| `parameters_cimethod` | Use `FALSE` to hide the note about the method used for intervals and p-values. |
+| `parameters_exponentiate` | Use `FALSE` to hide the note about interpreting coefficients on a transformed scale. |
+| `parameters_labels` | Use `TRUE` to prefer variable and value labels when available. |
+| `parameters_interaction` | Sets the separator between terms in interaction labels. |
+| `parameters_select` | Sets the default selection or layout of columns. |
+
+See [global options in parameters](https://easystats.github.io/parameters/reference/parameters-options.html) for details.
+
+## Marginal estimates
+
+| Option | Effect |
+| --- | --- |
+| `modelbased_backend` | Selects `"marginaleffects"` or `"emmeans"` as the default backend. |
+| `modelbased_estimate` | Sets the default `estimate` argument, which controls the predictor values used to compute marginal estimates. |
+| `modelbased_integer` | Controls when integer predictors are treated as continuous. Use a threshold for the number of unique values, or `TRUE` to always treat them as continuous. |
+| `modelbased_select` | Sets the default column layout. |
+| `modelbased_include_grid` | Use `TRUE` to also show the data grid used for estimation. |
+| `modelbased_full_labels` | Use `FALSE` to suppress repeated labels in tables. |
+| `modelbased_join_dots` | Use `TRUE` to draw lines that connect plotted estimates. |
+| `modelbased_numeric_as_discrete` | Sets the threshold for plotting numeric predictors as discrete. Use `FALSE` to disable this conversion. |
+| `modelbased_ribbon_alpha` | Sets the opacity of interval ribbons. |
+| `modelbased_slopes_alpha` | Sets the opacity of the zero reference line in slope plots. |
+| `modelbased_tinyplot_dodge` | Sets the spacing between groups in plots made with `tinyplot`. |
+
+See [global options in modelbased](https://easystats.github.io/modelbased/reference/modelbased-options.html) for details.
+
+## Other package options
+
+| Option | Effect |
+| --- | --- |
+| `data_recode_pattern` | Set to `"old=new"` to write [datawizard recode pairs](https://easystats.github.io/datawizard/reference/recode_values.html) with the old value on the left. |
+| `easystats.quiet` | Use `TRUE` to suppress startup messages from `library(easystats)`. |
+| `easystats.standardize_names` | Use `TRUE` to return standardized column names from [correlation tables](https://easystats.github.io/correlation/reference/correlation.html). |
+| `es.use_symbols` | Use `TRUE` to show effect-size symbols in [effectsize tables](https://easystats.github.io/effectsize/reference/print.effectsize_table.html). |
+| `report_audience` | Sets whether [`report()`](https://easystats.github.io/report/reference/report.html) returns formatted prose (`"humans"`) or compact structured output (`"ai"`). |

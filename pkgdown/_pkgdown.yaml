@@ -65,5 +65,6 @@ articles:
     contents:
       - citation
       - conventions
+      - global_options
       - list_of_functions
       - version_policy
