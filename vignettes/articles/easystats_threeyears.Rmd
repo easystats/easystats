@@ -112,4 +112,4 @@ To keep yourself apprised of the *upcoming features* and cool R or data science 
 
 ---
 
-1. You can use `citation()` function to see reference for each package.[↩︎](#fnref1)
+1. You can use `citation()` function to see reference for each package.[↩](#fnref1)
