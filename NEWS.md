@@ -1,3 +1,8 @@
+# easystats 0.7.7.1
+
+* `model_dashboard()` renders dense diagnostic panels such as those for
+  mixed models on the bundled dashboard (related to #476, @M-Colley).
+
 # easystats 0.7.7
 
 * `easystats_whatsnew()` no longer fails when the `NEWS.md` of a package has only one section or one line in its latest section. The error for invalid package names has spaces around the names.
