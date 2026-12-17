@@ -20,9 +20,11 @@ installed version). Then:
 
 1. Re-knit `README.Rmd`, or copy the new numbers into the "Impact" section of
    `README.md` by hand if you don't want to re-knit the whole README.
-2. Rebuild the article, e.g. with `pkgdown::build_article("impact")`, and read
+2. Rebuild the infographic (see below).
+3. Rebuild the article, e.g. with `pkgdown::build_article("impact")`, and read
    it through: a few sentences depend on the numbers.
-3. Commit `vignettes/impact_data.json` together with the README.
+4. Commit `vignettes/impact_data.json` together with the README and the
+   infographic.
 
 To update only some sections, name them:
 
@@ -31,6 +33,29 @@ Rscript scripts/impact/update_impact.R --only=downloads,github
 ```
 
 The other sections keep their previous values and retrieval dates.
+
+## The infographic
+
+The poster at the top of the article (`vignettes/images/impact_infographic.png`)
+is also made from `impact_data.json`:
+
+```sh
+Rscript scripts/impact/build_infographic.R
+```
+
+It fills `infographic_template.html` (layout and styles) with the numbers,
+charts and world map, and renders it with headless Chrome or Edge at 2400
+pixels wide. It needs the jsonlite, ggplot2 and maps packages, a browser (set
+`CHROME_PATH` if it is not found) and an internet connection for the fonts
+(Inter and JetBrains Mono, from Google Fonts). The filled page is kept in
+`scripts/impact/cache/infographic.html`; `--html-only` stops there, without
+rendering the PNG.
+
+The title, the subtitle and the example names (hospitals,
+companies, agencies, journals, notable dependent packages) are set at the top
+of the script. An example that is no longer in the data is dropped, with a
+message. The rest of the text, such as the badges and the footer, is in the
+template.
 
 ## Sections and sources
 
