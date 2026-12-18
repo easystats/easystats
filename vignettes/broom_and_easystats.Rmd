@@ -1,0 +1,113 @@
+---
+title: "Equivalence between 'broom' and 'easystats'"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  \usepackage[utf8]{inputenc}
+  %\VignetteIndexEntry{Equivalence between 'broom' and 'easystats'}
+  %\VignetteEngine{knitr::rmarkdown}
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+options(
+  knitr.kable.NA = "",
+  digits = 2
+)
+
+knitr::opts_chunk$set(
+  comment = ">",
+  dpi = 450,
+  message = FALSE,
+  warning = FALSE
+)
+
+can_evaluate <- requireNamespace("broom", quietly = TRUE)
+```
+
+This vignette maps the three main functions of the *broom* package to their *easystats* equivalents and compares the two ecosystems.
+
+## Equivalence of functions
+
+| *broom*     | Purpose                                                    | *easystats* equivalent                                                                |
+| :---------- | :--------------------------------------------------------- | :------------------------------------------------------------------------------------ |
+| `tidy()`    | Parameters: coefficients, standard errors, CIs, p-values   | `parameters::model_parameters()`                                                      |
+| `glance()`  | Goodness-of-fit statistics and performance metrics         | `performance::model_performance()`                                                    |
+| `augment()` | Fitted values, predictions for new data, and diagnostics   | `insight::get_predicted()`, `modelbased::estimate_expectation()`, `performance::check_model()` |
+
+The function `broom::augment()` combines three tasks.
+
+1. Extract fitted values from the data of the model.
+2. Predict for new data.
+3. Add observation-level diagnostic statistics.
+
+*easystats* separates these tasks. The *modelbased* package covers the first two, and `insight::get_predicted()` provides the underlying predictions. The *performance* package covers the third, for example with `performance::check_outliers()` and `performance::check_model()`. The separation is intended because the residuals that evaluate model fit and predictions (observed minus predicted) differ from those used for diagnostics (for example weighted or Pearson residuals).
+
+## Output format
+
+*broom* returns plain data frames with a consistent set of column names. *easystats* returns data frames with a class that has a `print()` method for formatted console output. `as.data.frame()` returns the underlying data frame. The function `parameters::standardize_names()` renames the columns to the *broom* convention.
+
+```{r}
+model <- lm(mpg ~ hp + factor(cyl), data = mtcars)
+```
+
+```{r eval=can_evaluate}
+# broom
+broom::tidy(model)
+broom::glance(model)
+```
+
+```{r}
+# easystats, default output
+parameters::model_parameters(model)
+performance::model_performance(model)
+```
+
+```{r}
+# easystats, broom-style column names
+parameters::standardize_names(
+  parameters::model_parameters(model),
+  style = "broom"
+)
+
+parameters::standardize_names(
+  performance::model_performance(model),
+  style = "broom"
+)
+```
+
+Predictions for the data of the model and for new data use the same function in both ecosystems.
+
+```{r eval=can_evaluate}
+head(broom::augment(model), 3)
+head(broom::augment(model, newdata = data.frame(hp = 100, cyl = 4)), 3)
+```
+
+```{r}
+head(insight::get_predicted(model), 3)
+insight::get_predicted(model, data = data.frame(hp = 100, cyl = 4))
+```
+
+Model diagnostics are in *performance*.
+
+```{r}
+performance::check_outliers(model)
+```
+
+## Differences
+
+*easystats* has these advantages over *broom*.
+
+- It supports more model classes out of the box.
+- It has fewer dependencies.
+- Default methods re-use code, so many model classes work without a dedicated method.
+- It has more features, for example effect sizes, Bayesian indices, estimated marginal means, plots, and text reports.
+
+*broom* has these advantages over *easystats*.
+
+- Support for a new model class requires three transparent S3 methods (`tidy()`, `glance()`, `augment()`). In *easystats*, the output of one function often combines the results of many internal calls.
+- *broom* is often faster than *easystats*, because *easystats* does more processing of the model objects.
+
+## Related packages
+
+The *broom.mixed* package provides `tidy()` and `glance()` methods for mixed-effects models. The `model_parameters()` methods in *parameters* cover the same model classes. The two packages differ in some defaults, for example in the confidence intervals for random-effect standard deviations. Check the `ci` and `ci_random` arguments in `?parameters::model_parameters.merMod` before comparing results.

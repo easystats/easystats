@@ -4,6 +4,9 @@
 
 * `easystats_update()` with `which = "all"` checks the dependencies when all core packages are up to date. It also lists several outdated dependencies on separate lines.
 
+* New article "Equivalence between 'broom' and 'easystats'", which maps `tidy()`,
+  `glance()`, and `augment()` to their *easystats* equivalents (#104).
+
 * New `easystats_arguments()` function, to list all arguments used across
   *easystats* methods. Can be filtered by argument, method name, or both.
 
