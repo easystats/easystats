@@ -4,12 +4,18 @@
 \alias{easystats_update}
 \title{Update \emph{easystats}-packages and its dependencies from CRAN, if necessary.}
 \usage{
-easystats_update(which = "all")
+easystats_update(which = "all", source = "cran")
 }
 \arguments{
 \item{which}{String, indicates whether easystats-packages (\code{which = "core"}),
 dependencies (\code{which = "deps"}) or both (\code{which = "all"}) should be
 checked for available updates.}
+
+\item{source}{String, where to install the \emph{easystats} core packages from.
+\code{"cran"} (the default) installs from CRAN. \code{"development"} and \code{"github"}
+call \code{\link[=install_latest]{install_latest()}} with the same \code{source}, to install the latest
+development versions from R-universe or GitHub. Dependencies are always
+updated from CRAN.}
 }
 \value{
 Invisible \code{NULL}.
@@ -29,5 +35,8 @@ easystats_update()
 
 # update only easystats core-packages
 easystats_update("core")
+
+# update easystats core-packages to the latest development versions
+easystats_update("core", source = "development")
 \dontshow{\}) # examplesIf}
 }
