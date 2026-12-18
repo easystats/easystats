@@ -82,15 +82,14 @@ more figures, details and sources.
 ## Installation
 
 [![CRAN_Status_Badge](https://www.r-pkg.org/badges/version/easystats)](https://cran.r-project.org/package=easystats)
-[![insight status
+[![easystats status
 badge](https://easystats.r-universe.dev/badges/easystats)](https://easystats.r-universe.dev)
-[![R-CMD-check](https://github.com/easystats/easystats/workflows/R-CMD-check/badge.svg?branch=main)](https://github.com/easystats/easystats/actions)
+[![R-CMD-check](https://github.com/easystats/easystats/actions/workflows/R-CMD-check-main.yaml/badge.svg?branch=main)](https://github.com/easystats/easystats/actions/workflows/R-CMD-check-main.yaml)
 
 | Type | Source | Command |
 |:---|:---|:---|
 | Release | CRAN | `install.packages("easystats")` |
-| Development | r-universe | `install.packages("easystats", repos = "https://easystats.r-universe.dev")` |
-| Development | GitHub | `remotes::install_github("easystats/easystats")` |
+| Development | r-universe | `install.packages("easystats", repos = c("https://easystats.r-universe.dev", "https://cloud.r-project.org"))` |
 
 Finally, as *easystats* sometimes depends on some additional packages
 for specific functions that are not downloaded by default. If you want
