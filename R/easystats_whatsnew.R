@@ -21,9 +21,9 @@ easystats_whatsnew <- function(packages = "all") {
   if (!all(pkgs %in% easy_pkg)) {
     insight::format_error(
       paste0(
-        "Package(s)",
+        "Package(s) ",
         datawizard::text_concatenate(setdiff(pkgs, easy_pkg)),
-        "are no valid names for easystats-packages."
+        " are no valid names for easystats-packages."
       )
     )
   }
@@ -36,18 +36,15 @@ easystats_whatsnew <- function(packages = "all") {
     pkg_news <- system.file("NEWS.md", package = pkg)
     news_file <- readLines(pkg_news)
 
-    # grep sections
-    news_sections <- startsWith(news_file, paste("#", pkg))
-
-    # latest news ends with sections 2
-    news_file <- news_file[2:(which(news_sections)[2] - 1)]
+    # latest news ends with the second section header
+    news_file <- .latest_news(news_file, pkg)
 
     # strip empty lines
     news_file <- news_file[nzchar(news_file)]
 
     if (length(news_file)) {
       # merge multiple lines into one
-      for (i in length(news_file):2) {
+      for (i in rev(seq_along(news_file)[-1])) {
         if (startsWith(news_file[i], "  ")) {
           news_file[i - 1] <- paste(news_file[i - 1], trimws(news_file[i]))
           news_file[i] <- ""
@@ -114,4 +111,19 @@ easystats_whatsnew <- function(packages = "all") {
     format = "html"
   )
   gt::cols_align(out_table, "left")
+}
+
+
+# returns the lines of the first news section, without its header
+.latest_news <- function(news_file, pkg) {
+  news_sections <- which(startsWith(news_file, paste("#", pkg)))
+  last <- if (length(news_sections) > 1L) {
+    news_sections[2] - 1L
+  } else {
+    length(news_file)
+  }
+  if (last < 2L) {
+    return(character())
+  }
+  news_file[2:last]
 }
