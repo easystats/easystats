@@ -1,5 +1,9 @@
 # easystats 0.7.7
 
+* `easystats_whatsnew()` no longer fails when the `NEWS.md` of a package has only one section or one line in its latest section. The error for invalid package names has spaces around the names.
+
+* `easystats_update()` with `which = "all"` checks the dependencies when all core packages are up to date. It also lists several outdated dependencies on separate lines.
+
 * When a section of `model_dashboard()` fails, the dashboard shows the code
   that failed, with the name of the model object, the error, and the issue
   tracker of the package to report it to (#283).
@@ -13,6 +17,9 @@
 * Fixed a bug in `install_latest()` where specifying a subset of `packages`
   caused logical vector recycling, inadvertently updating unrequested packages
   or skipping outdated ones.
+
+* The download trend figure in the README no longer shows linear trend lines.
+  The legend is ordered by average monthly downloads (#430).
 
 # easystats 0.7.6
 
