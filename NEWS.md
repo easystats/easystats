@@ -1,5 +1,9 @@
 # easystats 0.7.7
 
+* `easystats_whatsnew()` no longer fails when the `NEWS.md` of a package has only one section or one line in its latest section. The error for invalid package names has spaces around the names.
+
+* `easystats_update()` with `which = "all"` checks the dependencies when all core packages are up to date. It also lists several outdated dependencies on separate lines.
+
 * `easystats_update()` gets a `source` argument. `source = "development"` or
   `source = "github"` installs the latest development versions of the core
   packages via `install_latest()`. The default, `"cran"`, keeps the current
@@ -14,6 +18,9 @@
 * Fixed a bug in `install_latest()` where specifying a subset of `packages`
   caused logical vector recycling, inadvertently updating unrequested packages
   or skipping outdated ones.
+
+* The download trend figure in the README no longer shows linear trend lines.
+  The legend is ordered by average monthly downloads (#430).
 
 # easystats 0.7.6
 
