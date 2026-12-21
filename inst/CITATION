@@ -8,6 +8,7 @@ bibentry(
   person("Brenton M.", "Wiernik"),
   person("Etienne", "Bacher"),
   person("Rémi", "Thériault"),
+  person("Jeffrey", "Girard"),
   person("Dominique", "Makowski")
   ),
   journal="CRAN",
@@ -17,7 +18,7 @@ bibentry(
   url="https://easystats.github.io/easystats/",
 
   textVersion =
-    paste("Lüdecke, Patil, Ben-Shachar, Wiernik, Bacher, Thériault, & Makowski (2022). easystats: Framework for Easy Statistical Modeling, Visualization, and Reporting. CRAN.",
+    paste("Lüdecke, Patil, Ben-Shachar, Wiernik, Bacher, Thériault, Girard, & Makowski (2022). easystats: Framework for Easy Statistical Modeling, Visualization, and Reporting. CRAN.",
           "doi:10.32614/CRAN.package.easystats <https://doi.org/10.32614/CRAN.package.easystats>"
     ),
   mheader = "To cite easystats in publications use:"

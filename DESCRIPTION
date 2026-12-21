@@ -34,7 +34,12 @@ Authors@R:
              family = "Thériault",
              role = "aut",
              email = "remi.theriault@mail.mcgill.ca",
-             comment = c(ORCID = "0000-0003-4315-6788")))
+             comment = c(ORCID = "0000-0003-4315-6788")),
+      person(given = "Jeffrey",
+             family = "Girard",
+             role = "aut",
+             email = "me@jmgirard.com",
+             comment = c(ORCID = "0000-0002-7359-3746")))
 Maintainer: Daniel Lüdecke <d.luedecke@uke.de>
 Description: A meta-package that installs and loads a set of packages from
     'easystats' ecosystem in a single step. This collection of packages provide
