@@ -1,7 +1,7 @@
 # easystats (development version)
 
 * [Jeffrey Girard](https://github.com/jmgirard) is now listed as an author of the
-  package.
+  package, and the order of the authors has changed.
 
 # easystats 0.7.7
 

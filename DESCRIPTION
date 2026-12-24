@@ -18,6 +18,16 @@ Authors@R:
              role = "aut",
              email = "matanshm@post.bgu.ac.il",
              comment = c(ORCID = "0000-0002-4287-4801")),
+      person(given = "Rémi",
+             family = "Thériault",
+             role = "aut",
+             email = "remi.theriault@mail.mcgill.ca",
+             comment = c(ORCID = "0000-0003-4315-6788")),
+      person(given = "Jeffrey",
+             family = "Girard",
+             role = "aut",
+             email = "me@jmgirard.com",
+             comment = c(ORCID = "0000-0002-7359-3746")),
       person(given = "Indrajeet",
              family = "Patil",
              role = "aut",
@@ -29,17 +39,7 @@ Authors@R:
              email = "brenton@wiernik.org",
              comment = c(ORCID = "0000-0001-9560-6336")),
       person("Etienne", "Bacher", , "etienne.bacher@protonmail.com", role = "aut",
-             comment = c(ORCID = "0000-0002-9271-5075")),
-      person(given = "Rémi",
-             family = "Thériault",
-             role = "aut",
-             email = "remi.theriault@mail.mcgill.ca",
-             comment = c(ORCID = "0000-0003-4315-6788")),
-      person(given = "Jeffrey",
-             family = "Girard",
-             role = "aut",
-             email = "me@jmgirard.com",
-             comment = c(ORCID = "0000-0002-7359-3746")))
+             comment = c(ORCID = "0000-0002-9271-5075")))
 Maintainer: Daniel Lüdecke <d.luedecke@uke.de>
 Description: A meta-package that installs and loads a set of packages from
     'easystats' ecosystem in a single step. This collection of packages provide
