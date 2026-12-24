@@ -51,7 +51,7 @@ dashboard_code <- function(fun, args = NULL) {
   if (length(arg_code)) {
     arg_code <- paste(names(args), "=", arg_code)
   }
-  sprintf("%s(%s)", fun, paste(c(model_name, arg_code), collapse = ", "))
+  sprintf("%s(%s)", fun, toString(c(model_name, arg_code)))
 }
 
 # Print the code that failed in a section, the error, and where to report it.
@@ -301,7 +301,8 @@ Column {data-width=400}
 if (!is.null(text_modelbased)) {
   for (i in text_modelbased) {
     tmp <- print_md(i)
-    tmp[length(tmp)] <- paste(insight::compact_character(strsplit(tmp[length(tmp)], "\n")[[1]]), collapse = "; ")
+    last_lines <- strsplit(tmp[length(tmp)], "\n", fixed = TRUE)[[1]]
+    tmp[length(tmp)] <- paste(insight::compact_character(last_lines), collapse = "; ")
     print(tmp)
   }
 }
