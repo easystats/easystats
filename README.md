@@ -109,7 +109,7 @@ To cite the package, run the following command:
 citation("easystats")
 To cite easystats in publications use:
 
-  Lüdecke, Makowski, Ben-Shachar, Thériault, Girard, Patil, Wiernik, &
+  Makowski, Lüdecke, Ben-Shachar, Thériault, Girard, Patil, Wiernik, &
   Bacher (2022). easystats: Framework for Easy Statistical Modeling,
   Visualization, and Reporting. CRAN.
   doi:10.32614/CRAN.package.easystats
@@ -119,7 +119,7 @@ A BibTeX entry for LaTeX users is
 
   @Article{,
     title = {easystats: Framework for Easy Statistical Modeling, Visualization, and Reporting},
-    author = {Daniel Lüdecke and Dominique Makowski and Mattan S. Ben-Shachar and Rémi Thériault and Jeffrey Girard and Indrajeet Patil and Brenton M. Wiernik and Etienne Bacher},
+    author = {Dominique Makowski and Daniel Lüdecke and Mattan S. Ben-Shachar and Rémi Thériault and Jeffrey Girard and Indrajeet Patil and Brenton M. Wiernik and Etienne Bacher},
     journal = {CRAN},
     doi = {10.32614/CRAN.package.easystats},
     year = {2022},
