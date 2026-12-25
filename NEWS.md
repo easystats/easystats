@@ -1,3 +1,8 @@
+# easystats (development version)
+
+* [Jeffrey Girard](https://github.com/jmgirard) is now listed as an author of the
+  package, and the order of the authors has changed.
+
 # easystats 0.7.7
 
 * `easystats_whatsnew()` no longer fails when the `NEWS.md` of a package has only one section or one line in its latest section. The error for invalid package names has spaces around the names.
