@@ -37,6 +37,12 @@ Authors:
 - Mattan S. Ben-Shachar <matanshm@post.bgu.ac.il>
   ([ORCID](https://orcid.org/0000-0002-4287-4801))
 
+- Rémi Thériault <remi.theriault@mail.mcgill.ca>
+  ([ORCID](https://orcid.org/0000-0003-4315-6788))
+
+- Jeffrey Girard <me@jmgirard.com>
+  ([ORCID](https://orcid.org/0000-0002-7359-3746))
+
 - Indrajeet Patil <patilindrajeet.science@gmail.com>
   ([ORCID](https://orcid.org/0000-0003-1995-6531))
 
@@ -45,6 +51,3 @@ Authors:
 
 - Etienne Bacher <etienne.bacher@protonmail.com>
   ([ORCID](https://orcid.org/0000-0002-9271-5075))
-
-- Rémi Thériault <remi.theriault@mail.mcgill.ca>
-  ([ORCID](https://orcid.org/0000-0003-4315-6788))

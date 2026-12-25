@@ -188,6 +188,7 @@ of the outcome (higher alertness) depending on the predictor variables
 `#> `\
 `#> Variable predicted: alertness`\
 `#> Predictors modulated: time, treatment`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> Predictions are on the inverse-link-scale.`
 
 We now see that high `alertness` was most likely for the `coffee` group
@@ -248,6 +249,7 @@ above).
 `#> `\
 `#> Variable predicted: alertness`\
 `#> Predictors contrasted: time, treatment`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Contrasts are on the inverse-link-scale.`
 
@@ -268,6 +270,7 @@ the comparisons, e.g. by the variable *time*.
 `#> `\
 `#> Variable predicted: alertness`\
 `#> Predictors contrasted: treatment`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Contrasts are on the inverse-link-scale.`
 

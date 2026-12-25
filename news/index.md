@@ -1,5 +1,10 @@
 # Changelog
 
+## easystats (development version)
+
+- [Jeffrey Girard](https://github.com/jmgirard) is now listed as an
+  author of the package, and the order of the authors has changed.
+
 ## easystats 0.7.7
 
 CRAN release: 2026-12-03

@@ -569,6 +569,8 @@ This vignette keeps a detailed catalog of **all** functions in the
   *(modelbased)*
 - [**`estimate_density`**](https://easystats.github.io/bayestestR/reference/estimate_density.html)
   *(bayestestR)*
+- [**`estimate_dispersion`**](https://easystats.github.io/modelbased/reference/estimate_dispersion.html)
+  *(modelbased)*
 - [**`estimate_expectation`**](https://easystats.github.io/modelbased/reference/estimate_expectation.html)
   *(modelbased)*
 - [**`estimate_grouplevel`**](https://easystats.github.io/modelbased/reference/estimate_grouplevel.html)
@@ -584,6 +586,8 @@ This vignette keeps a detailed catalog of **all** functions in the
 - [**`estimate_slopes`**](https://easystats.github.io/modelbased/reference/estimate_slopes.html)
   *(modelbased)*
 - [**`estimate_smooth`**](https://easystats.github.io/modelbased/reference/describe_nonlinear.html)
+  *(modelbased)*
+- [**`estimate_zeroinflation`**](https://easystats.github.io/modelbased/reference/estimate_dispersion.html)
   *(modelbased)*
 - [**`eta_squared_posterior`**](https://easystats.github.io/effectsize/reference/eta_squared.html)
   *(effectsize)*
@@ -707,6 +711,8 @@ This vignette keeps a detailed catalog of **all** functions in the
   *(insight)*
 - [**`format_standardize`**](https://easystats.github.io/effectsize/reference/format_standardize.html)
   *(effectsize)*
+- [**`format_standardize`**](https://easystats.github.io/insight/reference/format_standardize.html)
+  *(insight)*
 - [**`format_string`**](https://easystats.github.io/insight/reference/format_string.html)
   *(insight)*
 - [**`format_table`**](https://easystats.github.io/insight/reference/format_table.html)
@@ -733,6 +739,8 @@ This vignette keeps a detailed catalog of **all** functions in the
   *(see)*
 - [**`geom_jitter2`**](https://easystats.github.io/see/reference/geom_point2.html)
   *(see)*
+- [**`geom_lightbeam`**](https://easystats.github.io/see/reference/geom_lightbeam.html)
+  *(see)*
 - [**`geom_point_borderless`**](https://easystats.github.io/see/reference/geom_point2.html)
   *(see)*
 - [**`geom_point_halo`**](https://easystats.github.io/see/reference/geom_point2.html)
@@ -749,9 +757,13 @@ This vignette keeps a detailed catalog of **all** functions in the
   *(see)*
 - [**`geom_poolpoint`**](https://easystats.github.io/see/reference/geom_poolpoint.html)
   *(see)*
+- [**`geom_raincloud`**](https://easystats.github.io/see/reference/geom_raincloud.html)
+  *(see)*
 - [**`geom_violindot`**](https://easystats.github.io/see/reference/geom_violindot.html)
   *(see)*
 - [**`geom_violinhalf`**](https://easystats.github.io/see/reference/geom_violinhalf.html)
+  *(see)*
+- [**`GeomLightbeam`**](https://easystats.github.io/see/reference/geom_lightbeam.html)
   *(see)*
 - [**`geoms_from_list`**](https://easystats.github.io/see/reference/geom_from_list.html)
   *(see)*
