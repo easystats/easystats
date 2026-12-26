@@ -93,6 +93,7 @@ model_dashboard <- function(model,
       quiet = quiet,
       params = list(
         model = model,
+        model_name = insight::safe_deparse(substitute(model)),
         check_model_args = check_model_args,
         parameters_args = parameters_args,
         performance_args = performance_args
