@@ -1,0 +1,127 @@
+---
+title: "easystats: the essential functions"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  \usepackage[utf8]{inputenc}
+  %\VignetteIndexEntry{easystats: the essential functions}
+  %\VignetteEngine{knitr::rmarkdown}
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+options(
+  knitr.kable.NA = "",
+  digits = 2
+)
+
+knitr::opts_chunk$set(
+  comment = ">",
+  dpi = 450,
+  message = FALSE,
+  warning = FALSE
+)
+
+can_run_modelbased <- requireNamespace("marginaleffects", quietly = TRUE)
+```
+
+This vignette lists the functions that cover most daily use of *easystats*. The complete catalog is in the vignette "List of functions". Each section shows one function on the same linear model.
+
+```{r}
+library(easystats)
+
+model <- lm(mpg ~ wt + factor(cyl), data = mtcars)
+```
+
+## Data: datawizard
+
+`describe_distribution()` summarizes variables. `standardize()` computes z-scores. `data_tabulate()` creates frequency tables. `categorize()` recodes numeric variables into groups.
+
+```{r}
+describe_distribution(mtcars[, c("mpg", "wt")])
+data_tabulate(mtcars$cyl)
+head(standardize(mtcars[, c("mpg", "wt")]), 3)
+```
+
+## Parameters: parameters
+
+`model_parameters()` returns coefficients, confidence intervals, test statistics, and p-values for most model classes. It also summarizes `t.test()`, `anova()`, and factor analysis results.
+
+```{r}
+model_parameters(model)
+```
+
+## Model quality: performance
+
+`model_performance()` returns fit indices. `check_model()` plots diagnostics of the model assumptions. `compare_performance()` compares several models.
+
+```{r}
+model_performance(model)
+```
+
+```{r fig.height=7, fig.width=8}
+check_model(model)
+```
+
+## Effect sizes: effectsize
+
+`effectsize()` returns a standardized effect size for a model or test. `cohens_d()` and `eta_squared()` compute common effect sizes directly.
+
+```{r}
+cohens_d(mpg ~ am, data = mtcars)
+eta_squared(model)
+```
+
+## Predictions and contrasts: modelbased
+
+`estimate_means()` returns marginal means. `estimate_contrasts()` compares them. `estimate_slopes()` returns marginal effects of numeric predictors.
+
+```{r eval=can_run_modelbased}
+estimate_means(model, by = "cyl")
+estimate_contrasts(model, contrast = "cyl")
+```
+
+## Correlations: correlation
+
+`correlation()` computes a correlation matrix with confidence intervals and p-values in a data frame.
+
+```{r}
+correlation(mtcars[, c("mpg", "wt", "hp")])
+```
+
+## Bayesian models: bayestestR
+
+`describe_posterior()` summarizes posterior distributions with a point estimate, credible interval, probability of direction, and ROPE. It also works for frequentist models through simulated draws.
+
+```{r eval=FALSE}
+describe_posterior(bayesian_model)
+```
+
+## Text reports: report
+
+`report()` writes the results as text. `report_participants()` and `report_sample()` describe samples.
+
+```{r}
+report(model)
+```
+
+## Model information: insight
+
+`insight::get_data()`, `insight::find_formula()`, and `insight::get_parameters()` extract information from a model in a consistent way. They are the basis of the other packages and the main tools for developers.
+
+```{r}
+head(get_data(model), 3)
+find_formula(model)
+```
+
+## Plots: see
+
+Most results have a `plot()` method that returns a *ggplot2* object. The `see` package provides the theme and color scales.
+
+```{r fig.height=4, fig.width=6, eval=can_run_modelbased}
+plot(estimate_means(model, by = "cyl"))
+```
+
+## Output
+
+`display()`, `print_md()`, and `print_html()` format results for reports. The package-wide helpers are `easystats_update()` to update all packages, `easystats_citations()` to cite them, and `easystats_whatsnew()` to read the changes.

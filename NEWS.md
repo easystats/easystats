@@ -9,6 +9,9 @@
 
 * `easystats_update()` with `which = "all"` checks the dependencies when all core packages are up to date. It also lists several outdated dependencies on separate lines.
 
+* New article "easystats: the essential functions", which lists the functions
+  used most often with short examples (#228).
+
 * New `easystats_arguments()` function, to list all arguments used across
   *easystats* methods. Can be filtered by argument, method name, or both.
 

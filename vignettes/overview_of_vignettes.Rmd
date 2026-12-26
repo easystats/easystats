@@ -32,6 +32,7 @@ All package vignettes are available at [https://easystats.github.io/easystats/](
 ## Introductions to easystats
 
 * [Learning resources](https://easystats.github.io/easystats/articles/resources.html)
+* [The essential functions](https://easystats.github.io/easystats/articles/essential_functions.html)
 
 ## About easystats
 
