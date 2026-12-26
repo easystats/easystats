@@ -39,6 +39,11 @@
 #'   the package installation (`inst/templates/easydashboard.Rmd`).
 #' @param browse_html A logical deciding if the rendered HTML should be opened
 #'   in the browser. Defaults to [interactive()].
+#' @param code_file A string specifying the path of an R script. If not `NULL`,
+#'   the R code that produces the dashboard is written to this file, so that the
+#'   analysis can be reproduced without the dashboard. The script uses the
+#'   object name given in `model` and the values of the `*_args` arguments.
+#'   Default is `NULL` (no script is written).
 #' @inheritParams rmarkdown::render
 #'
 #' @section Troubleshooting:
@@ -75,8 +80,21 @@ model_dashboard <- function(model,
                             output_dir = getwd(),
                             rmd_dir = system.file("templates/easydashboard.Rmd", package = "easystats"),
                             quiet = FALSE,
-                            browse_html = interactive()) {
+                            browse_html = interactive(),
+                            code_file = NULL) {
   insight::check_if_installed(c("DT", "flexdashboard"))
+
+  # export R code that reproduces the dashboard
+  if (!is.null(code_file)) {
+    .export_dashboard_code(
+      code_file = code_file,
+      rmd_dir = rmd_dir,
+      model_name = deparse1(substitute(model)),
+      check_model_args = check_model_args,
+      parameters_args = parameters_args,
+      performance_args = performance_args
+    )
+  }
 
   # render report into HTML
   suppressWarnings(
@@ -105,4 +123,55 @@ model_dashboard <- function(model,
   if (browse_html) {
     utils::browseURL(report_path)
   }
+}
+
+
+# Write the code chunks of the dashboard template into an R script. The script
+# starts with the `params` list that the template reads.
+.export_dashboard_code <- function(code_file,
+                                   rmd_dir,
+                                   model_name,
+                                   check_model_args,
+                                   parameters_args,
+                                   performance_args) {
+  insight::check_if_installed("knitr")
+
+  template_code <- tempfile(fileext = ".R")
+  on.exit(unlink(template_code), add = TRUE)
+  # chunk option `eval` of the template refers to `is_supported`; the script
+  # keeps the chunks that run for supported models
+  knitr::purl(
+    rmd_dir,
+    output = template_code,
+    documentation = 0L,
+    quiet = TRUE,
+    envir = list2env(list(is_supported = TRUE))
+  )
+
+  header <- c(
+    "library(easystats)",
+    "",
+    "params <- list(",
+    paste0("  model = ", model_name, ","),
+    paste0("  check_model_args = ", deparse1(check_model_args), ","),
+    paste0("  parameters_args = ", deparse1(parameters_args), ","),
+    paste0("  performance_args = ", deparse1(performance_args)),
+    ")",
+    ""
+  )
+  template_lines <- readLines(template_code, warn = FALSE)
+  # drop the default `params` assignment of `purl()`, which uses the values of
+  # the YAML header, the dashboard-only `flexdashboard` call, and the
+  # commented-out messages for unsupported models
+  params_start <- which(template_lines == "params <-")
+  if (length(params_start) > 0L) {
+    after <- template_lines[-seq_len(params_start[1L])]
+    params_end <- params_start[1L] + which(endsWith(after, ")"))[1L]
+    template_lines <- template_lines[-(params_start[1L]:params_end)]
+  }
+  template_lines <- template_lines[
+    !template_lines %in% c("library(flexdashboard)", "# cat(unsupported_message)")
+  ]
+  writeLines(c(header, template_lines), code_file)
+  invisible(code_file)
 }
