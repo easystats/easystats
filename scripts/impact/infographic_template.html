@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  Template of the infographic at the top of the "impact" vignette
+  (vignettes/images/impact_infographic.png). Do not open it directly: run
+  `Rscript scripts/impact/build_infographic.R`, which replaces each name in
+  double braces with a value computed from vignettes/impact_data.json and
+  renders the page.
+  The page is 1200 CSS pixels wide and is captured at twice that resolution.
+-->
+<title>The impact of easystats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..700&display=block">
+<style>
+:root {
+  --bg: #0D0A14;
+  --line: #27232E;
+  --rule: #2C2834;
+  --text: #F7F3FE;
+  --muted: #BEB5CB;
+  --faint: #8B8298;
+  --label: #FEBB57;
+  --amber: #FDC132;
+  --orange: #FE9A2B;
+  --rose: #EA365F;
+  --grad: linear-gradient(90deg, #FDC132 0%, #FE9A2B 50%, #EA365F 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); }
+body {
+  width: 1200px;
+  padding: 46px 48px 44px;
+  position: relative;
+  overflow: hidden;
+  font-family: Inter, sans-serif;
+  font-optical-sizing: none; /* Inter's text cut at every size */
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(420px 360px at 100px 120px, rgba(253, 178, 50, 0.14), transparent 70%),
+    radial-gradient(760px 420px at 1210px -40px, rgba(234, 54, 95, 0.17), transparent 70%),
+    radial-gradient(900px 320px at 520px 102%, rgba(253, 150, 43, 0.09), transparent 70%),
+    var(--bg);
+}
+.hexes { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+body > :not(.hexes) { position: relative; z-index: 1; }
+b, strong { font-weight: 700; color: var(--text); }
+code { font-family: "JetBrains Mono", monospace; font-size: 0.92em; color: var(--text); }
+.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Header */
+.head { display: flex; gap: 26px; align-items: flex-start; margin-bottom: 36px; }
+.logo { width: 111px; margin-top: 13px; flex: none; filter: drop-shadow(0 0 26px rgba(253, 170, 50, 0.42)); }
+.eyebrow { margin-top: 4px; }
+h1 { font-size: 62px; font-weight: 800; letter-spacing: -0.035em; line-height: 1; margin: 6px 0 0 -1px; }
+.subtitle { font-size: 17.5px; line-height: 25.5px; color: var(--muted); margin-top: 10px; max-width: 970px; }
+.subtitle strong { font-weight: 600; }
+
+/* Cards */
+.card {
+  position: relative;
+  background: linear-gradient(180deg, #1A1720 0%, #16131D 100%);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 30px 32px 25px;
+}
+.card::before {
+  content: ""; position: absolute; top: -1px; left: 30px; width: 54px; height: 3px;
+  border-radius: 0 0 3px 3px; background: var(--grad);
+}
+.label { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label); line-height: 1.2; }
+.big { font-weight: 800; letter-spacing: -0.045em; line-height: 0.86; margin-left: -0.06em; }
+.big.grad { width: fit-content; padding: 0 0.06em 0.16em 0; margin-bottom: -0.16em; }
+.lead { font-size: 17px; line-height: 22px; color: var(--muted); }
+.lead.small { font-size: 15.5px; line-height: 22px; }
+.note { font-size: 12.5px; line-height: 20px; color: var(--faint); }
+.chart-title { font-size: 12.5px; font-weight: 500; color: #9D94AA; }
+.divider { height: 1px; background: var(--rule); }
+.row { display: grid; gap: 20px; }
+body > section.card, body > .row { margin-top: 18px; }
+
+/* Bar charts (SVG made by the build script) */
+svg.bars { display: block; overflow: visible; }
+svg.bars text { text-anchor: middle; font-family: Inter, sans-serif; }
+svg.bars .v { font-size: 13px; font-weight: 700; fill: var(--text); }
+svg.bars .yr { font-size: 12.5px; fill: var(--faint); }
+svg.bars .yr.hl { fill: var(--label); font-weight: 700; }
+svg.bars .base { stroke: #3A3443; stroke-width: 1; }
+
+/* Downloads */
+.downloads { display: grid; grid-template-columns: 1fr 532px; gap: 30px; padding: 33px 18px 25px 32px; }
+.dl-big { font-size: 158px; margin: 14px 0 0 -4px; }
+.downloads .lead { font-size: 20px; margin-top: 12px; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 22px; }
+.trio > div { border-left: 1px solid #3A3443; padding: 4px 6px 2px 15px; }
+.trio b { display: block; font-size: 29px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.trio span { display: block; font-size: 13px; line-height: 17px; color: var(--muted); margin-top: 5px; }
+.dl-right .chart-title { margin-top: 2px; }
+.dl-right svg { margin-top: 1px; }
+.dl-right .note { margin-top: 4px; line-height: 18px; padding-right: 16px; }
+
+/* Citations and dependencies */
+.row.two { grid-template-columns: 635px 1fr; }
+.headline { display: flex; align-items: center; gap: 18px; margin-top: 12px; }
+.headline .big { font-size: 95px; }
+.headline p { font-size: 17px; line-height: 22px; color: var(--muted); margin-top: 6px; }
+.cites .chart-title { margin-top: 14px; }
+.cites svg { margin-top: 2px; }
+.cites .note { margin-top: 7px; }
+.quad { display: grid; grid-template-columns: 1fr 1fr; row-gap: 18px; margin-top: 22px; }
+.quad > div { display: grid; grid-template-columns: 99px 1fr; align-items: baseline; }
+.quad b { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.quad span { font-size: 14px; line-height: 20px; color: var(--muted); max-width: 178px; }
+.split { display: flex; gap: 3px; height: 13px; margin-top: 22px; }
+.split i { display: block; border-radius: 3px; }
+.split i:first-child { background: var(--amber); }
+.split i:last-child { background: var(--rose); }
+.split-labels { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 7px; }
+.revdeps { padding-left: 30px; padding-right: 30px; }
+.revdeps .chart-title { margin-top: 27px; }
+.pkgs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 27px; margin-top: 8px; }
+.pkg { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0 6px; border-bottom: 1px solid var(--rule); }
+.pkg:nth-last-child(-n+2) { border-bottom: 0; }
+.pkg code { font-size: 12px; }
+.pkg b { font-size: 13.5px; }
+.stats { margin-top: 29px; border-top: 1px solid var(--rule); }
+.stats > div { display: grid; grid-template-columns: 143px 1fr; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+.stats > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.stats b { font-size: 34px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.stats span { font-size: 14px; line-height: 20px; color: var(--muted); }
+.stats > div:last-child span { white-space: nowrap; }
+
+/* World */
+.world { display: grid; grid-template-columns: 292px 1fr; gap: 22px; padding-left: 35px; }
+.world .big { font-size: 127px; margin-top: 14px; margin-left: -0.047em; }
+.world .lead { margin-top: 11px; }
+.countries { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 14px; }
+.countries td { padding: 4.7px 0; border-top: 1px solid var(--rule); color: var(--muted); }
+.countries td:last-child { text-align: right; font-weight: 700; color: var(--text); }
+.world-right { display: flex; flex-direction: column; justify-content: center; padding-top: 6px; }
+.world-right svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; justify-content: center; align-items: center; gap: 14px; font-size: 12.5px; color: var(--muted); margin-top: 14px; }
+.legend .legend-title { color: var(--faint); font-weight: 500; margin-right: 4px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* Three cards */
+.row.three { grid-template-columns: repeat(3, 1fr); }
+.row.three .card { display: flex; flex-direction: column; padding-left: 30px; padding-right: 28px; }
+.n66 { font-size: 72px; margin-top: 12px; }
+.n66 small { font-size: 39px; letter-spacing: -0.03em; }
+.row.three .lead.small { margin-top: 12px; }
+.fields { margin-top: 6px; }
+.field { margin-top: 11.5px; }
+.field .fl { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+.field .fl b { font-size: 14px; }
+.track { height: 6px; border-radius: 3px; background: #2A2533; margin-top: 4px; }
+.track i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #EA365F, #FE9A2B 60%, #FDC132); }
+.row.three .note { margin-top: 9px; }
+.dots { display: block; margin-top: 8px; overflow: visible; }
+.dots text { font-family: Inter, sans-serif; }
+.dots .tick { font-size: 12px; fill: var(--faint); text-anchor: middle; }
+.dots .name { font-size: 13px; font-weight: 700; fill: var(--text); }
+.inline-stat { display: flex; align-items: baseline; gap: 18px; margin-top: 22px; }
+.inline-stat b { font-size: 44px; font-weight: 800; line-height: 1; }
+.inline-stat span { font-size: 14px; line-height: 17px; color: var(--muted); }
+.examples { font-size: 13px; line-height: 18.5px; color: var(--faint); margin-top: 10px; }
+.push { margin-top: auto; }
+.white { font-weight: 800; letter-spacing: -0.045em; line-height: 0.86; font-size: 57px; margin-top: 26px; margin-left: -0.07em; }
+.beyond .lead.small:last-child { font-size: 14px; line-height: 19px; }
+
+/* Probability of direction */
+.pd { display: grid; grid-template-columns: 560px 1fr; gap: 36px; padding-top: 28px; padding-bottom: 28px; }
+.pd h2 { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; margin-top: 10px; }
+.pd .lead.small { font-size: 15px; line-height: 19px; margin-top: 5px; }
+.pd svg { margin-top: 13px; }
+.pd .note { margin-top: 5px; }
+.pd-right { display: flex; flex-direction: column; gap: 20px; padding-top: 14px; }
+.pd-right > div { display: grid; grid-template-columns: 116px 1fr; align-items: baseline; }
+.pd-right b { font-size: 40px; font-weight: 800; letter-spacing: -0.06em; line-height: 1; }
+.pd-right span { font-size: 14px; line-height: 20px; color: var(--muted); max-width: 330px; }
+
+/* Community */
+.community { padding-top: 27px; padding-bottom: 26px; }
+.seven { display: grid; grid-template-columns: 151px repeat(5, 150px) 1fr; margin-top: 17px; }
+.seven > div { padding-left: 15px; border-left: 1px solid var(--rule); }
+.seven > div:first-child { padding-left: 0; border-left: 0; }
+.seven b { display: block; font-size: 35px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.seven span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 8px; white-space: nowrap; }
+
+/* Badges */
+.badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 17px; }
+.badge {
+  display: flex; align-items: center; gap: 12px; min-height: 100px; padding: 16px 16px;
+  background: linear-gradient(180deg, #1A1720 0%, #16131D 100%);
+  border: 1px solid var(--line); border-radius: 18px;
+}
+.badge svg { width: 26px; height: 26px; flex: none; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.badge b { display: block; font-size: 15px; line-height: 19px; }
+.badge span { display: block; font-size: 12.5px; line-height: 17px; color: var(--muted); }
+
+/* Footer */
+footer { display: flex; justify-content: space-between; gap: 40px; margin-top: 23px; font-size: 12.5px; line-height: 20px; color: var(--faint); }
+footer p { max-width: 880px; }
+footer p b { color: var(--muted); font-weight: 600; }
+footer .url { text-align: right; white-space: nowrap; }
+footer .url b { display: block; font-size: 13.5px; color: var(--text); }
+</style>
+</head>
+<body>
+<svg class="hexes" aria-hidden="true">
+  <defs>
+    <pattern id="hex" width="112" height="194" patternUnits="userSpaceOnUse">
+      <path d="M56 0 L112 32.3 L112 97 L56 129.3 L0 97 L0 32.3 Z M56 129.3 L56 194 M0 97 L0 32.3" fill="none" stroke="#FFFFFF" stroke-opacity="0.022" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#hex)"/>
+</svg>
+
+<header class="head">
+  <img class="logo" src="{{logo}}" alt="">
+  <div>
+    <div class="label eyebrow">Impact in numbers · {{month_year}}</div>
+    <h1>{{title}}</h1>
+    <p class="subtitle">{{subtitle}}</p>
+  </div>
+</header>
+
+<section class="card downloads">
+  <div class="dl-left">
+    <div class="label">Downloads</div>
+    <div class="big grad dl-big">{{dl_total}}</div>
+    <p class="lead">downloads from CRAN since {{dl_since}}</p>
+    <div class="trio">
+      <div><b>{{dl_last12}}</b><span>in the last 12<br>months alone</span></div>
+      <div><b>{{dl_seconds}}</b><span>between two<br>downloads, over the<br>last 3 months</span></div>
+      <div><b>{{dl_countries}}</b><span>countries downloading<br>in a single week</span></div>
+    </div>
+  </div>
+  <div class="dl-right">
+    <div class="chart-title">CRAN downloads per year</div>
+    {{dl_chart}}
+    <p class="note">{{dl_note}}</p>
+  </div>
+</section>
+
+<div class="row two">
+  <section class="card cites">
+    <div class="label">Cited across the sciences</div>
+    <div class="headline"><div class="big grad">{{ci_total}}</div><p>publications<br>cite <b>easystats</b></p></div>
+    <div class="chart-title">Citing publications per year</div>
+    {{ci_chart}}
+    <p class="note">{{ci_note}}</p>
+    <div class="quad">
+      <div><b>{{ci_top1}}</b><span>are among the 1% most cited of their field and year</span></div>
+      <div><b>{{ci_top10}}</b><span>are in the top 10% of their field and year</span></div>
+      <div><b>{{ci_prestige}}</b><span>appeared in flagship journals such as {{ci_prestige_examples}}</span></div>
+      <div><b>{{ci_funded}}</b><span>acknowledge one of {{ci_n_funders}} research funders</span></div>
+    </div>
+  </section>
+  <section class="card revdeps">
+    <div class="label">Built into other software</div>
+    <div class="headline"><div class="big grad">{{rd_total}}</div><p>CRAN packages<br>depend on <b>easystats</b></p></div>
+    <div class="split"><i style="flex: {{rd_direct}}"></i><i style="flex: {{rd_indirect}}"></i></div>
+    <div class="split-labels"><span><b>{{rd_direct}}</b> import it directly</span><span><b>{{rd_indirect}}</b> more depend on those</span></div>
+    <div class="chart-title">Among them · their own downloads in 12 months</div>
+    <div class="pkgs">{{rd_rows}}</div>
+    <div class="stats">
+      <div><b>1 in {{rd_one_in}}</b><span>of all {{rd_n_cran}} CRAN<br>packages rely on it</span></div>
+      <div><b>{{rd_downstream}}</b><span>downloads of these<br>packages in 12 months</span></div>
+      <div><b>{{model_classes}}</b><span>model classes supported by <code>insight</code></span></div>
+    </div>
+  </section>
+</div>
+
+<section class="card world">
+  <div class="world-left">
+    <div class="label">Around the world</div>
+    <div class="big grad">{{n_countries}}</div>
+    <p class="lead">countries where authors citing easystats work, <b>{{n_lmic}} of them low- or middle-income</b> economies</p>
+    <table class="countries">{{country_rows}}</table>
+  </div>
+  <div class="world-right">
+    {{map}}
+    <div class="legend"><span class="legend-title">Citing publications</span>{{legend}}</div>
+  </div>
+</section>
+
+<div class="row three">
+  <section class="card">
+    <div class="label">From ecology to medicine</div>
+    <div class="big grad n66">{{n_fields}}<small> of 26</small></div>
+    <p class="lead small">scientific fields, and <b>{{n_subfields}} subfields</b></p>
+    <div class="fields">{{field_rows}}</div>
+    <p class="note">Citing publications in the six largest fields.</p>
+  </section>
+  <section class="card">
+    <div class="label">Among {{n_cran_dl}} CRAN packages</div>
+    <div class="big grad n66">Top {{best_pct}}%</div>
+    <p class="lead small"><b>{{best_pkg}}</b> is the {{best_rank}} most downloaded package on CRAN</p>
+    {{dots}}
+    <p class="note">Each dot is one of the {{n_core}} packages, ranked by downloads over 12 months.</p>
+    <div class="divider push"></div>
+    <div class="inline-stat"><b>{{n_top2}}</b><span>{{top2_text}}</span></div>
+  </section>
+  <section class="card beyond">
+    <div class="label">Beyond universities</div>
+    <div class="big grad n66">{{n_hosp}}</div>
+    <p class="lead small">citing publications with co-authors at <b>hospitals or companies</b></p>
+    <p class="examples">{{hosp_examples}}</p>
+    <div class="divider push"></div>
+    <div class="white">{{n_agency}}</div>
+    <p class="lead small">with co-authors at <b>public agencies</b>, such as {{agency_examples}}</p>
+  </section>
+</div>
+
+<section class="card pd">
+  <div class="pd-left">
+    <div class="label">Changing how results are reported</div>
+    <h2>The probability of direction is spreading</h2>
+    <p class="lead small">Publications mentioning this index, described by the team in {{pd_year}} and computed by <code>bayestestR</code> (Europe PMC full texts, life sciences only).</p>
+    {{pd_chart}}
+    <p class="note">{{pd_note}}</p>
+  </div>
+  <div class="pd-right">
+    <div><b>{{pd_now}}</b><span>publications mention it {{pd_when}}, up from {{pd_before}} a year before {{pd_year}}</span></div>
+    <div><b>{{fn_total}}</b><span>publications name the easystats functions they used, most often <code>{{fn_top}}()</code></span></div>
+    <div><b>{{joss_rank}}</b><span>most cited of the {{joss_papers}} papers in the <i>Journal of Open Source Software</i>: the <code>{{joss_pkg}}</code> paper</span></div>
+    <div><b>{{fwci}}×</b><span>the citations of an average publication of its field, year and type, for {{fwci_paper}}</span></div>
+  </div>
+</section>
+
+<section class="card community">
+  <div class="label">Built by a community · since {{gh_since}}</div>
+  <div class="seven">
+    <div><b>{{gh_contributors}}</b><span>contributors</span></div>
+    <div><b>{{gh_commits}}</b><span>commits</span></div>
+    <div><b>{{gh_prs}}</b><span>merged pull requests</span></div>
+    <div><b>{{gh_issues}}</b><span>closed issues</span></div>
+    <div><b>{{gh_releases}}</b><span>CRAN releases</span></div>
+    <div><b>{{gh_functions}}</b><span>exported functions</span></div>
+    <div><b>{{gh_stars}}</b><span>GitHub stars</span></div>
+  </div>
+</section>
+
+<div class="badges">
+  <div class="badge">
+    <svg viewBox="0 0 24 24" stroke="#FDC132"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>
+    <div><b>SIPS Mission Award</b><span>Society for the Improvement of Psychological Science, 2023</span></div>
+  </div>
+  <div class="badge">
+    <svg viewBox="0 0 24 24" stroke="#FE9A2B"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    <div><b>In the textbooks</b><span>Andy Field's <i>Discovering Statistics Using R and RStudio</i> (2026)</span></div>
+  </div>
+  <div class="badge">
+    <svg viewBox="0 0 24 24" stroke="#F7713A"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg>
+    <div><b>{{n_theses}} theses</b><span>and dissertations cite easystats</span></div>
+  </div>
+  <div class="badge">
+    <svg viewBox="0 0 24 24" stroke="#EA365F"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+    <div><b>{{n_books}} books</b><span>and book chapters cite easystats</span></div>
+  </div>
+</div>
+
+<footer>
+  <p><b>Sources</b> · cranlogs (Posit's CRAN mirror), CRAN and Bioconductor package indexes, OpenAlex, Europe PMC, GitHub and R-universe. Retrieved <span style="white-space: nowrap">{{retrieved}}</span>. Each source misses some uses, so the true numbers are higher.</p>
+  <div class="url"><b>easystats.github.io/easystats</b>articles/impact.html</div>
+</footer>
+
+<script>
+  // Lets the build script read the height of the page once the fonts are in
+  document.fonts.ready.then(function () {
+    document.body.setAttribute("data-height", Math.ceil(document.documentElement.scrollHeight));
+  });
+</script>
+</body>
+</html>

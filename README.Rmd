@@ -31,7 +31,7 @@ challenge, do check if there is an *easystats* answer for it in other packages.
 You will slowly uncover how using them together facilitates your life. And, who
 knows, you might even end up using them all.
 
-```{r README-1, echo=FALSE, fig.align="center", out.width="600px"}
+```{r README-1, echo=FALSE, fig.align="center", out.width="600px", fig.alt="Hexagonal logos of the easystats packages: modelbased, report, see, correlation, effectsize, easystats, bayestestR, insight, performance, parameters, and datawizard."}
 knitr::include_graphics("man/figures/logo_wall.png")
 ```
 
@@ -69,7 +69,7 @@ impact_updated <- max(as.Date(unlist(lapply(impact[-1], function(s) s$retrieved)
 - 📚 Cited by **`r more_than(impact$citations$unique, 1000)` publications**, `r fmt(impact$citations$top1)` of which are among the 1% most cited in their field, and `r fmt(impact$citations$prestige_total)` of which appeared in journals such as *Nature*, *Science*, *PNAS*, *Nature Communications* and *eLife*.
 - 🌍 Cited in **`r if (impact$citations$n_fields == 26) "all 26 scientific fields" else paste(impact$citations$n_fields, "of the 26 scientific fields")`** of the OpenAlex classification, from ecology and agriculture to psychology, medicine and neuroscience, by researchers in **`r impact$citations$n_countries` countries**.
 - 🏥 Used beyond universities: `r more_than(impact$citations$works_with_company_or_hospital, 100)` citing publications have co-authors at hospitals or companies, and `r more_than(impact$citations$works_with_agency, 100)` at public agencies.
-- 🎓 Taught in textbooks such as Andy Field's *Discovering Statistics Using R and RStudio*, and recognised with the 2023 Mission Award of the Society for the Improvement of Psychological Science (SIPS).
+- 🎓 Taught in textbooks such as Andy Field's *Discovering Statistics Using R and RStudio*, and recognized with the 2023 Mission Award of the Society for the Improvement of Psychological Science (SIPS).
 
 See the [Impact article](https://easystats.github.io/easystats/articles/impact.html) for more figures, details and sources.
 
@@ -207,7 +207,7 @@ following presentations and talks to learn more about this ecosystem:
 *easystats* packages are designed to be lightweight, *i.e.*, they don't have any third-party hard dependencies, other than base-R packages or other *easystats* packages!
 If you develop R packages, this means that you can safely use *easystats* packages as dependencies in your own packages, without the risk of entering the [dependency hell](https://en.wikipedia.org/wiki/Dependency_hell).
 
-```{r depnetwork}
+```{r depnetwork, fig.alt="Network graph of the dependencies of the easystats package up to depth 2."}
 library(deepdep)
 
 plot_dependencies("easystats", depth = 2L, show_stamp = FALSE)
@@ -305,13 +305,12 @@ average_monthly_downloads <- lapply(split(data, data$Package), function(d) {
 average_monthly_downloads <- do.call(rbind, average_monthly_downloads)
 ```
 
-```{r README-6, fig.align='center', echo=FALSE}
+```{r README-6, fig.align='center', echo=FALSE, fig.alt="Line chart of monthly CRAN downloads over time for each easystats package, with a dotted linear trend line per package."}
 # TIME TREND - total downloads by month
 tmp <- lapply(split(data, data$Package), function(x) {
   x[-nrow(x), ]
 })
 tmp <- do.call(rbind, tmp)
-tmp$Package <- relevel(tmp$Package, "bayestestR", names(packages_colours))
 
 out <- data_summary(
   tmp,
@@ -341,6 +340,10 @@ out <- out[out$date != last_month, ]
 
 out$date <- as.Date(out$date)
 
+# order legend by average monthly downloads (decreasing)
+legend_order <- as.character(average_monthly_downloads$package[order(-average_monthly_downloads$monthly_downloads)])
+out$Package <- factor(out$Package, levels = legend_order)
+
 ## FIXME: we didn't have these numbers for Aug/Sep 2025 before, must be a bug?
 ## For now, we cap this number to 350k
 y_upper_lim <- 350000
@@ -359,12 +362,6 @@ out |>
   ggplot(aes(x = date, color = Package)) +
   geom_hline(yintercept = breaks_y, color = "#EEEEEE") +
   geom_line(aes(y = monthly_downloads), linewidth = 0.9, alpha = 0.6) +
-  geom_smooth(aes(y = monthly_downloads),
-    method = "lm",
-    linetype = "dotted",
-    linewidth = 0.75,
-    se = FALSE
-  ) +
   see::theme_modern() +
   scale_x_date(
     date_breaks = "6 months",

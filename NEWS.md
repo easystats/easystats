@@ -1,9 +1,16 @@
-# easystats 0.7.7.1
+# easystats (development version)
 
 * `model_dashboard()` renders dense diagnostic panels such as those for
   mixed models on the bundled dashboard (related to #476, @M-Colley).
 
+* [Jeffrey Girard](https://github.com/jmgirard) is now listed as an author of the
+  package, and the order of the authors has changed.
+
 # easystats 0.7.7
+
+* `easystats_whatsnew()` no longer fails when the `NEWS.md` of a package has only one section or one line in its latest section. The error for invalid package names has spaces around the names.
+
+* `easystats_update()` with `which = "all"` checks the dependencies when all core packages are up to date. It also lists several outdated dependencies on separate lines.
 
 * New `easystats_arguments()` function, to list all arguments used across
   *easystats* methods. Can be filtered by argument, method name, or both.
@@ -14,6 +21,9 @@
 * Fixed a bug in `install_latest()` where specifying a subset of `packages`
   caused logical vector recycling, inadvertently updating unrequested packages
   or skipping outdated ones.
+
+* The download trend figure in the README no longer shows linear trend lines.
+  The legend is ordered by average monthly downloads (#430).
 
 # easystats 0.7.6
 
