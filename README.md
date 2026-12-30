@@ -18,7 +18,7 @@ challenge, do check if there is an *easystats* answer for it in other
 packages. You will slowly uncover how using them together facilitates
 your life. And, who knows, you might even end up using them all.
 
-<img src="man/figures/logo_wall.png" alt="" width="600px" style="display: block; margin: auto;" />
+<img src="man/figures/logo_wall.png" alt="Hexagonal logos of the easystats packages: modelbased, report, see, correlation, effectsize, easystats, bayestestR, insight, performance, parameters, and datawizard." width="600px" style="display: block; margin: auto;" />
 
 ## Statement of Need
 
@@ -47,6 +47,37 @@ the `{easystats}` meta-package provides users with a cohesive
 experience, granting access to the entire ecosystem and its consistent
 design principles without needing to know the specific package of each
 function.
+
+## Impact
+
+*easystats* is part of the everyday toolkit of researchers across the
+sciences, and part of the infrastructure of the R ecosystem. As of
+December 2026:
+
+- 📦 **45 million downloads** from CRAN since 2019, including 9.4
+  million in the last 12 months. *insight* is in the **top 1%** of the
+  25,000+ CRAN packages, and all ten *easystats* packages are in the top
+  5%.
+- 🔗 **253 CRAN packages** (about 1 in 100) depend on *easystats*, such
+  as *modelsummary*, *marginaleffects*, *ggeffects*, *sjPlot*, *MuMIn*
+  and *ggstatsplot*.
+- 📚 Cited by **more than 13,000 publications**, 296 of which are among
+  the 1% most cited in their field, and 365 of which appeared in
+  journals such as *Nature*, *Science*, *PNAS*, *Nature Communications*
+  and *eLife*.
+- 🌍 Cited in **all 26 scientific fields** of the OpenAlex
+  classification, from ecology and agriculture to psychology, medicine
+  and neuroscience, by researchers in **180 countries**.
+- 🏥 Used beyond universities: more than 1,600 citing publications have
+  co-authors at hospitals or companies, and more than 1,200 at public
+  agencies.
+- 🎓 Taught in textbooks such as Andy Field’s *Discovering Statistics
+  Using R and RStudio*, and recognized with the 2023 Mission Award of
+  the Society for the Improvement of Psychological Science (SIPS).
+
+See the [Impact
+article](https://easystats.github.io/easystats/articles/impact.html) for
+more figures, details and sources.
 
 ## Installation
 
@@ -78,8 +109,8 @@ To cite the package, run the following command:
 citation("easystats")
 To cite easystats in publications use:
 
-  Lüdecke, Patil, Ben-Shachar, Wiernik, Bacher, Thériault, & Makowski
-  (2022). easystats: Framework for Easy Statistical Modeling,
+  Makowski, Lüdecke, Ben-Shachar, Thériault, Girard, Patil, Wiernik, &
+  Bacher (2022). easystats: Framework for Easy Statistical Modeling,
   Visualization, and Reporting. CRAN.
   doi:10.32614/CRAN.package.easystats
   <https://doi.org/10.32614/CRAN.package.easystats>
@@ -88,7 +119,7 @@ A BibTeX entry for LaTeX users is
 
   @Article{,
     title = {easystats: Framework for Easy Statistical Modeling, Visualization, and Reporting},
-    author = {Daniel Lüdecke and Mattan S. Ben-Shachar and Indrajeet Patil and Brenton M. Wiernik and Etienne Bacher and Rémi Thériault and Dominique Makowski},
+    author = {Dominique Makowski and Daniel Lüdecke and Mattan S. Ben-Shachar and Rémi Thériault and Jeffrey Girard and Indrajeet Patil and Brenton M. Wiernik and Etienne Bacher},
     journal = {CRAN},
     doi = {10.32614/CRAN.package.easystats},
     year = {2022},
@@ -236,7 +267,7 @@ library(deepdep)
 plot_dependencies("easystats", depth = 2L, show_stamp = FALSE)
 ```
 
-<img src="man/figures/depnetwork-1.png" alt="" width="100%" />
+<img src="man/figures/depnetwork-1.png" alt="Network graph of the dependencies of the easystats package up to depth 2." width="100%" />
 
 As we can see, the only exception is the
 [`{see}`](https://easystats.github.io/see/) package, which is
@@ -270,7 +301,7 @@ easystats_downloads()
 
 ### Download Trends
 
-<img src="man/figures/README-6-1.png" alt="" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/README-6-1.png" alt="Line chart of monthly CRAN downloads over time for each easystats package, with a dotted linear trend line per package." width="100%" style="display: block; margin: auto;" />
 
 <!-- ### Average monthly downloads -->
 

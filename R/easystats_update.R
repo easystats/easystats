@@ -22,69 +22,58 @@ easystats_update <- function(which = "all") {
   which <- insight::validate_argument(which, c("all", "core", "deps"))
 
   if (which %in% c("all", "core")) {
-    core <- .easystats_version()
-    behind <- core[core$behind, ]
-
-    if (nrow(behind) == 0) {
-      insight::print_color("All easystats-packages are up to date!\n", "green")
-      return(invisible())
-    }
-
-    message("The following packages are out of date:")
-    message(paste0(" * ", format(behind$package), " (", behind$local, " -> ", behind$cran, ")", collapse = "\n"))
-
-    message("Update now?")
-    do_it <- utils::menu(c("Yes", "No")) == 1L
-
-    if (!do_it) {
-      return(invisible())
-    }
-
-    # detach packages before installing
-    lapply(behind$package, unloadNamespace)
-
-    if (insight::check_if_installed("pak", quietly = TRUE)) {
-      pak::pkg_install(behind$package)
-    } else {
-      utils::install.packages(
-        behind$package,
-        quiet = TRUE,
-        dependencies = FALSE
-      )
-    }
+    .update_outdated(.easystats_version(), "easystats-packages")
   }
 
   if (which %in% c("all", "deps")) {
-    deps <- .easystats_deps()
-    behind <- deps[deps$behind, ]
+    .update_outdated(.easystats_deps(), "easystats-dependencies")
+  }
 
-    if (nrow(behind) == 0) {
-      insight::print_color("All easystats-dependencies are up to date!\n", "green")
-      return(invisible())
-    }
+  invisible()
+}
 
-    message("The following packages are out of date:")
-    message(" * ", format(behind$package), " (", behind$local, " -> ", behind$cran, ")", collapse = "\n")
 
-    message("Update now?")
-    do_it <- utils::menu(c("Yes", "No")) == 1
+# `x` is a data frame with columns `package`, `cran`, `local` and `behind`
+.update_outdated <- function(x, label) {
+  behind <- x[which(x$behind), , drop = FALSE]
 
-    if (!do_it) {
-      return(invisible())
-    }
+  if (nrow(behind) == 0) {
+    insight::print_color(sprintf("All %s are up to date!
+", label), "green")
+    return(invisible())
+  }
 
-    # detach packages before installing
-    lapply(behind$package, unloadNamespace)
+  message("The following packages are out of date:")
+  message(paste0(
+    " * ",
+    format(behind$package),
+    " (",
+    behind$local,
+    " -> ",
+    behind$cran,
+    ")",
+    collapse = "
+"
+  ))
 
-    if (insight::check_if_installed("pak", quietly = TRUE)) {
-      pak::pkg_install(behind$package)
-    } else {
-      utils::install.packages(
-        behind$package,
-        quiet = TRUE,
-        dependencies = FALSE
-      )
-    }
+  message("Update now?")
+  do_it <- utils::menu(c("Yes", "No")) == 1L
+
+  if (!do_it) {
+    return(invisible())
+  }
+
+  # detach packages before installing
+  lapply(behind$package, unloadNamespace)
+
+  if (insight::check_if_installed("pak", quietly = TRUE)) {
+    pak::pkg_install(behind$package)
+  } else {
+    utils::install.packages(
+      behind$package,
+      quiet = TRUE,
+      dependencies = FALSE
+    )
   }
 
   invisible()

@@ -33,6 +33,10 @@ All package vignettes are available at [https://easystats.github.io/easystats/](
 
 * [Learning resources](https://easystats.github.io/easystats/articles/resources.html)
 
+## About easystats
+
+* [The impact of easystats](https://easystats.github.io/easystats/articles/impact.html)
+
 ## Miscellaneous
 
 * [Citing 'easystats'](https://easystats.github.io/easystats/articles/citation.html)

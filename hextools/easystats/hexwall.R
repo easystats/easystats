@@ -22,7 +22,7 @@ path <- c(
 # Create hexagonal logo wall
 logo_wall <- hexwall(
   path,
-  sticker_row_size = 4,
+  row_lens = c(4, 3, 4),
   sticker_width = 300,
   remove_small = FALSE,
   sort_mode = "filename"
