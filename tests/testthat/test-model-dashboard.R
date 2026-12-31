@@ -3,6 +3,26 @@ skip_if_not_installed("DT")
 skip_if(interactive(), "This test is not run in interactive mode")
 skip_on_cran()
 
+test_that("only the bundled dashboard disables mobile figures", {
+  output <- new.env(parent = emptyenv())
+  local_mocked_bindings(
+    flex_dashboard = function(fig_mobile, ...) fig_mobile,
+    .package = "flexdashboard"
+  )
+  local_mocked_bindings(
+    render = function(output_format, ...) {
+      output$mobile <- output_format
+    },
+    .package = "rmarkdown"
+  )
+
+  model_dashboard(NULL, browse_html = FALSE)
+  expect_false(output$mobile)
+
+  model_dashboard(NULL, rmd_dir = "custom.Rmd", browse_html = FALSE)
+  expect_true(output$mobile)
+})
+
 test_that("it generates HTML for supported models", {
   skip_on_covr()
 
