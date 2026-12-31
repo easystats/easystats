@@ -1,0 +1,189 @@
+---
+title: "The History of Easystats"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{The History of Easystats}
+  \usepackage[utf8]{inputenc}
+  %\VignetteEngine{knitr::rmarkdown}
+editor_options:
+  chunk_output_type: console
+---
+
+<!-- See "C:\Users\domma\Dropbox\RECHERCHE\talks\2026_05_SussexOpenScienceCentre_Easystats\Makowski.pptx" for additional information -->
+
+```{css, echo=FALSE}
+h2 img.pkg-logo {
+  height: 2.6em;
+  width: auto;
+  margin-left: 0.3em;
+  padding: 0;
+  border: none;
+  background: none;
+  vertical-align: middle;
+}
+#TOC .pkg-logo {
+  display: none;
+}
+.email-thread {
+  max-width: 560px;
+  margin: 1.5em auto;
+}
+.email-thread img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 0.8em 0;
+  padding: 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.closing-figure {
+  display: block;
+  margin: 1.5em auto;
+  padding: 0.5em;
+  border: none;
+  border-radius: 4px;
+  background-color: white;
+}
+.fun-fact {
+  margin: 1.5em 0;
+  padding: 0.9em 1.2em;
+  border-left: 5px solid #E91E63;
+  border-radius: 4px;
+  background-color: rgba(255, 193, 7, 0.15);
+}
+.fun-fact > p:last-child {
+  margin-bottom: 0;
+}
+.fun-fact img.original-logo {
+  float: right;
+  width: 85px;
+  height: auto;
+  margin: 0 0 0.5em 1.2em;
+  padding: 0;
+  border: none;
+  background: none;
+}
+.fun-fact::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+```
+
+*easystats* is nearly a decade old, and a lot has changed since! Let's take a look back.
+
+The first thing to say is that none of this would have been possible without the users, who motivated us to develop and improve, and our contributors, which come in many forms. Some people contributed by writing code, some by pushing a vision for the project, some by bringing the statistical expertise that informs our decisions, some by working on the infrastructure, and some by spreading the word on social media. We have changed a lot over the course of these years, with new people taking more responsibilities (e.g., on package maintenance), and others stepping back at times. AI is now changing the landscape once more. Thus, who counts as a "main" easystats contributor, an author or a team member is therefore loosely defined: depending on what we count, the list and its order change drastically. But needless to say, we are a prime example of what a successful open source project looks like, and we have been lucky to grow into a great community connecting so many amazing people. 
+
+Thanks to all of you 👏
+
+***Now, time for the official and untold truth.***
+
+## bayestestR <img src="images/logo_bayestestR.png" alt="" class="pkg-logo" />
+
+Many people assume that the first *easystats* package was **insight**, the workhorse on which all the other packages depend. But that's only partially true. **insight** was the first one to reach CRAN, in March 2019, and is the first "easystats package", but the first "package of easystats" (note the nuance) was, surprisingly, **bayestestR**. Its first commit dates from January 14, 2019, two weeks before *easystats* was officially formed. This is why it is the only package that doesn't fit the stylistic conventions of the rest, with its capital R.
+
+In January 2019, Dominique Makowski had just started his postdoc. He landed in Singapore on the 1st of January, full of fresh ideas and a desire to turn the page on his PhD. During that doctoral journey, he had created [**psycho**](https://github.com/neuropsychology/psycho.R), an R package developed primarily to solve his own data analysis needs, providing utilities for mixed models and Bayesian statistics that looked like the right approach for his data, were growing in popularity but were difficult to use in practice. The package then grew as he was growing in his understanding of statistics, in R skillz, and in open-source software development. By the end of his PhD, **psycho** was bloated, suffering from feature creep and dodgy implementations. It was calling for a fresh start: and Dom was yearning to rebuild everything from the ground up, in a more modular way.
+
+There were two aspects that he was particularly interested to actively work on, that he thought should be two new separate packages^[Other useful functions later made its way into other package, such as `n_factors()`, the Method Agreement Procedure developed initially in **psycho** for findings how many factors to extract, re-implemented in **parameters**]: one with the Bayesian utilities, and another one with functions to automatically create textual, paper-ready reports of statistical models. So he created two GitHub repositories, one for **bayestestR** and, a week later, another one for **report**.
+
+**bayestestR** was born out of the growing popularity of the Bayesian framework that was boiling in the mid 2010s: it was becoming easier and easier to *do* Bayesian statistics, but it was lacking tools to make the results accessible and interpretable, which was the gap that **bayestestR** aimed to fill.
+
+As for **report**, Dom knew that in order to fully realize it, he would need some help.
+
+::: {.fun-fact}
+**💡 Did you know?**
+
+<img src="images/logo_bayestestR_original.png" alt="The original bayestestR logo: a plain bell curve, without a face, in a yellow and pink hexagon." class="original-logo" />
+
+**bayestestR**'s logo was the same from the beginning, but without the now iconic googly eyes. The core theme and metaphor of *easystats* came a few days later (see below). The prior was updated, and **bayestestR**'s posterior distribution found its face.
+:::
+
+## insight <img src="images/logo_insight.png" alt="" class="pkg-logo" />
+
+While Dom was busy with his PhD and his **psycho** shenanigans, a lone R cowboy was making some noise in the wild west that R and GitHub were at the time. He was developing a whole series of packages full of useful functions, ranging from low-level information extractors to high-level visualization utilities. Legend has it that this man codes faster than his shadow. His name was Daniel Lüdecke, who was already famous for his "sj-verse" packages (**sjPlot**, **sjmisc**, **sjlabelled**, **ggeffects**, etc.).
+
+Dom knew that this was the companion he was looking for, the one who could help define and build the foundations of a new ecosystem. And so, in an epic stand-off that only Gmail remembers, Dom drew first and shot the email.
+
+::: {.email-thread}
+<img src="images/email_1_dom.png" alt="Screenshot of the first email from Dominique Makowski to Daniel Lüdecke (partly cropped). It starts with: Dear Daniel, I am the author of the psycho package." />
+<img src="images/email_2_dom.png" alt="Email from Dominique to Daniel, 27 January 2019, 13:13. He looks for a name that reflects the goal of the organization, suggests simpleRmodels, modelR, statmodels and easystats, and asks for Daniel's opinion about the scope and the name." />
+<img src="images/email_3_daniel.png" alt="Reply from Daniel, 27 January 2019, 15:45. He says that easystats would be a good name if the focus is not on regression models, that easystats or modelstats could be appropriate for an organization, and that he is not good at name-finding." />
+<img src="images/email_4_dom.png" alt="Email from Dominique to Daniel, 28 January 2019, 07:38. He wants a name relevant for a whole pipeline, and ends with a highlighted sentence: Besides, easystats sounds more catchy than modelstats." />
+:::
+
+The bullet went straight to Daniel's heart, and as a result he poured his hard work and dedication into the project. The name *easystats* was chosen (it could have been "modelstats"), and they set out to lay the cornerstone of this new enterprise: the **insight** package, which would extract information from any model in a consistent way, so that all the other packages could build on it.
+
+Its logo also established the core theme and metaphor of *easystats*: models as monsters, to be scanned, analyzed, measured, assessed, reported, and harnessed.
+
+## parameters <img src="images/logo_parameters.png" alt="" class="pkg-logo" />
+
+TODO
+
+::: {.fun-fact}
+**💡 Did you know?**
+
+We chat daily (on GitHub and WhatsApp), but we have never met in person. The only exception is Rémi, who undertook a worldwide journey to meet almost every member of the team.
+:::
+
+## performance <img src="images/logo_performance.png" alt="" class="pkg-logo" />
+
+TODO
+
+## correlation <img src="images/logo_correlation.png" alt="" class="pkg-logo" />
+
+TODO
+
+::: {.fun-fact}
+**💡 Did you know?**
+
+We have never had a single team meeting, not even an online one. In fact, most of us have no idea what the others' voices sound like.
+:::
+
+## modelbased <img src="images/logo_modelbased.png" alt="" class="pkg-logo" />
+
+TODO
+
+## see <img src="images/logo_see.png" alt="" class="pkg-logo" />
+
+TODO
+
+::: {.fun-fact}
+**💡 Did you know?**
+
+*easystats* was developed entirely in our free time. None of us has ever had an official position devoted to it.
+:::
+
+## effectsize <img src="images/logo_effectsize.png" alt="" class="pkg-logo" />
+
+TODO
+
+## datawizard <img src="images/logo_datawizard.png" alt="" class="pkg-logo" />
+
+TODO
+
+::: {.fun-fact}
+**💡 Did you know?**
+
+We have never managed (some would say "tried") to secure a grant. Not a SINGLE one: all of this was done for free. Now that universities are chasing every penny and looking for good value for money, perhaps they should look at us 👀
+:::
+
+## report <img src="images/logo_report.png" alt="" class="pkg-logo" />
+
+**report** was meant to be Dom's *magnum opus* when he started *easystats*: the crowning piece of the puzzle. The idea came straight out of the reproducibility and replication crisis that was raging during his PhD, and from his own frustration with how difficult it was to report results, how little of it was standardized, and how slowly best practices were adopted. The aim was to bridge the "last mile" between running the statistics and writing the paragraph that ends up in the paper, which is often where a lot of the difficulties and issues hide.
+
+His dream was to contribute to a future where research articles would themselves be fully reproducible, where one could write them almost in advance, and where all the important information would be reported fully, consistently, transparently and easily, without hassle for the researchers.
+
+Reality, however, took longer to catch up. **report** was clunky and not fully functional for years, while we were working on the other bits, and it only recently started to be made more robust and functional. This is one of the reasons why, despite being one of the first packages to be started, it is the last one without a published paper.
+
+But before we had time to sigh "finally, the work is finished", generative AI arrived, and the cards were reshuffled. One can now simply paste the output of any statistical model into a chatbot, which will spit out a good-enough report. For **report**, this is somewhat of an existential crisis.
+
+Still, there might be some room left for deterministic statistical reports. One of their strengths is that they can quickly evolve to implement cutting-edge "best practices" for new models and methods. We could even work towards a consensus that makes **report**'s output the "ground truth" of what optimal reporting is, from which LLMs could then learn. And **report** can also work hand in hand with AI: we have recently been toying with [AI-optimized outputs](https://easystats.github.io/report/articles/report_ai.html), which give AI agents all the information they need in a token-efficient way.
+
+## What's next?
+
+*easystats* has already been [highly impactful](https://easystats.github.io/easystats/articles/impact.html) in the field of data analysis and R. But there is still a long journey ahead, and with it come new challenges, and new opportunities to grow and reinvent ourselves.
+
+[![Illustration titled 'easystats taming the R model': a blue dragon shaped like the letter R, encircled by the logos of the easystats packages. They follow the steps of an analysis: prepare and explore (datawizard, correlation), inspect (insight, bayestestR), interpret (modelbased, effectsize), describe and assess (performance, parameters), and communicate (see, report).](images/easystats_taming_model.png){width="80%" .closing-figure}](images/easystats_taming_model.png)
