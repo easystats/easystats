@@ -9,6 +9,10 @@
 
 * `easystats_update()` with `which = "all"` checks the dependencies when all core packages are up to date. It also lists several outdated dependencies on separate lines.
 
+* When a section of `model_dashboard()` fails, the dashboard shows the code
+  that failed, with the name of the model object, the error, and the issue
+  tracker of the package to report it to (#283).
+
 * New `easystats_arguments()` function, to list all arguments used across
   *easystats* methods. Can be filtered by argument, method name, or both.
 
