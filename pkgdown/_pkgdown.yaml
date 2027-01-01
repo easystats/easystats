@@ -54,6 +54,7 @@ articles:
     navbar: ~
     contents:
       - resources
+      - broom_and_easystats
 
   - title: About easystats
     navbar: ~
