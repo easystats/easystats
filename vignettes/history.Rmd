@@ -71,6 +71,32 @@ h2 img.pkg-logo {
   display: block;
   clear: both;
 }
+.side-meme {
+  float: right;
+  clear: right;
+  width: 45%;
+  max-width: 320px;
+  margin: 0.3em 0 0.8em 1.5em;
+}
+.side-meme img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0.3em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+}
+@media (max-width: 600px) {
+  .side-meme {
+    float: none;
+    display: block;
+    width: 100%;
+    margin: 1em auto;
+  }
+}
 ```
 
 *easystats* is nearly a decade old, and a lot has changed since! Let's take a look back.
@@ -98,7 +124,7 @@ As for **report**, Dom knew that in order to fully realize it, he would need som
 
 <img src="images/logo_bayestestR_original.png" alt="The original bayestestR logo: a plain bell curve, without a face, in a yellow and pink hexagon." class="original-logo" />
 
-**bayestestR**'s logo was the almost the same as it is now from the beginning, but without the now iconic googly eyes and ghostly appearance. The core theme and metaphor of *easystats* came a few days later (see below). The prior was updated, and **bayestestR**'s posterior distribution found its face.
+**bayestestR**'s logo was almost the same from the beginning as it is now, but without the now iconic googly eyes and ghostly appearance. The core theme and metaphor of *easystats* came a few days later (see below). The prior was updated, and **bayestestR**'s posterior distribution found its face.
 :::
 
 ## insight <img src="images/logo_insight.png" alt="" class="pkg-logo" />
@@ -118,7 +144,7 @@ The bullet went straight to Daniel's heart, and as a result he poured his hard w
 
 But first, it needed a name. Dom's opening bids were "modelaccess" and "modelget", soon followed by "inside", which he thought could be "quite catchy". It was Daniel, who had just claimed not to be good at name-finding, who found the winner: "insights". By the time of the first commit, the next day, it had lost its final "s", and **insight** was born.
 
-But easystats would not be easystats without its cute and fun logos. But but they could have been a lot more violent. Dom's [first pitch](https://github.com/easystats/insight/issues/3) for insight's one, on January 29, 2019, was an unruly monster labelled "model" being "opened" by a knight, or by a weapon labelled "insight". Daniel diplomatically suggested something less invasive: what about an X-ray? Dom combined the two ideas, and by the end of the next day the monster was there, with its hands in the air, its sneakers on, and its ribs on display.
+But easystats would not be easystats without its cute and fun logos. But they could have been a lot more violent. Dom's [first pitch](https://github.com/easystats/insight/issues/3) for insight's one, on January 29, 2019, was an unruly monster labelled "model" being "opened" by a knight, or by a weapon labelled "insight". Daniel diplomatically suggested something less invasive: what about an X-ray? Dom combined the two ideas, and by the end of the next day the monster was there, with its hands in the air, its sneakers on, and its ribs on display.
 
 Its logo cemented the visual identity and metaphor of *easystats*: models as monsters, to be scanned, analyzed, measured, assessed, reported, and harnessed.
 
@@ -134,9 +160,9 @@ This is the very first version of **insight**'s logo, which lasted for less than
 
 ## parameters <img src="images/logo_parameters.png" alt="" class="pkg-logo" />
 
-While **insight** was meant to be an extractor, the next piece of the puzzle was a package that could measure and compute useful properties and characteristics of models, such as *p*-values, confidence intervals^[Note that this was a time when obtaining this information in a consistent way for various models, in particular mixed models, Bayesian models etc.], standardized coefficients, bootstrap estimates, etc. 
+While **insight** was meant to be an extractor, the next piece of the puzzle was a package that could measure and compute useful properties and characteristics of models, such as *p*-values, confidence intervals^[Note that this was a time when obtaining this information in a consistent way for various models, in particular mixed models, Bayesian models, etc., was far from straightforward.], standardized coefficients, bootstrap estimates, etc. 
 
-TODO: add a sentence about parameters' logo if we have any info?
+On the first draft of its logo, a monster's paw about to be measured with a tape, was ready [the day before](https://github.com/easystats/easystats/issues/2) the package itself. On that first draft, the package was called "parameteR", but the capital R was cut (see below why).
 
 In these very early days, on April 26, a young and bright PhD student named Mattan S. Ben-Shachar [asked](https://github.com/easystats/bayestestR/issues/77) whether **bayestestR** would consider adding a function to compute Bayes factors. While most feature requests came with a question mark, this one came with useful and well-written code.
 
@@ -150,12 +176,12 @@ Mattan could easily have kept growing his own package, and it would have been a 
 ::: {.fun-fact}
 **💡 Did you know?**
 
-We chat daily (on GitHub and WhatsApp), but we have never met in person. The only exception is Rémi Theriault, who undertook a worldwide journey to meet almost every member of the team.
+We chat daily (on GitHub and WhatsApp), but we have never met in person. The only exception is Rémi Thériault, who undertook a worldwide journey to meet almost every member of the team.
 :::
 
 ## performance <img src="images/logo_performance.png" alt="" class="pkg-logo" />
 
-**performance** was created one day after **parameters**, but the idea is older than *easystats* itself. The very first email that Dom sent to Daniel strategically did not frighten him about building a a whole ecosystem, but proposed to co-create one small package, "modelperformance", to compute R2s and other indices of model quality (which Daniel has experience with). The [discussion about this package](https://github.com/easystats/easystats/issues/8) is also where the monster metaphor got out of hand. Dom imagined a monster standing in front of a jury holding up grades (which became the logo), pictured **bayestestR** as a ghost, and ended with "I think you have to stop me I'm going too far". But nobody stopped him, and we found instead a philosophical justification: statistics are often seen as something frightening, and the goal of *easystats* is to help users defeat their beasts and "rule the unruly models".
+**performance** was created one day after **parameters**, but the idea is older than *easystats* itself. The very first email that Dom sent to Daniel strategically did not frighten him about building a whole ecosystem, but proposed to co-create one small package, "modelperformance", to compute R2s and other indices of model quality (which Daniel had experience with). The [discussion about this package](https://github.com/easystats/easystats/issues/8) is also where the monster metaphor got out of hand. Dom imagined a monster standing in front of a jury holding up grades (which became the logo), pictured **bayestestR** as a ghost, and ended with "I think you have to stop me I'm going too far". But nobody stopped him, and we found instead a philosophical justification: statistics are often seen as something frightening, and the goal of *easystats* is to help users defeat their beasts and "rule the unruly models".
 
 A package about checking the quality of models was bound to attract people who care about quality. 
 <!-- Philip wrote the [first version](https://github.com/easystats/performance/commit/f5b98a2ff87ec8645ea1bf56f0a3d43948367d0c) of what is now `check_outliers()`, one of its most useful functions.  -->
@@ -189,20 +215,17 @@ On March 4, 2019, while analyzing data for his actual job, Dom realized that the
 
 There was one small problem, however: Daniel already had a personal package for this, the very popular **ggeffects**. Moving it to *easystats* was discussed, but it was already published, widely cited, and had many users, so the two packages agreed to *figh-...* **live** side by side (spoiler alert: easystats ended up winning 😈). In the same thread, Dom also announced that, visualization aside, he could not see any more fields to fill, and that *easystats* was "getting closer to being scope-complete" (which turned out to be not really correct at all).
 
-"estimate" became **modelbased** [TODO: why was it? I have a vague memory it was denied by CRAN that said that the name was too generic or something], reached CRAN in January 2020, and spent several years as the quiet one of the family. It was then largely revised by Daniel, with [**marginaleffects**](https://marginaleffects.com/) as its new engine (**ggeffects** is now in maintenance mode, and we recommend switching to **modelbased**).
+"estimate" was submitted to CRAN in December 2019, but its reviewers [found the name too general](https://github.com/easystats/modelbased/pull/41). Dom argued that it was in line with **performance** and **parameters**, to no avail. Mattan's reaction ("Booo.... :(((") summarized the general feeling. By the next day, the package had become **modelbased**, and it was on CRAN within a week.
+
+It then spent several years as the quiet one of the family, before being largely revised by Daniel, with [**marginaleffects**](https://marginaleffects.com/) as its new engine (**ggeffects** is now in maintenance mode, and we recommend switching to **modelbased**).
 
 ## see <img src="images/logo_see.png" alt="" class="pkg-logo" />
 
-By mid-March 2019, the **bayestestR** vignettes needed plots, and the plots needed a home. "visualizeR" and "visualize" were taken, and "vizreport" didn't sound plain enough. Dom [suggested](https://github.com/easystats/easystats/issues/14) simply "see", as in "don't believe until you see", and asked Daniel to lead the project: as the author of **sjPlot**, he was the obvious person for the job. Daniel said yes. The name, however, was still up for discussion, and nobody could think of anything better.
+By mid-March 2019, we started thinking about how to handle visualizations and plots. We decided to make them live in their own separate package for a practical reason. *easystats* was meant to be [free of external dependencies](https://github.com/easystats/easystats/issues/1) (which had the side benefit of teaching us to code in base R), but nice plots needed **ggplot2**, which comes with dependencies of its own. Keeping a visualization package separate and optional meant that other developers could build on **insight** or **parameters** without inheriting tidyverse dependencies.
 
-TODO: integrate that a separate package was necessary for visualizations because easystats was meant to be dependency-free (which had a side benefit of teaching us to code in base R), but visualizations needed ggplot, which had its own number of dependencies. So the decision was made to have a separate - somewhat optional - package, so that other developpers could still depend on the other bricks (e.g., insight or parameters) without adding unnecessarily tidyverse packages to their own dependency tree.
+As for the name of that package, "visualizeR" and "visualize" were taken, and "vizreport" didn't sound plain enough. Dom [suggested](https://github.com/easystats/easystats/issues/14) simply "see", as in "don't believe until you see", as the author of **sjPlot**, Daniel was the obvious person to lead the job. The name was also a nod to Saint Thomas, who had to see to believe: a healthy attitude in statistics, where one should always visualize the data. With this biblical imagery in mind, and the hissing sound of the name ("ssssee"), the logo became obvious: the snake in the garden of statistical analysis.
 
-So **see** was adopted as a provisional name, just to be able to create the repository while waiting for a better one. We are still waiting.
-
-TODO: mention that the logo came from Saint Thomas' skepticism and the idea of "seeing is believing" - which we believed was appropriate for statistics (you should always visualize your data). This reference brought the name, "see", and primed with this biblical imagery and the sound of that name (ssssss), we fought of a snake in the garden of Eden of statistical analysis. It is the only logo for which the monster is outline-less, with some more elegant color gradients. 
-
-It reached CRAN in May 2019, and within a week it was collecting stars faster than expected. This taught us an important lesson about open-source software: you can spend months carefully implementing statistical indices, but what people really want is a nice plot.
-TODO: revise the sentence above to say instead that we thought of it as a workhorse package for the rest of ecosystem, but it started gaining fast popularity and stars, surprising us with how much people appreciated the visualizations.
+We thought of **see** as a workhorse package, a bit like **insight**, there to serve the rest of the ecosystem. But it reached CRAN in May 2019, and by the end of June it was the [first of our packages to reach 100 stars](https://github.com/easystats/easystats/issues/32) on GitHub. We were surprised, and delighted, by how much people appreciated the visualizations.
 
 ::: {.fun-fact}
 **💡 Did you know?**
@@ -212,7 +235,7 @@ TODO: revise the sentence above to say instead that we thought of it as a workho
 
 ## effectsize <img src="images/logo_effectsize.png" alt="" class="pkg-logo" />
 
-In October 2019, effect size functions have been piling up in **parameters**, and we devided to give them their own package. Mattan, who had already started improving them, was the obvious person to shape it. [Issue number one](https://github.com/easystats/effectsize/issues/1) was, naturally, about the logo. He pitched two ideas: two monsters on their tiptoes comparing their heights (a difference between means), or a monster taking a bite out of a pie chart (the variance explained). Dom approved the pie, on the condition that it looked like a pizza (because it is a well known fact that he loves pizza). Mattan drew the monster by hand, Dom turned it into a logo and made it look a bit kinder (the original was "super evil"), and the meaning of the pizza was left as something that "the initiated members will slowly discover". Consider yourself initiated.
+In October 2019, effect size functions had been piling up in **parameters**, and we decided to give them their own package too. Mattan, who had already started improving them, was the obvious person to shape it. [Issue number one](https://github.com/easystats/effectsize/issues/1) was, naturally, about the logo. He pitched two ideas: two monsters on their tiptoes comparing their heights (a difference between means), or a monster taking a bite out of a pie chart (the variance explained). Dom approved the pie, on the condition that it looked like a pizza (because it is a well known fact that he loves pizza). Mattan drew the monster by hand, Dom turned it into a logo and made it look a bit kinder (the original was "super evil"), and the meaning of the pizza was left as something that "the initiated members will slowly discover". Consider yourself initiated.
 
 **effectsize** reached CRAN in November 2019. A few months later, Mattan took over as its maintainer, and turned it into the reference it is today. 
 <!-- The handover required Dom to confirm the change to CRAN: he solemnly declared Mattan "worthy of maintaining the effectsize package", and got his middle initial wrong. -->
@@ -227,7 +250,7 @@ Moving functions between packages that depend on each other means releasing them
 
 **datawizard** is the youngest of the family, and the one that took the longest to be born. In November 2019, Daniel [noticed](https://github.com/easystats/easystats/issues/47) that **parameters** was accumulating functions for principal component and cluster analysis, and suggested moving them into their own package. The idea then slept for almost a year.
 
-It woke up on September 15, 2020, for one intense day of brainstorming. The candidates included "easydata", "datacleanR", "easyprepR", "dataready", "dataperfect", and "b-sides" (for the cool underground functions that didn't make it onto the main albums). Daniel objected to anything ending in "prepR", which sounded too much like "prepper" and had "a touch of conspiracy theories" [TODO: clarify why?], and we agreed that the capital R of **bayestestR** should remain a historical exception. Philip Waggoner then made the excellent point that the scope was much too broad, and we wisely put the idea to rest until we knew exactly what we wanted.
+It woke up on September 15, 2020, for one intense day of brainstorming. The candidates included "easydata", "datacleanR", "easyprepR", "dataready", "dataperfect", and "b-sides" (for the cool underground functions that didn't make it onto the main albums). Daniel objected to anything ending in "prepR", which sounded too much like "prepper" (those who stockpile canned food for the end of the world, which was somewhat sensitive in the middle of a pandemic), and we agreed that the capital R of **bayestestR** should remain a historical exception. Philip Waggoner then made the excellent point that the scope was much too broad, and we wisely put the idea to rest until we knew exactly what we wanted.
 
 It was Indrajeet who brought it back to life. In January 2021, he opened [a new issue](https://github.com/easystats/easystats/issues/97) with a proper name and a list of functions to relocate, and he took **datawizard** to CRAN in June. It has since become the foundation for all things data in *easystats*, thanks to Etienne Bacher, who then looked after it for almost four years, and now to Jeffrey Girard. As for the principal component and cluster analysis functions that started the whole discussion, they ended up remaining in **parameters**.
 
@@ -239,13 +262,17 @@ We have never managed (some would say "tried") to secure a grant. Not a single o
 
 ## report <img src="images/logo_report.png" alt="" class="pkg-logo" />
 
-**report** was meant to be Dom's *magnum opus* when he started *easystats*: the crowning piece of the puzzle. The idea came straight out of the reproducibility and replication crisis that was raging during his PhD, and from his own frustration with how difficult it was to report results, how little of it was standardized, and how slowly best practices were adopted. The aim was to bridge the "last mile" between running the statistics and writing the paragraph that ends up in the paper, which is often where a lot of the difficulties and issues hide.
+<a href="images/meme_chad.png" class="side-meme"><img src="images/meme_chad.png" alt="Virgin vs. Chad meme. On the left, 'The Virgin Researcher doing Stats', slouching, manually writes down values from the console, needs 42 different packages and rewrites the stats section every time reviewer 2 asks something. On the right, 'The Chad report User', striding with confidence, only needs library(report), report(model), CTRL+C and CTRL+V." /></a>
+
+As mentioned at the beginning of this retrospective, **report** was meant to be Dom's *magnum opus* when starting *easystats*: the crowning piece of the puzzle. The idea came straight out of the reproducibility and replication crisis that was raging during his PhD, and from his own frustration with how difficult it was to report results, how little of it was standardized, and how slowly best practices were adopted. The aim was to bridge the "last mile" between running the statistics and writing the paragraph that ends up in the paper, which is often where a lot of the difficulties and issues hide.
 
 His dream was to contribute to a future where research articles would themselves be fully reproducible, where one could write them almost in advance, and where all the important information would be reported fully, consistently, transparently and easily, without hassle for the researchers.
 
 Reality, however, took longer to catch up. **report** was clunky and not fully functional for years, while we were working on the other bits, and it only recently started to be made more robust and functional. This is one of the reasons why, despite being one of the first packages to be started, it is the last one without a published paper.
 
-But before we had time to sigh "finally, the work is finished", generative AI arrived, and the cards were reshuffled. One can now simply paste the output of any statistical model into a chatbot, which will spit out a good-enough report. For **report**, this is somewhat of an existential crisis.
+<a href="images/meme_brrr.png" class="side-meme"><img src="images/meme_brrr.png" alt="Meme. On the left, a crying character shouts: 'Nooo, you can't just automatize your data analysis like that, you need to suffer and sweat and manually write down all of the statistics and numbers'. On the right, a calm character, next to the report logo, answers: 'haha report() goes brrrrr'." /></a>
+
+But before we had time to sigh "finally, the work is finished", generative AI arrived, and the cards were reshuffled. One can now simply paste the output of any statistical model into a chatbot, which will spit out a good-enough report: it is now the LLM that goes *brrrrr*. For **report**, this is somewhat of an existential crisis.
 
 Still, there might be some room left for deterministic statistical reports. One of their strengths is that they can quickly evolve to implement cutting-edge "best practices" for new models and methods. We could even work towards a consensus that makes **report**'s output the "ground truth" of what optimal reporting is, from which LLMs could then learn. And **report** can also work hand in hand with AI: we have recently been toying with [AI-optimized outputs](https://easystats.github.io/report/articles/report_ai.html), which give AI agents all the information they need in a token-efficient way.
 
