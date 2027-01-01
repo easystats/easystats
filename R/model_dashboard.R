@@ -78,6 +78,8 @@ model_dashboard <- function(model,
                             browse_html = interactive()) {
   insight::check_if_installed(c("DT", "flexdashboard"))
 
+  default_template <- system.file("templates/easydashboard.Rmd", package = "easystats")
+
   # render report into HTML
   suppressWarnings(
     rmarkdown::render(
@@ -85,6 +87,8 @@ model_dashboard <- function(model,
       output_format = flexdashboard::flex_dashboard(
         orientation = "columns",
         vertical_layout = "fill",
+        # A small mobile device can fail to redraw the bundled diagnostic panel.
+        fig_mobile = !identical(rmd_dir, default_template),
         source_code = "embed"
       ),
       output_file = output_file,

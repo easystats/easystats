@@ -1,7 +1,7 @@
 Type: Package
 Package: easystats
 Title: Framework for Easy Statistical Modeling, Visualization, and Reporting
-Version: 0.7.7
+Version: 0.7.7.1
 Authors@R:
     c(person(given = "Dominique",
              family = "Makowski",
@@ -81,6 +81,8 @@ Suggests:
     httr,
     jsonlite,
     knitr,
+    lme4,
+    lmerTest,
     marginaleffects (>= 0.25.0),
     mockery,
     pak,

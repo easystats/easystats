@@ -1,5 +1,8 @@
 # easystats (development version)
 
+* `model_dashboard()` renders dense diagnostic panels such as those for
+  mixed models on the bundled dashboard (related to #476, @M-Colley).
+
 * [Jeffrey Girard](https://github.com/jmgirard) is now listed as an author of the
   package, and the order of the authors has changed.
 
