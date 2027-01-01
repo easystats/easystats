@@ -1,11 +1,11 @@
 ---
-title: "Learning resources"
+title: "Learning Resources"
 output:
   rmarkdown::html_vignette:
     toc: true
 vignette: >
   \usepackage[utf8]{inputenc}
-  %\VignetteIndexEntry{Learning resources}
+  %\VignetteIndexEntry{Learning Resources}
   %\VignetteEngine{knitr::rmarkdown}
 ---
 

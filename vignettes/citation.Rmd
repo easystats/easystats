@@ -1,11 +1,11 @@
 ---
-title: "Citing 'easystats'"
+title: "Citing Easystats"
 output: 
   rmarkdown::html_vignette:
     toc: true
 vignette: >
   \usepackage[utf8]{inputenc}
-  %\VignetteIndexEntry{Citing 'easystats'}
+  %\VignetteIndexEntry{Citing Easystats}
   %\VignetteEngine{knitr::rmarkdown}
 ---
 

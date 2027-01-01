@@ -59,6 +59,7 @@ articles:
     navbar: ~
     contents:
       - impact
+      - history
 
   - title: Miscellaneous
     navbar: ~

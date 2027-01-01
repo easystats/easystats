@@ -1,10 +1,10 @@
 ---
-title: "The impact of easystats"
+title: "The Impact of Easystats"
 output:
   rmarkdown::html_vignette:
     toc: true
 vignette: >
-  %\VignetteIndexEntry{The impact of easystats}
+  %\VignetteIndexEntry{The Impact of Easystats}
   \usepackage[utf8]{inputenc}
   %\VignetteEngine{knitr::rmarkdown}
 editor_options:

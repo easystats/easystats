@@ -1,11 +1,11 @@
 ---
-title: "List of functions"
+title: "List of Functions"
 output: 
   rmarkdown::html_vignette:
     toc: false
 vignette: >
   \usepackage[utf8]{inputenc}
-  %\VignetteIndexEntry{List of functions}
+  %\VignetteIndexEntry{List of Functions}
   %\VignetteEngine{knitr::rmarkdown}
 ---
 

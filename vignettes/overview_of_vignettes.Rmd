@@ -26,20 +26,21 @@ All package vignettes are available at [https://easystats.github.io/easystats/](
 
 ## Analytic workflows of easystats packages
 
-* [Analytic workflow: A complete workflow using easystats](https://easystats.github.io/easystats/articles/workflow_easystats.html)
-* [Analytic workflow: Assessing model fit](https://easystats.github.io/easystats/articles/workflow_performance.html)
+* [Analytic Workflow: A Complete Workflow Using Easystats](https://easystats.github.io/easystats/articles/workflow_easystats.html)
+* [Analytic Workflow: Assessing Model Fit](https://easystats.github.io/easystats/articles/workflow_performance.html)
 
 ## Introductions to easystats
 
-* [Learning resources](https://easystats.github.io/easystats/articles/resources.html)
+* [Learning Resources](https://easystats.github.io/easystats/articles/resources.html)
 
 ## About easystats
 
-* [The impact of easystats](https://easystats.github.io/easystats/articles/impact.html)
+* [The Impact of Easystats](https://easystats.github.io/easystats/articles/impact.html)
+* [The History of Easystats](https://easystats.github.io/easystats/articles/history.html)
 
 ## Miscellaneous
 
-* [Citing 'easystats'](https://easystats.github.io/easystats/articles/citation.html)
-* [Coding style conventions](https://easystats.github.io/easystats/articles/conventions.html)
-* [List of functions](https://easystats.github.io/easystats/articles/list_of_functions.html)
-* [R version support](https://easystats.github.io/easystats/articles/version_policy.html)
+* [Citing Easystats](https://easystats.github.io/easystats/articles/citation.html)
+* [Coding Style Conventions](https://easystats.github.io/easystats/articles/conventions.html)
+* [List of Functions](https://easystats.github.io/easystats/articles/list_of_functions.html)
+* [R Version Support](https://easystats.github.io/easystats/articles/version_policy.html)
