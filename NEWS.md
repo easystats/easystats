@@ -1,5 +1,7 @@
 # easystats (development version)
 
+* Added a guide to global options across the easystats packages (#419, @M-Colley).
+
 * [Jeffrey Girard](https://github.com/jmgirard) is now listed as an author of the
   package, and the order of the authors has changed.
 
@@ -16,7 +18,7 @@
   easystats was loaded.
 
 * Fixed a bug in `install_latest()` where specifying a subset of `packages`
-  caused logical vector recycling, inadvertently updating unrequested packages
+  caused logical vector recycling, inadvertently updating other packages
   or skipping outdated ones.
 
 * The download trend figure in the README no longer shows linear trend lines.
