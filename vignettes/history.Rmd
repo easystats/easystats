@@ -11,8 +11,6 @@ editor_options:
   chunk_output_type: console
 ---
 
-<!-- See "C:\Users\domma\Dropbox\RECHERCHE\talks\2026_05_SussexOpenScienceCentre_Easystats\Makowski.pptx" for additional information -->
-
 ```{css, echo=FALSE}
 h2 img.pkg-logo {
   height: 2.6em;
