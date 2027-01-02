@@ -38,6 +38,7 @@ hextools
 ^CRAN-SUBMISSION$
 ^vignettes/images$
 ^vignettes/c.
+^vignettes/history\.Rmd$
 ^vignettes/impact\.Rmd$
 ^vignettes/impact_data\.json$
 ^vignettes/l.

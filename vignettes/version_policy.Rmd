@@ -1,11 +1,11 @@
 ---
-title: "R version support"
+title: "R Version Support"
 output: 
   rmarkdown::html_vignette:
     toc: true
 vignette: >
   \usepackage[utf8]{inputenc}
-  %\VignetteIndexEntry{R version support}
+  %\VignetteIndexEntry{R Version Support}
   %\VignetteEngine{knitr::rmarkdown}
 ---
 

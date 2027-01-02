@@ -1,12 +1,12 @@
 ---
-title: "Analytic workflow: A complete workflow using easystats"
+title: "Analytic Workflow: A Complete Workflow Using Easystats"
 output:
   rmarkdown::html_vignette:
     toc: true
 tags: [r, programing]
 vignette: >
   \usepackage[utf8]{inputenc}
-  %\VignetteIndexEntry{Analytic workflow: A complete workflow using easystats}
+  %\VignetteIndexEntry{Analytic Workflow: A Complete Workflow Using Easystats}
   %\VignetteEngine{knitr::rmarkdown}
 editor_options:
   chunk_output_type: console

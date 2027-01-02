@@ -1,12 +1,12 @@
 ---
-title: "Coding style conventions"
+title: "Coding Style Conventions"
 output:
   rmarkdown::html_vignette:
     toc: true
 tags: [r, programing]
 vignette: >
   \usepackage[utf8]{inputenc}
-  %\VignetteIndexEntry{Coding style conventions}
+  %\VignetteIndexEntry{Coding Style Conventions}
   %\VignetteEngine{knitr::rmarkdown}
 editor_options:
   chunk_output_type: console
